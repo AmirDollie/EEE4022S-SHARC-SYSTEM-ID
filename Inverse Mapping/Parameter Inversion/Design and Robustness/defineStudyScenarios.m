@@ -289,6 +289,13 @@ cfg.meta.changes(end + 1) = struct('date', '2026-11-27', 'field', 'classRule, cl
     'bias^2) of ln beta (Identifiable <= 5%, Marginal <= 20%, kappa <= 1e8) and reports d_tot <= 0.5 as a ' ...
     'calibration flag and a 1/5/10/20% ladder. It is applied to saved raw records as post-processing ' ...
     '(reclassifyStudies), never to choose a design after the fact; both classes are reported side by side.']);
+cfg.meta.changes(end + 1) = struct('date', '2026-11-30', 'field', 'F4.* (added)', 'reason', ...
+    ['NEW STUDY for the paper (plan F4, design note docs/F4_metrology_design.tex, approved 30 Nov), fixed before ' ...
+    'any F4 run. Gain, timing offset, clock drift and mounting tilt are applied exactly to the Welch expectation ' ...
+    'of the measured signals (f4Tools); the inverse is the frozen nominal one (V1 machinery). Grids, cases, ' ...
+    'criteria (e_beta 1/5/20%, d_sys 0.5/1) and the bisection tolerance are set here; physical anchors are ' ...
+    'reported only. Tilt omits horizontal floe acceleration (not in the thin-plate EMM): its tolerance is a ' ...
+    'lower bound on the true sensitivity.']);
 
 %% ---- Physics and the basin reference p0 -------------------------------------------------------
 cfg.physics.g = 9.81;
@@ -564,6 +571,31 @@ cfg.D3.biasGate = 0.5;                           % d_tot <= 0.5 in every D3b cas
 cfg.D3.worthItFraction = cfg.D1.worthItFraction; % 20% rule on the WORST-CASE sigma_lnbeta of the worst-case optimum
 cfg.D3.d1Gate = struct('layout', [6 18], 'ref', 6);    % heading 0, known: the n_s = 2 optimum must be D1's (= cfg.M1.D1); ref 18 -> 6 AMENDED 2026-10-08
 cfg.D3.requireCleanTree = true;
+
+%% ---- F4: sensor metrology errors (paper plan F4; design note docs/F4_metrology_design.tex, 2026-11-30) ------
+% Perturbed MEASUREMENT of the nominal floe, frozen nominal inverse (the V1 machinery): every error is applied to
+% the Welch expectation exactly (f4Tools). Grids are the magnitudes searched; signs and which sensors err are
+% the cases. Physical anchors are reported beside the tolerances, never used to tune them.
+cfg.F4.models = {'gain', 'timing', 'drift', 'tilt'};
+cfg.F4.grid = struct('gain', logspace(-4, -1, 13), ...        % relative gain error, 0.01% to 10%
+    'timing', logspace(-5, 0, 16), ...                         % timing offset (s), 0.01 ms to 1 s
+    'drift', logspace(-7, -4, 13), ...                         % clock rate error, 0.1 to 100 ppm
+    'tilt', logspace(-1, 1, 9) * pi / 180);                    % mounting tilt (rad), 0.1 to 10 deg
+cfg.F4.unit = struct('gain', struct('name', '%', 'scale', 100), 'timing', struct('name', 'ms', 'scale', 1e3), ...
+    'drift', struct('name', 'ppm', 'scale', 1e6), 'tilt', struct('name', 'deg', 'scale', 180 / pi));
+cfg.F4.cases = {'ref', 'oneNonRef', 'all'};   % reference only | worst single non-reference sensor | all sensors,
+                                              % worst sign pattern (drift: independent clocks at +-delta)
+cfg.F4.tiltAzimuth = [0 pi / 2];              % tilt toward the radial / tangential direction (worst reported)
+cfg.F4.slopeStep = 0.002;                     % finite-difference step for the surface slope (EMM units, ~3.8 mm)
+cfg.F4.slopeStepCheck = 0.001;                % second step: the tester checks the slope converged
+cfg.F4.criteria = struct('name', {'e_beta', 'e_beta', 'e_beta', 'd_sys', 'd_sys'}, ...
+    'field', {'eBeta', 'eBeta', 'eBeta', 'dSys', 'dSys'}, 'threshold', {0.01, 0.05, 0.20, 0.5, 1});
+cfg.F4.toleranceTolDecades = 0.005;           % bisection in log10 |error|, as V1 / V2
+cfg.F4.designs = {'p0_level2C', 'D1_ns2'};    % E1 default; D1 two-sensor optimum (cfg.M1.D1) as the layout check
+cfg.F4.anchors = struct('timing', [1e-6 1e-3 0.1], 'timingNames', {{'GPS-PPS', 'NTP', 'one sample'}}, ...
+    'drift', [20e-6 40e-6], 'driftNames', {{'one 20 ppm crystal', 'two 20 ppm crystals'}}, ...
+    'tilt', [1 2] * pi / 180, 'tiltNames', {{'1 deg', '2 deg'}});
+cfg.F4.requireCleanTree = true;
 
 %% ---- M1: selection RULES (scenarios resolved after D1, A1, R2) ------------------------------------------
 cfg.M1.nRecords = 100;

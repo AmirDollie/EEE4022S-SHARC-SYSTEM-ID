@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ocean}{RGB}{20,70,110}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+{\large\bfseries\color{ocean} Design note: F4, sensor metrology errors}\\[1pt]
+{\small Paper plan item F4 (priority 2, game plan rev.\ 3.1) \quad Amir Dollie \quad Mon 30 Nov 2026 \quad Status: \textbf{for review before any code is written}}
+
+\head{1. Question and deliverable}
+R3, R4 and V1 asked how accurately the \emph{model inputs} must be known: the noise floor, the draught and the sensor positions. F4 asks the same question of the \emph{instruments}. How large can a gain error, a timing offset, clock drift or mounting tilt be before $\beta$ is wrong by 1, 5 or 20\%? The deliverable is a tolerance table, in physical units (\% gain, ms, ppm, degrees), under both class rules. It also tells the field team which errors need hardware (GPS time, calibration, levelling) and which can be ignored.
+
+\head{2. Method (the V1/V2 machinery, unchanged)}
+\begin{itemize}
+\item \textbf{Perturbed truth, frozen inverse.} The data come from the nominal floe measured by imperfect sensors. The inverse is the nominal one: same $J$, $\Sigma$, $F$, accepted bins and converged truncation $[800,10,25,2{\times}10^4]$.
+\item \textbf{Bias in features.} $b=f_W(\text{perturbed})-f_W(\text{nominal})$. Here $f_W$ is the Welch-expected transmissibility $T_j=S_{jr}/S_{rr}$, stacked as $[\operatorname{Re}T;\operatorname{Im}T]$ per bin (\texttt{stackTransmissibility}). $b$ is projected exactly as in V1: $\delta\theta=F^{-1}J^\top\Sigma^{-1}b$, giving $d_\text{sys}$, $d_\text{tot}$ with the Welch bias, $\Delta\beta/\beta$, and both classes via \texttt{identifiabilityClass}.
+\item \textbf{Tolerances.} First crossing per side for $e_\beta\in\{1,5,20\}\%$ and $d\in\{0.5,1\}$, by bisection in $\log|x|$ (the \texttt{r1Boundary} rule). A raw record (\texttt{rawOf}) is saved at every evaluated point, so the classes can be redone later as post-processing.
+\item \textbf{Cost.} Gain, timing and drift reuse the cached p0 field, so they need no EMM solve. Tilt needs the floe slope at the sensors: one extra field at points offset by $\pm\Delta r$, cached, about 3--5\,min. The whole study should run in minutes.
+\end{itemize}
+
+\head{3. Error models}
+Sensor $j$ records $y_j$ instead of the true vertical acceleration $a_j$. Each model below is exact for the Welch expectation, not a linearisation, so large errors are handled correctly too.
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.1cm}p{4.6cm}p{4.9cm}p{4.9cm}@{}}
+\toprule
+Error & Signal model & Effect on the transmissibility & Grid and physical anchor \\
+\midrule
+\textbf{Gain} $g_j$ & $y_j=(1+g_j)\,a_j$ & $T_j\to T_j\,(1+g_j)/(1+g_r)$ \;(frequency-flat; a gain on the reference scales every $T_j$) & $|g|$: 0.01--10\% (log). Anchor: datasheet sensitivity tolerance; after a flip calibration \\
+\textbf{Timing offset} $\tau_j$ & $y_j(t)=a_j(t-\tau_j)$ & $T_j\to T_j\,e^{-i\omega(\tau_j-\tau_r)}$ \;(phase linear in $\omega$) & $|\tau|$: 0.01\,ms--1\,s. Anchor: GPS-PPS ($\mu$s), NTP (ms), unsynchronised start ($\ge$ one sample, 0.1\,s) \\
+\textbf{Clock drift} $\delta_j$ & $\tau_j(t)=\delta_j\,t$ \;(separate clocks) & per Welch segment $k$ (centre $t_k$): $S_{jr}\to S_{jr}\,c_j(\omega)$, with $c_j=\tfrac1K\sum_k e^{-i\omega(\delta_j-\delta_r)t_k}$; auto-spectra unchanged. Effects: a mean phase $\approx\omega\Delta\delta\,T/2$ and a magnitude loss $|c_j|\approx|\operatorname{sinc}(\omega\Delta\delta\,T/2)|$ & $|\Delta\delta|$: 0.1--100\,ppm. Anchor: $\pm20$\,ppm crystals $\Rightarrow$ 40\,ppm relative, 0.26\,s over 109\,min, a phase of $\approx$1.1\,rad and $\approx$17\% magnitude loss at 8.3\,rad/s \\
+\textbf{Tilt} $\vartheta_j$ & sensor axis tilted by $\vartheta_j$ from the floe normal: gravity projects through the surface slope $\phi_j(t)=\partial w/\partial n$, giving $y_j\approx a_j-g\,\vartheta_j\,\phi_j(t)$ & $H_j\to H_j-g\,\vartheta_j\,H^{\phi}_j$, with $H^\phi_j$ the slope FRF from the EMM. Relative size $\approx\vartheta\,g k/\omega^2\approx\vartheta$, i.e.\ $\approx1.7\%$ per degree & $\vartheta$: 0.1--10$^\circ$, tilt azimuth radial and tangential (worst reported). Anchor: achievable mounting accuracy; static tilt can be measured from the DC gravity vector \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Checks on the drift model.}
+\begin{itemize}
+\item Drift \emph{within} a segment is negligible: 204.8\,s $\times$ 40\,ppm = 8\,ms, which costs under 0.1\% of magnitude even at the band top. So drift acts only through the segment centres $t_k$.
+\item Drift also lowers the coherence, which inflates the true $\Sigma$. Following V1 and V2, the frozen nominal ruler is kept, and the true scatter is reported separately as a diagnostic.
+\end{itemize}
+
+\textbf{Tilt, horizontal motion.} A tilted sensor also picks up horizontal floe acceleration ($\approx\vartheta\,a_h$). The thin-plate EMM has no horizontal motion, so this term is not modelled. For a freely floating floe $a_h$ is of the same order as $a_z$, so this term may be comparable to the gravity term. The F4 tilt tolerance is therefore a lower bound on the true sensitivity, and the paper will say so.
+
+\head{4. Which sensors err (p0, Level 2C, reference s26, LSM6DSV16X)}
+For gain and timing, three cases:
+\begin{enumerate}[label=(\alph*)]
+\item the reference only;
+\item one non-reference sensor, the worst of the three;
+\item all four sensors at the same magnitude, worst of the $2^4$ sign patterns.
+\end{enumerate}
+Drift is case (b), one clock against the reference, plus case (c) with independent clocks at $\pm\delta$. Tilt is (b) and (c). A second design, the D1 two-sensor optimum $s6{+}s18$, is run with the headline noise to check that the conclusions do not depend on the layout.
+
+\head{5. Optional F4b: estimate the offset instead of tolerating it}
+Timing offset and gain could be added to the inverse as nuisance parameters, as the heading was in D3a. Their cost is then a loss of precision, not a bias. The F4b question is how much $\sigma_{\ln\beta}$ grows when $\tau_j$, or $g_j$, is estimated. A pure linear phase looks different from floe physics, so this may come almost for free. This is a few hours of work, and only if time allows; it would be decided after the F4 results.
+
+\head{6. Outputs and tests}
+\textbf{\texttt{runF4Metrology.m}} produces:
+\begin{itemize}
+\item a tolerance table: error type $\times$ case $\times$ criterion, in physical units;
+\item one figure with four panels of $e_\beta$ against error size, log--log, with the 1/5/20\% lines and the physical anchors marked;
+\item CSV files and the raw records.
+\end{itemize}
+\textbf{\texttt{testF4Metrology.m}}, written and passing before the run:
+\begin{enumerate}[label=\arabic*.]
+\item Zero error gives $b=0$ exactly, for every model.
+\item A reference-only gain $g$ scales every $T_j$ by $1/(1+g)$ exactly; a gain applied to all sensors equally gives $b=0$.
+\item A timing offset is a pure phase rotation, and $|T_j|$ is unchanged.
+\item Drift with $\delta=0$ gives no change. Also, $c_j(\omega)$ agrees with a brute-force check: Welch on synthetic records resampled on a drifted time base, within Monte Carlo error.
+\item Tilt is linear at small $\vartheta$: $d_\text{sys}/\vartheta$ is constant to 1\%. Also, the slope FRF agrees with a finite difference at two step sizes.
+\item Consistency: the F4 bias projected here equals the same bias passed through \texttt{evaluateScenario}'s \texttt{sysBias} path, to $10^{-12}$, as in R3.
+\end{enumerate}
+
+\head{7. Inputs needed, and plan}
+\begin{itemize}
+\item \textbf{Justin:} Do the loggers share a clock, or are they synchronised by GPS-PPS or NTP? Which sensor would be the reference? How accurately can the sensors be levelled? This sets which anchors are realistic, and whether drift is a headline result or a footnote.
+\item \textbf{Datasheets:} the sensitivity tolerance of the LSM6DSV16X and ICM-42688-P, quoted from the datasheet.
+\item \textbf{Schedule:}
+  \begin{itemize}
+  \item Tue 1 Dec: code and tests (\texttt{f4Tools}, run script, tester).
+  \item Wed 2 Dec: runs and results table.
+  \item Results join \texttt{reclassifyStudies} and \texttt{class\_delta.md}.
+  \end{itemize}
+\end{itemize}
+\end{document}
