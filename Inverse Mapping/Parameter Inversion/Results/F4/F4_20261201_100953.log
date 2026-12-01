@@ -1,0 +1,544 @@
+
+==== F4: Sensor metrology errors ====
+  started 2026-12-01 10:09:53 on MATLAB 26.2.0.3386108 (R2026b), code commit d13b909
+  results in C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4
+
+  working tree clean (.m files): the code that runs is commit d13b909
+
+Step 1: 2 designs, LSM6DSV16X, setting F, truncation [800 10 25 20000]
+  p0_level2C   p0, Level 2C (s2 s6 s14 s26), reference s26: sigma [0.0500% 0.0084%], d_W 0.436, Identifiable; 4 layout sensors, 16 patterns max (3 s)
+  D1_ns2       p0, D1 n_s = 2 optimum s6 + s18, reference s6: sigma [0.0627% 0.0145%], d_W 0.476, Identifiable; 2 layout sensors, 4 patterns max (91 s)
+
+Step 2 (p0_level2C): worst pattern per magnitude (e_beta = total error in ln beta; |dbeta| = systematic only)
+  gain   ref               x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.054%    0.001%     0.539     0.812  Marginal         Identifiable    
+                     0.01778 %      0.054%    0.001%     0.958     1.194  Not identifiable Identifiable    
+                     0.03162 %      0.054%    0.002%     1.704     1.913  Not identifiable Identifiable    
+                     0.05623 %      0.055%    0.003%     3.032     3.223  Not identifiable Identifiable    
+                         0.1 %      0.056%    0.005%     5.394     5.574  Not identifiable Identifiable    
+                      0.1778 %      0.058%    0.010%     9.599     9.773  Not identifiable Identifiable    
+                      0.3162 %      0.062%    0.017%    17.093    17.264  Not identifiable Identifiable    
+                      0.5623 %      0.071%    0.031%    30.472    30.640  Not identifiable Identifiable    
+                           1 %      0.089%    0.055%    54.427    54.594  Not identifiable Identifiable    
+                       1.778 %      0.125%    0.098%    97.553    97.720  Not identifiable Identifiable    
+                       3.162 %      0.192%    0.176%   175.956   176.122  Not identifiable Identifiable    
+                       5.623 %      0.311%    0.321%   321.058   321.225  Not identifiable Identifiable    
+                          10 %      0.582%    0.598%   598.695   598.861  Not identifiable Identifiable    
+  gain   oneNonRef         x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.057%    0.008%     0.424     0.793  Marginal         Identifiable    
+                     0.01778 %      0.060%    0.013%     0.755     1.104  Not identifiable Identifiable    
+                     0.03162 %      0.066%    0.024%     1.342     1.676  Not identifiable Identifiable    
+                     0.05623 %      0.080%    0.042%     2.386     2.709  Not identifiable Identifiable    
+                         0.1 %      0.107%    0.075%     4.243     4.558  Not identifiable Identifiable    
+                      0.1778 %      0.162%    0.134%     7.546     7.857  Not identifiable Identifiable    
+                      0.3162 %      0.263%    0.238%    13.419    13.727  Not identifiable Identifiable    
+                      0.5623 %      0.446%    0.424%    23.863    24.169  Not identifiable Identifiable    
+                           1 %      0.773%    0.755%    42.434    42.740  Not identifiable Identifiable    
+                       1.778 %      1.358%    1.346%    75.460    75.765  Not identifiable Identifiable    
+                       3.162 %      2.398%    2.406%   134.189   134.494  Not identifiable Identifiable    
+                       5.623 %      4.248%    4.319%   238.626   238.930  Not identifiable Identifiable    
+                          10 %      7.539%    7.808%   424.343   424.647  Not identifiable Marginal        
+  gain   all               x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.062%    0.016%     1.627     1.883  Not identifiable Identifiable    
+                     0.01778 %      0.070%    0.029%     2.894     3.134  Not identifiable Identifiable    
+                     0.03162 %      0.087%    0.051%     5.147     5.378  Not identifiable Identifiable    
+                     0.05623 %      0.121%    0.091%     9.155     9.380  Not identifiable Identifiable    
+                         0.1 %      0.188%    0.161%    16.288    16.510  Not identifiable Identifiable    
+                      0.1778 %      0.310%    0.287%    28.987    29.207  Not identifiable Identifiable    
+                      0.3162 %      0.530%    0.510%    51.619    51.837  Not identifiable Identifiable    
+                      0.5623 %      0.923%    0.907%    92.020    92.238  Not identifiable Identifiable    
+                           1 %      1.616%    1.615%   164.360   164.578  Not identifiable Identifiable    
+                       1.778 %      2.898%    2.876%   294.595   294.812  Not identifiable Identifiable    
+                       3.162 %      5.243%    5.127%   531.359   531.576  Not identifiable Marginal        
+                       5.623 %      9.583%    9.373%   969.545   969.762  Not identifiable Marginal        
+                          10 %     17.887%   18.185%  1807.964  1808.181  Not identifiable Marginal        
+  timing ref               x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.060%    0.014%     0.379     0.679  Marginal         Identifiable    
+                     0.02154 ms     0.070%    0.029%     0.817     1.064  Not identifiable Identifiable    
+                     0.04642 ms     0.097%    0.064%     1.759     1.969  Not identifiable Identifiable    
+                         0.1 ms     0.165%    0.137%     3.791     3.979  Not identifiable Identifiable    
+                      0.2154 ms     0.319%    0.295%     8.169     8.347  Not identifiable Identifiable    
+                      0.4642 ms     0.657%    0.637%    17.610    17.782  Not identifiable Identifiable    
+                           1 ms     1.389%    1.377%    37.983    38.152  Not identifiable Identifiable    
+                       2.154 ms     2.968%    2.991%    82.032    82.199  Not identifiable Identifiable    
+                       4.642 ms     6.370%    6.556%   177.654   177.819  Not identifiable Marginal        
+                          10 ms    13.695%   14.654%   386.924   387.083  Not identifiable Marginal        
+                       21.54 ms    29.404%   34.157%   852.017   852.167  Not identifiable Not identifiable
+                       46.42 ms    62.455%   86.703%  1910.583  1910.713  Not identifiable Not identifiable
+                         100 ms   125.587%  251.018%  4348.456  4348.545  Not identifiable Not identifiable
+                       215.4 ms   189.837%  567.369%  9210.287  9210.293  Not identifiable Not identifiable
+                       464.2 ms    38.943%   47.585% 10595.832 10595.639  Not identifiable Not identifiable
+                        1000 ms   112.783%  208.832%  4140.237  4140.309  Not identifiable Not identifiable
+  timing oneNonRef         x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.061%    0.015%     0.357     0.727  Marginal         Identifiable    
+                     0.02154 ms     0.072%    0.032%     0.769     1.112  Not identifiable Identifiable    
+                     0.04642 ms     0.102%    0.069%     1.657     1.979  Not identifiable Identifiable    
+                         0.1 ms     0.176%    0.149%     3.571     3.878  Not identifiable Identifiable    
+                      0.2154 ms     0.344%    0.321%     7.694     7.990  Not identifiable Identifiable    
+                      0.4642 ms     0.712%    0.692%    16.585    16.854  Not identifiable Identifiable    
+                           1 ms     1.507%    1.498%    35.769    35.925  Not identifiable Identifiable    
+                       2.154 ms     3.224%    3.255%    77.236    76.941  Not identifiable Identifiable    
+                       4.642 ms     6.923%    7.147%   167.194   166.898  Not identifiable Marginal        
+                          10 ms    14.895%   16.038%   363.785   363.488  Not identifiable Marginal        
+                       21.54 ms    32.025%   37.720%   799.220   798.922  Not identifiable Not identifiable
+                       46.42 ms    68.240%   97.822%  1782.101  1781.801  Not identifiable Not identifiable
+                         100 ms   138.472%  299.292%  3999.312  3999.009  Not identifiable Not identifiable
+                       215.4 ms   218.006%  784.503%  8187.042  8186.738  Not identifiable Not identifiable
+                       464.2 ms   178.563%  277.954%  8487.163  8486.884  Not identifiable Not identifiable
+                        1000 ms   112.699%  192.696%  3995.162  3995.231  Not identifiable Not identifiable
+  timing all               x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.077%    0.039%     0.915     1.226  Not identifiable Identifiable    
+                     0.02154 ms     0.116%    0.084%     1.971     2.145  Not identifiable Identifiable    
+                     0.04642 ms     0.208%    0.182%     4.246     4.269  Not identifiable Identifiable    
+                         0.1 ms     0.414%    0.392%     9.151     9.158  Not identifiable Identifiable    
+                      0.2154 ms     0.864%    0.847%    19.730    19.731  Not identifiable Identifiable    
+                      0.4642 ms     1.838%    1.834%    42.569    42.568  Not identifiable Identifiable    
+                           1 ms     3.939%    3.996%    92.006    92.002  Not identifiable Identifiable    
+                       2.154 ms     8.479%    8.827%   199.571   199.565  Not identifiable Marginal        
+                       4.642 ms    18.317%   20.078%   436.143   436.132  Not identifiable Marginal        
+                          10 ms    39.714%   48.727%   967.357   967.337  Not identifiable Not identifiable
+                       21.54 ms    86.199%  136.739%  2202.237  2202.201  Not identifiable Not identifiable
+                       46.42 ms   182.659%  521.142%  5172.883  5172.816  Not identifiable Not identifiable
+                         100 ms   324.993% 2478.332% 11756.789 11756.669  Not identifiable Not identifiable
+                       215.4 ms   157.442%  370.684% 16410.209 16410.001  Not identifiable Not identifiable
+                       464.2 ms   129.863%  266.354%  5067.394  5067.228  Not identifiable Not identifiable
+                        1000 ms   125.434%  250.482%  9543.558  9543.339  Not identifiable Not identifiable
+  drift  ref               x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    0.471%    0.449%    12.431    12.605  Not identifiable Identifiable    
+                      0.1778 ppm    0.819%    0.800%    22.122    22.293  Not identifiable Identifiable    
+                      0.3162 ppm    1.438%    1.428%    39.389    39.558  Not identifiable Identifiable    
+                      0.5623 ppm    2.541%    2.553%    70.203    70.370  Not identifiable Identifiable    
+                           1 ppm    4.503%    4.585%   125.336   125.500  Not identifiable Identifiable    
+                       1.778 ppm    7.990%    8.296%   224.417   224.579  Not identifiable Marginal        
+                       3.162 ppm   14.179%   15.210%   403.775   403.931  Not identifiable Marginal        
+                       5.623 ppm   25.110%   28.518%   731.961   732.109  Not identifiable Not identifiable
+                          10 ppm   44.107%   55.406%  1340.236  1340.368  Not identifiable Not identifiable
+                       17.78 ppm   75.389%  112.484%  2472.454  2472.560  Not identifiable Not identifiable
+                       31.62 ppm  117.858%  224.912%  4483.006  4483.068  Not identifiable Not identifiable
+                       56.23 ppm  136.500%  291.493%  7232.671  7232.661  Not identifiable Not identifiable
+                         100 ppm   51.631%   67.550%  7786.891  7786.772  Not identifiable Not identifiable
+  drift  oneNonRef         x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    0.510%    0.488%    11.708    11.988  Not identifiable Identifiable    
+                      0.1778 ppm    0.888%    0.870%    20.834    21.069  Not identifiable Identifiable    
+                      0.3162 ppm    1.561%    1.552%    37.092    37.188  Not identifiable Identifiable    
+                      0.5623 ppm    2.760%    2.778%    66.096    65.800  Not identifiable Identifiable    
+                           1 ppm    4.893%    4.994%   117.963   117.667  Not identifiable Identifiable    
+                       1.778 ppm    8.687%    9.054%   211.088   210.792  Not identifiable Marginal        
+                       3.162 ppm   15.428%   16.658%   379.365   379.068  Not identifiable Marginal        
+                       5.623 ppm   27.358%   31.440%   686.236   685.938  Not identifiable Not identifiable
+                          10 ppm   48.176%   61.859%  1251.302  1251.002  Not identifiable Not identifiable
+                       17.78 ppm   82.791%  128.808%  2289.929  2289.628  Not identifiable Not identifiable
+                       31.62 ppm  131.281%  271.585%  4091.221  4090.917  Not identifiable Not identifiable
+                       56.23 ppm  160.131%  395.855%  6446.234  6445.932  Not identifiable Not identifiable
+                         100 ppm  102.929%  137.499%  6776.302  6776.015  Not identifiable Not identifiable
+  drift  all               x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    1.304%    1.291%    30.047    30.046  Not identifiable Identifiable    
+                      0.1778 ppm    2.303%    2.309%    53.539    53.537  Not identifiable Identifiable    
+                      0.3162 ppm    4.083%    4.147%    95.546    95.542  Not identifiable Identifiable    
+                      0.5623 ppm    7.259%    7.507%   170.971   170.964  Not identifiable Marginal        
+                           1 ppm   12.930%   13.781%   307.346   307.336  Not identifiable Marginal        
+                       1.778 ppm   23.082%   25.937%   556.746   556.731  Not identifiable Not identifiable
+                       3.162 ppm   41.262%   51.047%  1020.662  1020.637  Not identifiable Not identifiable
+                       5.623 ppm   73.558%  108.628%  1901.825  1901.785  Not identifiable Not identifiable
+                          10 ppm  128.453%  261.226%  3594.104  3594.040  Not identifiable Not identifiable
+                       17.78 ppm  206.129%  685.457%  6678.650  6678.552  Not identifiable Not identifiable
+                       31.62 ppm  245.179% 1060.685% 10773.846 10773.701  Not identifiable Not identifiable
+                       56.23 ppm  123.361%  243.290% 10841.112 10840.919  Not identifiable Not identifiable
+                         100 ppm  122.772%  241.274%  8739.960  8739.761  Not identifiable Not identifiable
+  tilt   ref               x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.179%    0.152%     3.082     3.459  Not identifiable Identifiable    
+                      0.1778 deg    0.295%    0.272%     5.487     5.861  Not identifiable Identifiable    
+                      0.3162 deg    0.506%    0.484%     9.777    10.150  Not identifiable Identifiable    
+                      0.5623 deg    0.884%    0.866%    17.450    17.822  Not identifiable Identifiable    
+                           1 deg    1.565%    1.556%    31.237    31.607  Not identifiable Identifiable    
+                       1.778 deg    2.798%    2.816%    56.219    56.588  Not identifiable Identifiable    
+                       3.162 deg    5.067%    5.176%   102.215   102.583  Not identifiable Marginal        
+                       5.623 deg    9.363%    9.793%   189.593   189.958  Not identifiable Marginal        
+                          10 deg   17.990%   19.686%   366.721   367.078  Not identifiable Marginal        
+  tilt   oneNonRef         x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.343%    0.320%     8.730     9.002  Not identifiable Identifiable    
+                      0.1778 deg    0.591%    0.570%    15.533    15.775  Not identifiable Identifiable    
+                      0.3162 deg    1.033%    1.017%    27.651    27.803  Not identifiable Identifiable    
+                      0.5623 deg    1.820%    1.816%    49.260    49.132  Not identifiable Identifiable    
+                           1 deg    3.223%    3.254%    87.876    87.598  Not identifiable Identifiable    
+                       1.778 deg    5.721%    5.866%   157.143   156.865  Not identifiable Marginal        
+                       3.162 deg   10.173%   10.687%   282.168   281.889  Not identifiable Marginal        
+                       5.623 deg   18.119%   19.841%   510.140   509.860  Not identifiable Marginal        
+                          10 deg   32.294%   38.091%   932.220   931.940  Not identifiable Not identifiable
+  tilt   all               x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.746%    0.727%    19.324    19.739  Not identifiable Identifiable    
+                      0.1778 deg    1.311%    1.298%    34.390    34.805  Not identifiable Identifiable    
+                      0.3162 deg    2.318%    2.324%    61.239    61.654  Not identifiable Identifiable    
+                      0.5623 deg    4.119%    4.184%   109.166   109.581  Not identifiable Identifiable    
+                           1 deg    7.350%    7.606%   194.975   195.390  Not identifiable Marginal        
+                       1.778 deg   13.189%   14.076%   349.438   349.854  Not identifiable Marginal        
+                       3.162 deg   23.876%   26.942%   630.224   630.640  Not identifiable Not identifiable
+                       5.623 deg   43.901%   55.087%  1149.950  1150.367  Not identifiable Not identifiable
+                          10 deg   83.133%  129.591%  2145.260  2145.679  Not identifiable Not identifiable
+
+Step 2 (D1_ns2): worst pattern per magnitude (e_beta = total error in ln beta; |dbeta| = systematic only)
+  gain   ref               x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.067%    0.000%     0.532     0.908  Marginal         Identifiable    
+                     0.01778 %      0.067%    0.001%     0.946     1.297  Not identifiable Identifiable    
+                     0.03162 %      0.067%    0.001%     1.683     2.013  Not identifiable Identifiable    
+                     0.05623 %      0.068%    0.002%     2.994     3.308  Not identifiable Identifiable    
+                         0.1 %      0.068%    0.003%     5.326     5.624  Not identifiable Identifiable    
+                      0.1778 %      0.069%    0.005%     9.478     9.748  Not identifiable Identifiable    
+                      0.3162 %      0.071%    0.009%    16.879    17.073  Not identifiable Identifiable    
+                      0.5623 %      0.074%    0.016%    30.089    30.052  Not identifiable Identifiable    
+                           1 %      0.081%    0.029%    53.744    53.449  Not identifiable Identifiable    
+                       1.778 %      0.097%    0.052%    96.329    96.033  Not identifiable Identifiable    
+                       3.162 %      0.128%    0.094%   173.748   173.452  Not identifiable Identifiable    
+                       5.623 %      0.187%    0.171%   317.029   316.733  Not identifiable Identifiable    
+                          10 %      0.302%    0.318%   591.182   590.885  Not identifiable Identifiable    
+  gain   oneNonRef         x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.067%    0.000%     0.532     0.908  Marginal         Identifiable    
+                     0.01778 %      0.067%    0.001%     0.946     1.297  Not identifiable Identifiable    
+                     0.03162 %      0.067%    0.001%     1.683     2.014  Not identifiable Identifiable    
+                     0.05623 %      0.068%    0.002%     2.992     3.310  Not identifiable Identifiable    
+                         0.1 %      0.068%    0.003%     5.321     5.629  Not identifiable Identifiable    
+                      0.1778 %      0.069%    0.005%     9.462     9.765  Not identifiable Identifiable    
+                      0.3162 %      0.071%    0.009%    16.825    17.126  Not identifiable Identifiable    
+                      0.5623 %      0.074%    0.016%    29.920    30.219  Not identifiable Identifiable    
+                           1 %      0.082%    0.029%    53.206    53.504  Not identifiable Identifiable    
+                       1.778 %      0.097%    0.051%    94.616    94.913  Not identifiable Identifiable    
+                       3.162 %      0.130%    0.091%   168.253   168.550  Not identifiable Identifiable    
+                       5.623 %      0.195%    0.162%   299.201   299.498  Not identifiable Identifiable    
+                          10 %      0.317%    0.287%   532.064   532.360  Not identifiable Identifiable    
+  gain   all               x %      e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 %      0.067%    0.001%     1.064     1.411  Not identifiable Identifiable    
+                     0.01778 %      0.067%    0.001%     1.893     2.220  Not identifiable Identifiable    
+                     0.03162 %      0.068%    0.002%     3.366     3.679  Not identifiable Identifiable    
+                     0.05623 %      0.068%    0.003%     5.987     6.288  Not identifiable Identifiable    
+                         0.1 %      0.069%    0.006%    10.652    10.933  Not identifiable Identifiable    
+                      0.1778 %      0.071%    0.010%    18.957    19.190  Not identifiable Identifiable    
+                      0.3162 %      0.075%    0.018%    33.757    33.843  Not identifiable Identifiable    
+                      0.5623 %      0.084%    0.032%    60.179    59.883  Not identifiable Identifiable    
+                           1 %      0.102%    0.058%   107.488   107.192  Not identifiable Identifiable    
+                       1.778 %      0.139%    0.104%   192.658   192.361  Not identifiable Identifiable    
+                       3.162 %      0.209%    0.187%   347.495   347.199  Not identifiable Identifiable    
+                       5.623 %      0.335%    0.342%   634.058   633.762  Not identifiable Identifiable    
+                          10 %      0.618%    0.636%  1182.363  1182.067  Not identifiable Identifiable    
+  timing ref               x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.078%    0.022%     0.354     0.774  Marginal         Identifiable    
+                     0.02154 ms     0.095%    0.048%     0.762     1.158  Not identifiable Identifiable    
+                     0.04642 ms     0.141%    0.103%     1.642     2.018  Not identifiable Identifiable    
+                         0.1 ms     0.253%    0.221%     3.538     3.901  Not identifiable Identifiable    
+                      0.2154 ms     0.504%    0.478%     7.623     7.979  Not identifiable Identifiable    
+                      0.4642 ms     1.052%    1.032%    16.424    16.775  Not identifiable Identifiable    
+                           1 ms     2.236%    2.237%    35.385    35.731  Not identifiable Identifiable    
+                       2.154 ms     4.791%    4.882%    76.241    76.568  Not identifiable Identifiable    
+                       4.642 ms    10.298%   10.820%   164.283   164.518  Not identifiable Marginal        
+                          10 ms    22.171%   24.791%   354.031   353.839  Not identifiable Not identifiable
+                       21.54 ms    47.715%   61.110%   762.892   762.569  Not identifiable Not identifiable
+                       46.42 ms   101.853%  176.847%  1641.402  1641.113  Not identifiable Not identifiable
+                         100 ms   207.239%  694.194%  3496.048  3495.837  Not identifiable Not identifiable
+                       215.4 ms   323.683% 2444.687%  7029.105  7029.079  Not identifiable Not identifiable
+                       464.2 ms    46.740%   59.546% 10215.431 10215.703  Not identifiable Not identifiable
+                        1000 ms   182.749%  521.677%  4221.441  4221.499  Not identifiable Not identifiable
+  timing oneNonRef         x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.078%    0.022%     0.354     0.774  Marginal         Identifiable    
+                     0.02154 ms     0.095%    0.048%     0.762     1.158  Not identifiable Identifiable    
+                     0.04642 ms     0.141%    0.103%     1.642     2.018  Not identifiable Identifiable    
+                         0.1 ms     0.253%    0.221%     3.538     3.901  Not identifiable Identifiable    
+                      0.2154 ms     0.504%    0.478%     7.623     7.979  Not identifiable Identifiable    
+                      0.4642 ms     1.052%    1.032%    16.424    16.775  Not identifiable Identifiable    
+                           1 ms     2.236%    2.237%    35.385    35.731  Not identifiable Identifiable    
+                       2.154 ms     4.791%    4.882%    76.241    76.568  Not identifiable Identifiable    
+                       4.642 ms    10.298%   10.820%   164.283   164.518  Not identifiable Marginal        
+                          10 ms    22.171%   24.791%   354.031   353.839  Not identifiable Not identifiable
+                       21.54 ms    47.715%   61.110%   762.892   762.569  Not identifiable Not identifiable
+                       46.42 ms   101.853%  176.847%  1641.402  1641.113  Not identifiable Not identifiable
+                         100 ms   207.239%  694.194%  3496.048  3495.837  Not identifiable Not identifiable
+                       215.4 ms   323.683% 2444.687%  7029.105  7029.079  Not identifiable Not identifiable
+                       464.2 ms    46.740%   59.546% 10215.431 10215.703  Not identifiable Not identifiable
+                        1000 ms   182.749%  521.677%  4221.441  4221.499  Not identifiable Not identifiable
+  timing all               x ms     e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                        0.01 ms     0.092%    0.044%     0.708     1.105  Not identifiable Identifiable    
+                     0.02154 ms     0.134%    0.095%     1.525     1.902  Not identifiable Identifiable    
+                     0.04642 ms     0.237%    0.206%     3.285     3.648  Not identifiable Identifiable    
+                         0.1 ms     0.470%    0.443%     7.077     7.433  Not identifiable Identifiable    
+                      0.2154 ms     0.979%    0.958%    15.246    15.598  Not identifiable Identifiable    
+                      0.4642 ms     2.078%    2.075%    32.848    33.195  Not identifiable Identifiable    
+                           1 ms     4.449%    4.524%    70.775    71.105  Not identifiable Identifiable    
+                       2.154 ms     9.561%   10.007%   152.503   152.755  Not identifiable Marginal        
+                       4.642 ms    20.582%   22.825%   328.644   328.527  Not identifiable Not identifiable
+                          10 ms    44.305%   55.709%   708.208   707.884  Not identifiable Not identifiable
+                       21.54 ms    94.727%  157.806%  1524.233  1523.939  Not identifiable Not identifiable
+                       46.42 ms   194.456%  598.889%  3252.699  3252.477  Not identifiable Not identifiable
+                         100 ms   319.495% 2340.315%  6611.481  6611.429  Not identifiable Not identifiable
+                       215.4 ms    39.183%   47.934% 10170.722 10171.038  Not identifiable Not identifiable
+                       464.2 ms    76.457%  114.756%  2763.485  2763.585  Not identifiable Not identifiable
+                        1000 ms    82.403%  127.912%  6893.113  6893.473  Not identifiable Not identifiable
+  drift  ref               x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    0.751%    0.727%    11.594    11.948  Not identifiable Identifiable    
+                      0.1778 ppm    1.314%    1.297%    20.619    20.969  Not identifiable Identifiable    
+                      0.3162 ppm    2.317%    2.319%    36.667    37.012  Not identifiable Identifiable    
+                      0.5623 ppm    4.101%    4.161%    65.209    65.537  Not identifiable Identifiable    
+                           1 ppm    7.276%    7.522%   115.973   116.249  Not identifiable Marginal        
+                       1.778 ppm   12.926%   13.771%   206.262   206.372  Not identifiable Marginal        
+                       3.162 ppm   22.970%   25.793%   366.822   366.490  Not identifiable Not identifiable
+                       5.623 ppm   40.768%   50.298%   652.059   651.740  Not identifiable Not identifiable
+                          10 ppm   71.886%  105.162%  1156.763  1156.470  Not identifiable Not identifiable
+                       17.78 ppm  123.758%  244.644%  2037.101  2036.855  Not identifiable Not identifiable
+                       31.62 ppm  196.207%  611.239%  3497.225  3497.069  Not identifiable Not identifiable
+                       56.23 ppm  233.479%  932.485%  5498.902  5498.908  Not identifiable Not identifiable
+                         100 ppm   85.878%  135.973%  6412.331  6412.549  Not identifiable Not identifiable
+  drift  oneNonRef         x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    0.751%    0.727%    11.594    11.948  Not identifiable Identifiable    
+                      0.1778 ppm    1.314%    1.297%    20.619    20.969  Not identifiable Identifiable    
+                      0.3162 ppm    2.317%    2.319%    36.667    37.012  Not identifiable Identifiable    
+                      0.5623 ppm    4.101%    4.161%    65.209    65.537  Not identifiable Identifiable    
+                           1 ppm    7.276%    7.522%   115.973   116.249  Not identifiable Marginal        
+                       1.778 ppm   12.926%   13.771%   206.262   206.372  Not identifiable Marginal        
+                       3.162 ppm   22.970%   25.793%   366.822   366.490  Not identifiable Not identifiable
+                       5.623 ppm   40.768%   50.298%   652.059   651.740  Not identifiable Not identifiable
+                          10 ppm   71.886%  105.162%  1156.763  1156.470  Not identifiable Not identifiable
+                       17.78 ppm  123.758%  244.644%  2037.101  2036.855  Not identifiable Not identifiable
+                       31.62 ppm  196.207%  611.239%  3497.225  3497.069  Not identifiable Not identifiable
+                       56.23 ppm  233.479%  932.485%  5498.902  5498.908  Not identifiable Not identifiable
+                         100 ppm   85.878%  135.973%  6412.331  6412.549  Not identifiable Not identifiable
+  drift  all               x ppm    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 ppm    1.474%    1.460%    23.190    23.539  Not identifiable Identifiable    
+                      0.1778 ppm    2.602%    2.612%    41.240    41.582  Not identifiable Identifiable    
+                      0.3162 ppm    4.610%    4.693%    73.341    73.663  Not identifiable Identifiable    
+                      0.5623 ppm    8.181%    8.499%   130.437   130.693  Not identifiable Marginal        
+                           1 ppm   14.536%   15.618%   231.986   232.031  Not identifiable Marginal        
+                       1.778 ppm   25.829%   29.441%   412.552   412.222  Not identifiable Not identifiable
+                       3.162 ppm   45.810%   58.070%   733.185   732.871  Not identifiable Not identifiable
+                       5.623 ppm   80.553%  123.735%  1299.579  1299.293  Not identifiable Not identifiable
+                          10 ppm  137.335%  294.764%  2281.763  2281.531  Not identifiable Not identifiable
+                       17.78 ppm  210.614%  721.455%  3877.147  3877.018  Not identifiable Not identifiable
+                       31.62 ppm  222.176%  822.140%  5882.197  5882.246  Not identifiable Not identifiable
+                       56.23 ppm   44.670%   56.278%  6148.799  6149.048  Not identifiable Not identifiable
+                         100 ppm   57.772%   78.155%  5439.243  5439.487  Not identifiable Not identifiable
+  tilt   ref               x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.513%    0.487%     7.859     8.271  Not identifiable Identifiable    
+                      0.1778 deg    0.889%    0.867%    13.983    14.372  Not identifiable Identifiable    
+                      0.3162 deg    1.558%    1.545%    24.888    25.208  Not identifiable Identifiable    
+                      0.5623 deg    2.746%    2.759%    44.328    44.431  Not identifiable Identifiable    
+                           1 deg    4.874%    4.943%    79.051    78.634  Not identifiable Identifiable    
+                       1.778 deg    8.735%    8.905%   141.286   140.870  Not identifiable Marginal        
+                       3.162 deg   15.716%   16.203%   253.538   253.125  Not identifiable Marginal        
+                       5.623 deg   28.495%   30.001%   458.350   457.940  Not identifiable Not identifiable
+                          10 deg   52.429%   57.246%   840.037   839.636  Not identifiable Not identifiable
+  tilt   oneNonRef         x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.440%    0.413%     7.130     7.591  Not identifiable Identifiable    
+                      0.1778 deg    0.759%    0.736%    12.684    13.144  Not identifiable Identifiable    
+                      0.3162 deg    1.328%    1.312%    22.569    23.030  Not identifiable Identifiable    
+                      0.5623 deg    2.342%    2.345%    40.179    40.639  Not identifiable Identifiable    
+                           1 deg    4.146%    4.208%    71.590    72.051  Not identifiable Identifiable    
+                       1.778 deg    7.353%    7.605%   127.751   128.212  Not identifiable Marginal        
+                       3.162 deg   13.055%   13.918%   228.582   229.045  Not identifiable Marginal        
+                       5.623 deg   23.177%   26.053%   410.926   411.392  Not identifiable Not identifiable
+                          10 deg   41.073%   50.757%   744.736   745.205  Not identifiable Not identifiable
+  tilt   all               x deg    e_beta   |dbeta|     d_sys     d_tot  thesis           accuracy        
+                         0.1 deg    0.923%    0.901%    14.886    15.315  Not identifiable Identifiable    
+                      0.1778 deg    1.619%    1.607%    26.481    26.882  Not identifiable Identifiable    
+                      0.3162 deg    2.856%    2.873%    47.119    47.431  Not identifiable Identifiable    
+                      0.5623 deg    5.054%    5.153%    83.881    83.912  Not identifiable Marginal        
+                           1 deg    9.040%    9.307%   149.452   149.014  Not identifiable Marginal        
+                       1.778 deg   16.204%   17.010%   266.683   266.248  Not identifiable Marginal        
+                       3.162 deg   29.173%   31.731%   477.165   476.734  Not identifiable Not identifiable
+                       5.623 deg   52.924%   61.265%   857.960   857.539  Not identifiable Not identifiable
+                          10 deg   97.054%  124.677%  1556.176  1555.772  Not identifiable Not identifiable
+
+Step 3: tolerances (first crossing on the grid, bisection in log10 x to 0.005 decade)
+  p0_level2C
+    error  case         e_beta<=1%    e_beta<=5%   e_beta<=20%    d_sys<=0.5      d_sys<=1
+    gain   ref              > 10 %        > 10 %        > 10 %      < 0.01 %      0.0185 %
+    gain   oneNonRef         1.3 %        6.64 %        > 10 %      0.0118 %      0.0236 %
+    gain   all             0.613 %        3.01 %        > 10 %      < 0.01 %      < 0.01 %
+    timing ref            0.717 ms       3.64 ms       14.6 ms     0.0132 ms     0.0263 ms
+    timing oneNonRef      0.659 ms       3.35 ms       13.5 ms      0.014 ms      0.028 ms
+    timing all             0.25 ms       1.27 ms       5.06 ms     < 0.01 ms     0.0109 ms
+    drift  ref           0.218 ppm      1.11 ppm      4.47 ppm     < 0.1 ppm     < 0.1 ppm
+    drift  oneNonRef     0.201 ppm      1.02 ppm      4.09 ppm     < 0.1 ppm     < 0.1 ppm
+    drift  all           < 0.1 ppm     0.387 ppm      1.55 ppm     < 0.1 ppm     < 0.1 ppm
+    tilt   ref           0.635 deg      3.12 deg      > 10 deg     < 0.1 deg     < 0.1 deg
+    tilt   oneNonRef     0.306 deg      1.56 deg      6.18 deg     < 0.1 deg     < 0.1 deg
+    tilt   all           0.135 deg     0.682 deg      2.68 deg     < 0.1 deg     < 0.1 deg
+  D1_ns2
+    error  case         e_beta<=1%    e_beta<=5%   e_beta<=20%    d_sys<=0.5      d_sys<=1
+    gain   ref              > 10 %        > 10 %        > 10 %      < 0.01 %      0.0189 %
+    gain   oneNonRef        > 10 %        > 10 %        > 10 %      < 0.01 %      0.0189 %
+    gain   all              > 10 %        > 10 %        > 10 %      < 0.01 %      < 0.01 %
+    timing ref            0.441 ms       2.25 ms          9 ms     0.0141 ms     0.0283 ms
+    timing oneNonRef      0.441 ms       2.25 ms          9 ms     0.0141 ms     0.0283 ms
+    timing all             0.22 ms       1.12 ms       4.52 ms     < 0.01 ms     0.0141 ms
+    drift  ref           0.134 ppm     0.688 ppm      2.75 ppm     < 0.1 ppm     < 0.1 ppm
+    drift  oneNonRef     0.134 ppm     0.688 ppm      2.75 ppm     < 0.1 ppm     < 0.1 ppm
+    drift  all           < 0.1 ppm     0.344 ppm      1.38 ppm     < 0.1 ppm     < 0.1 ppm
+    tilt   ref           0.201 deg      1.02 deg      4.01 deg     < 0.1 deg     < 0.1 deg
+    tilt   oneNonRef     0.236 deg       1.2 deg      4.85 deg     < 0.1 deg     < 0.1 deg
+    tilt   all           0.109 deg     0.555 deg      2.18 deg     < 0.1 deg     < 0.1 deg
+
+Step 4: physical anchors (reported, not used to set anything)
+  p0_level2C   timing GPS-PPS                 0.001 ms  oneNonRef e_beta    0.054%  |dbeta|    0.001%  d_sys     0.036  Identifiable     Identifiable
+  p0_level2C   timing GPS-PPS                 0.001 ms  all       e_beta    0.055%  |dbeta|    0.004%  d_sys     0.091  Marginal         Identifiable
+  p0_level2C   timing NTP                         1 ms  oneNonRef e_beta    1.507%  |dbeta|    1.498%  d_sys    35.769  Not identifiable Identifiable
+  p0_level2C   timing NTP                         1 ms  all       e_beta    3.939%  |dbeta|    3.996%  d_sys    92.006  Not identifiable Identifiable
+  p0_level2C   timing one sample                100 ms  oneNonRef e_beta  138.472%  |dbeta|  299.292%  d_sys  3999.312  Not identifiable Not identifiable
+  p0_level2C   timing one sample                100 ms  all       e_beta  324.993%  |dbeta| 2478.332%  d_sys 11756.789  Not identifiable Not identifiable
+  p0_level2C   drift  one 20 ppm crystal         20 ppm oneNonRef e_beta   91.846%  |dbeta|  150.492%  d_sys  2587.375  Not identifiable Not identifiable
+  p0_level2C   drift  one 20 ppm crystal         20 ppm all       e_beta  221.498%  |dbeta|  815.940%  d_sys  7501.522  Not identifiable Not identifiable
+  p0_level2C   drift  two 20 ppm crystals        40 ppm oneNonRef e_beta  149.778%  |dbeta|  347.084%  d_sys  5053.924  Not identifiable Not identifiable
+  p0_level2C   drift  two 20 ppm crystals        40 ppm all       e_beta  213.128%  |dbeta|  742.395%  d_sys 11726.385  Not identifiable Not identifiable
+  p0_level2C   tilt   1 deg                       1 deg oneNonRef e_beta    3.223%  |dbeta|    3.254%  d_sys    87.876  Not identifiable Identifiable
+  p0_level2C   tilt   1 deg                       1 deg all       e_beta    7.350%  |dbeta|    7.606%  d_sys   194.975  Not identifiable Marginal
+  p0_level2C   tilt   2 deg                       2 deg oneNonRef e_beta    6.433%  |dbeta|    6.623%  d_sys   177.015  Not identifiable Marginal
+  p0_level2C   tilt   2 deg                       2 deg all       e_beta   14.875%  |dbeta|   16.015%  d_sys   393.889  Not identifiable Marginal
+  D1_ns2       timing GPS-PPS                 0.001 ms  oneNonRef e_beta    0.068%  |dbeta|    0.002%  d_sys     0.035  Marginal         Identifiable
+  D1_ns2       timing GPS-PPS                 0.001 ms  all       e_beta    0.069%  |dbeta|    0.004%  d_sys     0.071  Marginal         Identifiable
+  D1_ns2       timing NTP                         1 ms  oneNonRef e_beta    2.236%  |dbeta|    2.237%  d_sys    35.385  Not identifiable Identifiable
+  D1_ns2       timing NTP                         1 ms  all       e_beta    4.449%  |dbeta|    4.524%  d_sys    70.775  Not identifiable Identifiable
+  D1_ns2       timing one sample                100 ms  oneNonRef e_beta  207.239%  |dbeta|  694.194%  d_sys  3496.048  Not identifiable Not identifiable
+  D1_ns2       timing one sample                100 ms  all       e_beta  319.495%  |dbeta| 2340.315%  d_sys  6611.481  Not identifiable Not identifiable
+  D1_ns2       drift  one 20 ppm crystal         20 ppm oneNonRef e_beta  137.335%  |dbeta|  294.764%  d_sys  2281.763  Not identifiable Not identifiable
+  D1_ns2       drift  one 20 ppm crystal         20 ppm all       e_beta  223.039%  |dbeta|  830.132%  d_sys  4280.451  Not identifiable Not identifiable
+  D1_ns2       drift  two 20 ppm crystals        40 ppm oneNonRef e_beta  223.039%  |dbeta|  830.132%  d_sys  4280.451  Not identifiable Not identifiable
+  D1_ns2       drift  two 20 ppm crystals        40 ppm all       e_beta  167.896%  |dbeta|  435.869%  d_sys  6419.456  Not identifiable Not identifiable
+  D1_ns2       tilt   1 deg                       1 deg oneNonRef e_beta    4.146%  |dbeta|    4.208%  d_sys    71.590  Not identifiable Identifiable
+  D1_ns2       tilt   1 deg                       1 deg all       e_beta    9.040%  |dbeta|    9.307%  d_sys   149.452  Not identifiable Marginal
+  D1_ns2       tilt   2 deg                       2 deg oneNonRef e_beta    8.267%  |dbeta|    8.592%  d_sys   143.821  Not identifiable Marginal
+  D1_ns2       tilt   2 deg                       2 deg all       e_beta   18.262%  |dbeta|   19.279%  d_sys   300.228  Not identifiable Marginal
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4\F4_grid.csv
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4\F4_tolerances.csv
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4\F4_anchors.csv
+  figure 1 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4\figures\F4_fig1_metrology (.pdf, .png)
+
+F4: Sensor metrology errors
+run 20261201_100953, MATLAB 26.2.0.3386108 (R2026b), code commit d13b909, 128 s
+
+Designs: p0_level2C (p0, Level 2C (s2 s6 s14 s26), reference s26); D1_ns2 (p0, D1 n_s = 2 optimum s6 + s18, reference s6); LSM6DSV16X, setting F, truncation [800 10 25 20000].
+Tolerances (worst pattern; e_beta = total error in ln beta incl. sigma and the Welch bias):
+  p0_level2C  gain   ref       e_beta<=1%    > 10 %
+  p0_level2C  gain   ref       e_beta<=5%    > 10 %
+  p0_level2C  gain   ref       e_beta<=20%   > 10 %
+  p0_level2C  gain   ref       d_sys<=0.5    < 0.01 %
+  p0_level2C  gain   ref       d_sys<=1      0.0185 %
+  p0_level2C  gain   oneNonRef e_beta<=1%    1.3 %
+  p0_level2C  gain   oneNonRef e_beta<=5%    6.64 %
+  p0_level2C  gain   oneNonRef e_beta<=20%   > 10 %
+  p0_level2C  gain   oneNonRef d_sys<=0.5    0.0118 %
+  p0_level2C  gain   oneNonRef d_sys<=1      0.0236 %
+  p0_level2C  gain   all       e_beta<=1%    0.613 %
+  p0_level2C  gain   all       e_beta<=5%    3.01 %
+  p0_level2C  gain   all       e_beta<=20%   > 10 %
+  p0_level2C  gain   all       d_sys<=0.5    < 0.01 %
+  p0_level2C  gain   all       d_sys<=1      < 0.01 %
+  p0_level2C  timing ref       e_beta<=1%    0.717 ms
+  p0_level2C  timing ref       e_beta<=5%    3.64 ms
+  p0_level2C  timing ref       e_beta<=20%   14.6 ms
+  p0_level2C  timing ref       d_sys<=0.5    0.0132 ms
+  p0_level2C  timing ref       d_sys<=1      0.0263 ms
+  p0_level2C  timing oneNonRef e_beta<=1%    0.659 ms
+  p0_level2C  timing oneNonRef e_beta<=5%    3.35 ms
+  p0_level2C  timing oneNonRef e_beta<=20%   13.5 ms
+  p0_level2C  timing oneNonRef d_sys<=0.5    0.014 ms
+  p0_level2C  timing oneNonRef d_sys<=1      0.028 ms
+  p0_level2C  timing all       e_beta<=1%    0.25 ms
+  p0_level2C  timing all       e_beta<=5%    1.27 ms
+  p0_level2C  timing all       e_beta<=20%   5.06 ms
+  p0_level2C  timing all       d_sys<=0.5    < 0.01 ms
+  p0_level2C  timing all       d_sys<=1      0.0109 ms
+  p0_level2C  drift  ref       e_beta<=1%    0.218 ppm
+  p0_level2C  drift  ref       e_beta<=5%    1.11 ppm
+  p0_level2C  drift  ref       e_beta<=20%   4.47 ppm
+  p0_level2C  drift  ref       d_sys<=0.5    < 0.1 ppm
+  p0_level2C  drift  ref       d_sys<=1      < 0.1 ppm
+  p0_level2C  drift  oneNonRef e_beta<=1%    0.201 ppm
+  p0_level2C  drift  oneNonRef e_beta<=5%    1.02 ppm
+  p0_level2C  drift  oneNonRef e_beta<=20%   4.09 ppm
+  p0_level2C  drift  oneNonRef d_sys<=0.5    < 0.1 ppm
+  p0_level2C  drift  oneNonRef d_sys<=1      < 0.1 ppm
+  p0_level2C  drift  all       e_beta<=1%    < 0.1 ppm
+  p0_level2C  drift  all       e_beta<=5%    0.387 ppm
+  p0_level2C  drift  all       e_beta<=20%   1.55 ppm
+  p0_level2C  drift  all       d_sys<=0.5    < 0.1 ppm
+  p0_level2C  drift  all       d_sys<=1      < 0.1 ppm
+  p0_level2C  tilt   ref       e_beta<=1%    0.635 deg
+  p0_level2C  tilt   ref       e_beta<=5%    3.12 deg
+  p0_level2C  tilt   ref       e_beta<=20%   > 10 deg
+  p0_level2C  tilt   ref       d_sys<=0.5    < 0.1 deg
+  p0_level2C  tilt   ref       d_sys<=1      < 0.1 deg
+  p0_level2C  tilt   oneNonRef e_beta<=1%    0.306 deg
+  p0_level2C  tilt   oneNonRef e_beta<=5%    1.56 deg
+  p0_level2C  tilt   oneNonRef e_beta<=20%   6.18 deg
+  p0_level2C  tilt   oneNonRef d_sys<=0.5    < 0.1 deg
+  p0_level2C  tilt   oneNonRef d_sys<=1      < 0.1 deg
+  p0_level2C  tilt   all       e_beta<=1%    0.135 deg
+  p0_level2C  tilt   all       e_beta<=5%    0.682 deg
+  p0_level2C  tilt   all       e_beta<=20%   2.68 deg
+  p0_level2C  tilt   all       d_sys<=0.5    < 0.1 deg
+  p0_level2C  tilt   all       d_sys<=1      < 0.1 deg
+  D1_ns2      gain   ref       e_beta<=1%    > 10 %
+  D1_ns2      gain   ref       e_beta<=5%    > 10 %
+  D1_ns2      gain   ref       e_beta<=20%   > 10 %
+  D1_ns2      gain   ref       d_sys<=0.5    < 0.01 %
+  D1_ns2      gain   ref       d_sys<=1      0.0189 %
+  D1_ns2      gain   oneNonRef e_beta<=1%    > 10 %
+  D1_ns2      gain   oneNonRef e_beta<=5%    > 10 %
+  D1_ns2      gain   oneNonRef e_beta<=20%   > 10 %
+  D1_ns2      gain   oneNonRef d_sys<=0.5    < 0.01 %
+  D1_ns2      gain   oneNonRef d_sys<=1      0.0189 %
+  D1_ns2      gain   all       e_beta<=1%    > 10 %
+  D1_ns2      gain   all       e_beta<=5%    > 10 %
+  D1_ns2      gain   all       e_beta<=20%   > 10 %
+  D1_ns2      gain   all       d_sys<=0.5    < 0.01 %
+  D1_ns2      gain   all       d_sys<=1      < 0.01 %
+  D1_ns2      timing ref       e_beta<=1%    0.441 ms
+  D1_ns2      timing ref       e_beta<=5%    2.25 ms
+  D1_ns2      timing ref       e_beta<=20%   9 ms
+  D1_ns2      timing ref       d_sys<=0.5    0.0141 ms
+  D1_ns2      timing ref       d_sys<=1      0.0283 ms
+  D1_ns2      timing oneNonRef e_beta<=1%    0.441 ms
+  D1_ns2      timing oneNonRef e_beta<=5%    2.25 ms
+  D1_ns2      timing oneNonRef e_beta<=20%   9 ms
+  D1_ns2      timing oneNonRef d_sys<=0.5    0.0141 ms
+  D1_ns2      timing oneNonRef d_sys<=1      0.0283 ms
+  D1_ns2      timing all       e_beta<=1%    0.22 ms
+  D1_ns2      timing all       e_beta<=5%    1.12 ms
+  D1_ns2      timing all       e_beta<=20%   4.52 ms
+  D1_ns2      timing all       d_sys<=0.5    < 0.01 ms
+  D1_ns2      timing all       d_sys<=1      0.0141 ms
+  D1_ns2      drift  ref       e_beta<=1%    0.134 ppm
+  D1_ns2      drift  ref       e_beta<=5%    0.688 ppm
+  D1_ns2      drift  ref       e_beta<=20%   2.75 ppm
+  D1_ns2      drift  ref       d_sys<=0.5    < 0.1 ppm
+  D1_ns2      drift  ref       d_sys<=1      < 0.1 ppm
+  D1_ns2      drift  oneNonRef e_beta<=1%    0.134 ppm
+  D1_ns2      drift  oneNonRef e_beta<=5%    0.688 ppm
+  D1_ns2      drift  oneNonRef e_beta<=20%   2.75 ppm
+  D1_ns2      drift  oneNonRef d_sys<=0.5    < 0.1 ppm
+  D1_ns2      drift  oneNonRef d_sys<=1      < 0.1 ppm
+  D1_ns2      drift  all       e_beta<=1%    < 0.1 ppm
+  D1_ns2      drift  all       e_beta<=5%    0.344 ppm
+  D1_ns2      drift  all       e_beta<=20%   1.38 ppm
+  D1_ns2      drift  all       d_sys<=0.5    < 0.1 ppm
+  D1_ns2      drift  all       d_sys<=1      < 0.1 ppm
+  D1_ns2      tilt   ref       e_beta<=1%    0.201 deg
+  D1_ns2      tilt   ref       e_beta<=5%    1.02 deg
+  D1_ns2      tilt   ref       e_beta<=20%   4.01 deg
+  D1_ns2      tilt   ref       d_sys<=0.5    < 0.1 deg
+  D1_ns2      tilt   ref       d_sys<=1      < 0.1 deg
+  D1_ns2      tilt   oneNonRef e_beta<=1%    0.236 deg
+  D1_ns2      tilt   oneNonRef e_beta<=5%    1.2 deg
+  D1_ns2      tilt   oneNonRef e_beta<=20%   4.85 deg
+  D1_ns2      tilt   oneNonRef d_sys<=0.5    < 0.1 deg
+  D1_ns2      tilt   oneNonRef d_sys<=1      < 0.1 deg
+  D1_ns2      tilt   all       e_beta<=1%    0.109 deg
+  D1_ns2      tilt   all       e_beta<=5%    0.555 deg
+  D1_ns2      tilt   all       e_beta<=20%   2.18 deg
+  D1_ns2      tilt   all       d_sys<=0.5    < 0.1 deg
+  D1_ns2      tilt   all       d_sys<=1      < 0.1 deg
+Tilt omits horizontal floe acceleration (not in the thin-plate EMM): its tolerances are upper bounds on the allowed tilt.
+
+Files written by this run:
+  F4_anchors.csv
+  F4_grid.csv
+  F4_tolerances.csv
+  figures/F4_fig1_metrology.pdf
+  figures/F4_fig1_metrology.png
+
+  saved C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F4\F4_20261201_100953.mat and _summary.txt

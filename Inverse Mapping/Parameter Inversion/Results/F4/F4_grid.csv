@@ -1,0 +1,307 @@
+design,model,case,x_SI,x,unit,eBeta_worst,absBetaPct_worst,dSys_worst,dTot_worst,thesis_worst,accuracy_worst
+p0_level2C,gain,ref,0.0001,0.01,%,0.00053998,0.000539868,0.538879,0.811851,Marginal,Identifiable
+p0_level2C,gain,ref,0.000177828,0.0177828,%,0.000541588,0.000960108,0.958353,1.19435,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.000316228,0.0316228,%,0.000544514,0.00170757,1.70445,1.91337,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.000562341,0.0562341,%,0.000549928,0.00303727,3.03174,3.22306,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.001,0.1,%,0.000560196,0.00540341,5.39365,5.57428,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.00177828,0.177828,%,0.000580352,0.00961606,9.59889,9.77325,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.00316228,0.316228,%,0.000621484,0.0171231,17.0932,17.264,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.00562341,0.562341,%,0.000707777,0.030523,30.4717,30.6404,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.01,1,%,0.000887855,0.0545119,54.4268,54.5944,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.0177828,1.77828,%,0.0012471,0.0976844,97.553,97.7199,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.0316228,3.16228,%,0.00192033,0.176124,175.956,176.122,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.0562341,5.62341,%,0.00311381,0.321131,321.058,321.225,Not identifiable,Identifiable
+p0_level2C,gain,ref,0.1,10,%,0.00581995,0.597999,598.695,598.861,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.0001,0.01,%,0.000570127,0.00751876,0.424343,0.792547,Marginal,Identifiable
+p0_level2C,gain,oneNonRef,0.000177828,0.0177828,%,0.00060051,0.0133708,0.7546,1.10387,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.000316228,0.0316228,%,0.000663911,0.0237783,1.34189,1.6755,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.000562341,0.0562341,%,0.000798016,0.0422884,2.38626,2.70862,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.001,0.1,%,0.00107454,0.075213,4.24343,4.55848,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.00177828,0.177828,%,0.00161566,0.133789,7.546,7.85657,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.00316228,0.316228,%,0.00262501,0.238038,13.4189,13.7268,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.00562341,0.562341,%,0.00445553,0.42369,23.8626,24.169,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.01,1,%,0.00773411,0.754681,42.4343,42.7398,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.0177828,1.77828,%,0.0135786,1.34597,75.46,75.7651,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.0316228,3.16228,%,0.0239802,2.40604,134.189,134.494,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.0562341,5.62341,%,0.0424819,4.3186,238.626,238.93,Not identifiable,Identifiable
+p0_level2C,gain,oneNonRef,0.1,10,%,0.0753859,7.80833,424.343,424.647,Not identifiable,Marginal
+p0_level2C,gain,all,0.0001,0.01,%,0.000616164,0.0161169,1.62733,1.88286,Not identifiable,Identifiable
+p0_level2C,gain,all,0.000177828,0.0177828,%,0.000697012,0.0286608,2.89407,3.13419,Not identifiable,Identifiable
+p0_level2C,gain,all,0.000316228,0.0316228,%,0.000867319,0.0509682,5.14718,5.37774,Not identifiable,Identifiable
+p0_level2C,gain,all,0.000562341,0.0562341,%,0.00121294,0.0906401,9.15538,9.38028,Not identifiable,Identifiable
+p0_level2C,gain,all,0.001,0.1,%,0.00187723,0.161197,16.288,16.5096,Not identifiable,Identifiable
+p0_level2C,gain,all,0.00177828,0.177828,%,0.00310088,0.286697,28.9871,29.2069,Not identifiable,Identifiable
+p0_level2C,gain,all,0.00316228,0.316228,%,0.00530351,0.509963,51.6188,51.8375,Not identifiable,Identifiable
+p0_level2C,gain,all,0.00562341,0.562341,%,0.00922536,0.907286,92.0198,92.2379,Not identifiable,Identifiable
+p0_level2C,gain,all,0.01,1,%,0.0161642,1.61476,164.36,164.578,Not identifiable,Identifiable
+p0_level2C,gain,all,0.0177828,1.77828,%,0.0289835,2.87571,294.595,294.812,Not identifiable,Identifiable
+p0_level2C,gain,all,0.0316228,3.16228,%,0.0524323,5.12684,531.359,531.576,Not identifiable,Marginal
+p0_level2C,gain,all,0.0562341,5.62341,%,0.0958322,9.37339,969.545,969.762,Not identifiable,Marginal
+p0_level2C,gain,all,0.1,10,%,0.178874,18.1846,1807.96,1808.18,Not identifiable,Marginal
+p0_level2C,timing,ref,1e-05,0.01,ms,0.000602234,0.0136807,0.379027,0.678814,Marginal,Identifiable
+p0_level2C,timing,ref,2.15443e-05,0.0215443,ms,0.000702736,0.0294764,0.816609,1.0635,Not identifiable,Identifiable
+p0_level2C,timing,ref,4.64159e-05,0.0464159,ms,0.000972569,0.0635159,1.75943,1.9689,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.0001,0.1,ms,0.00164515,0.136891,3.791,3.97932,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.000215443,0.215443,ms,0.00318613,0.295159,8.16949,8.34704,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.000464159,0.464159,ms,0.00656822,0.636991,17.61,17.7822,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.001,1,ms,0.0138888,1.37744,37.983,38.1523,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.00215443,2.15443,ms,0.029678,2.9913,82.0322,82.1994,Not identifiable,Identifiable
+p0_level2C,timing,ref,0.00464159,4.64159,ms,0.0637011,6.55591,177.654,177.819,Not identifiable,Marginal
+p0_level2C,timing,ref,0.01,10,ms,0.13695,14.6541,386.924,387.083,Not identifiable,Marginal
+p0_level2C,timing,ref,0.0215443,21.5443,ms,0.294043,34.1574,852.017,852.167,Not identifiable,Not identifiable
+p0_level2C,timing,ref,0.0464159,46.4159,ms,0.624548,86.7028,1910.58,1910.71,Not identifiable,Not identifiable
+p0_level2C,timing,ref,0.1,100,ms,1.25587,251.018,4348.46,4348.54,Not identifiable,Not identifiable
+p0_level2C,timing,ref,0.215443,215.443,ms,1.89837,567.369,9210.29,9210.29,Not identifiable,Not identifiable
+p0_level2C,timing,ref,0.464159,464.159,ms,0.389433,47.5849,10595.8,10595.6,Not identifiable,Not identifiable
+p0_level2C,timing,ref,1,1000,ms,1.12783,208.832,4140.24,4140.31,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,1e-05,0.01,ms,0.000608927,0.0148652,0.356997,0.726968,Marginal,Identifiable
+p0_level2C,timing,oneNonRef,2.15443e-05,0.0215443,ms,0.00072091,0.0320289,0.769145,1.11196,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,4.64159e-05,0.0464159,ms,0.00102013,0.0690172,1.65715,1.97879,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.0001,0.1,ms,0.00175838,0.148754,3.57061,3.87834,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.000215443,0.215443,ms,0.00343845,0.320761,7.69439,7.99018,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.000464159,0.464159,ms,0.00711683,0.692365,16.5852,16.8537,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.001,1,ms,0.0150741,1.49774,35.7693,35.9255,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.00215443,2.15443,ms,0.0322368,3.25521,77.2362,76.9406,Not identifiable,Identifiable
+p0_level2C,timing,oneNonRef,0.00464159,4.64159,ms,0.0692327,7.14699,167.194,166.898,Not identifiable,Marginal
+p0_level2C,timing,oneNonRef,0.01,10,ms,0.14895,16.0383,363.785,363.488,Not identifiable,Marginal
+p0_level2C,timing,oneNonRef,0.0215443,21.5443,ms,0.320251,37.7198,799.22,798.922,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,0.0464159,46.4159,ms,0.682398,97.8222,1782.1,1781.8,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,0.1,100,ms,1.38472,299.292,3999.31,3999.01,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,0.215443,215.443,ms,2.18006,784.503,8187.04,8186.74,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,0.464159,464.159,ms,1.78563,277.954,8487.16,8486.88,Not identifiable,Not identifiable
+p0_level2C,timing,oneNonRef,1,1000,ms,1.12699,192.696,3995.16,3995.23,Not identifiable,Not identifiable
+p0_level2C,timing,all,1e-05,0.01,ms,0.000773603,0.0391239,0.914633,1.22582,Not identifiable,Identifiable
+p0_level2C,timing,all,2.15443e-05,0.0215443,ms,0.00115579,0.0843107,1.97065,2.14451,Not identifiable,Identifiable
+p0_level2C,timing,all,4.64159e-05,0.0464159,ms,0.00207622,0.181739,4.24628,4.26914,Not identifiable,Identifiable
+p0_level2C,timing,all,0.0001,0.1,ms,0.00414199,0.391993,9.15128,9.15845,Not identifiable,Identifiable
+p0_level2C,timing,all,0.000215443,0.215443,ms,0.00864445,0.846616,19.7295,19.7309,Not identifiable,Identifiable
+p0_level2C,timing,all,0.000464159,0.464159,ms,0.0183775,1.83373,42.5692,42.5676,Not identifiable,Identifiable
+p0_level2C,timing,all,0.001,1,ms,0.039389,3.99643,92.0057,92.002,Not identifiable,Identifiable
+p0_level2C,timing,all,0.00215443,2.15443,ms,0.084794,8.82741,199.571,199.565,Not identifiable,Marginal
+p0_level2C,timing,all,0.00464159,4.64159,ms,0.183172,20.0781,436.143,436.132,Not identifiable,Marginal
+p0_level2C,timing,all,0.01,10,ms,0.397144,48.7272,967.357,967.337,Not identifiable,Not identifiable
+p0_level2C,timing,all,0.0215443,21.5443,ms,0.861988,136.739,2202.24,2202.2,Not identifiable,Not identifiable
+p0_level2C,timing,all,0.0464159,46.4159,ms,1.82659,521.142,5172.88,5172.82,Not identifiable,Not identifiable
+p0_level2C,timing,all,0.1,100,ms,3.24993,2478.33,11756.8,11756.7,Not identifiable,Not identifiable
+p0_level2C,timing,all,0.215443,215.443,ms,1.57442,370.684,16410.2,16410,Not identifiable,Not identifiable
+p0_level2C,timing,all,0.464159,464.159,ms,1.29863,266.354,5067.39,5067.23,Not identifiable,Not identifiable
+p0_level2C,timing,all,1,1000,ms,1.25434,250.482,9543.56,9543.34,Not identifiable,Not identifiable
+p0_level2C,drift,ref,1e-07,0.1,ppm,0.00470873,0.449273,12.4312,12.6053,Not identifiable,Identifiable
+p0_level2C,drift,ref,1.77828e-07,0.177828,ppm,0.00818629,0.800341,22.1221,22.2931,Not identifiable,Identifiable
+p0_level2C,drift,ref,3.16228e-07,0.316228,ppm,0.0143841,1.42769,39.3895,39.5584,Not identifiable,Identifiable
+p0_level2C,drift,ref,5.62341e-07,0.562341,ppm,0.0254136,2.55297,70.2033,70.3704,Not identifiable,Identifiable
+p0_level2C,drift,ref,1e-06,1,ppm,0.0450302,4.58479,125.336,125.5,Not identifiable,Identifiable
+p0_level2C,drift,ref,1.77828e-06,1.77828,ppm,0.0798998,8.29608,224.417,224.579,Not identifiable,Marginal
+p0_level2C,drift,ref,3.16228e-06,3.16228,ppm,0.14179,15.2104,403.775,403.931,Not identifiable,Marginal
+p0_level2C,drift,ref,5.62341e-06,5.62341,ppm,0.251101,28.5183,731.961,732.109,Not identifiable,Not identifiable
+p0_level2C,drift,ref,1e-05,10,ppm,0.441069,55.4057,1340.24,1340.37,Not identifiable,Not identifiable
+p0_level2C,drift,ref,1.77828e-05,17.7828,ppm,0.753895,112.484,2472.45,2472.56,Not identifiable,Not identifiable
+p0_level2C,drift,ref,3.16228e-05,31.6228,ppm,1.17858,224.912,4483.01,4483.07,Not identifiable,Not identifiable
+p0_level2C,drift,ref,5.62341e-05,56.2341,ppm,1.365,291.493,7232.67,7232.66,Not identifiable,Not identifiable
+p0_level2C,drift,ref,0.0001,100,ppm,0.516311,67.55,7786.89,7786.77,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,1e-07,0.1,ppm,0.00509502,0.488287,11.7079,11.988,Not identifiable,Identifiable
+p0_level2C,drift,oneNonRef,1.77828e-07,0.177828,ppm,0.00887597,0.870004,20.8336,21.0686,Not identifiable,Identifiable
+p0_level2C,drift,oneNonRef,3.16228e-07,0.316228,ppm,0.015613,1.55248,37.0915,37.1882,Not identifiable,Identifiable
+p0_level2C,drift,oneNonRef,5.62341e-07,0.562341,ppm,0.0276029,2.77777,66.0957,65.8002,Not identifiable,Identifiable
+p0_level2C,drift,oneNonRef,1e-06,1,ppm,0.0489336,4.99385,117.963,117.667,Not identifiable,Identifiable
+p0_level2C,drift,oneNonRef,1.77828e-06,1.77828,ppm,0.0868717,9.05376,211.088,210.792,Not identifiable,Marginal
+p0_level2C,drift,oneNonRef,3.16228e-06,3.16228,ppm,0.15428,16.6584,379.365,379.068,Not identifiable,Marginal
+p0_level2C,drift,oneNonRef,5.62341e-06,5.62341,ppm,0.273578,31.4397,686.236,685.938,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,1e-05,10,ppm,0.481757,61.8593,1251.3,1251,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,1.77828e-05,17.7828,ppm,0.827914,128.808,2289.93,2289.63,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,3.16228e-05,31.6228,ppm,1.31281,271.585,4091.22,4090.92,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,5.62341e-05,56.2341,ppm,1.60131,395.855,6446.23,6445.93,Not identifiable,Not identifiable
+p0_level2C,drift,oneNonRef,0.0001,100,ppm,1.02929,137.499,6776.3,6776.02,Not identifiable,Not identifiable
+p0_level2C,drift,all,1e-07,0.1,ppm,0.0130366,1.29102,30.0469,30.0463,Not identifiable,Identifiable
+p0_level2C,drift,all,1.77828e-07,0.177828,ppm,0.0230297,2.30873,53.5393,53.5367,Not identifiable,Identifiable
+p0_level2C,drift,all,3.16228e-07,0.316228,ppm,0.0408342,4.14684,95.5464,95.542,Not identifiable,Identifiable
+p0_level2C,drift,all,5.62341e-07,0.562341,ppm,0.0725857,7.50686,170.971,170.964,Not identifiable,Marginal
+p0_level2C,drift,all,1e-06,1,ppm,0.129302,13.7805,307.346,307.336,Not identifiable,Marginal
+p0_level2C,drift,all,1.77828e-06,1.77828,ppm,0.230815,25.9374,556.746,556.731,Not identifiable,Not identifiable
+p0_level2C,drift,all,3.16228e-06,3.16228,ppm,0.412623,51.0474,1020.66,1020.64,Not identifiable,Not identifiable
+p0_level2C,drift,all,5.62341e-06,5.62341,ppm,0.735581,108.628,1901.83,1901.79,Not identifiable,Not identifiable
+p0_level2C,drift,all,1e-05,10,ppm,1.28453,261.226,3594.1,3594.04,Not identifiable,Not identifiable
+p0_level2C,drift,all,1.77828e-05,17.7828,ppm,2.06129,685.457,6678.65,6678.55,Not identifiable,Not identifiable
+p0_level2C,drift,all,3.16228e-05,31.6228,ppm,2.45179,1060.68,10773.8,10773.7,Not identifiable,Not identifiable
+p0_level2C,drift,all,5.62341e-05,56.2341,ppm,1.23361,243.29,10841.1,10840.9,Not identifiable,Not identifiable
+p0_level2C,drift,all,0.0001,100,ppm,1.22772,241.274,8739.96,8739.76,Not identifiable,Not identifiable
+p0_level2C,tilt,ref,0.00174533,0.1,deg,0.001794,0.152471,3.08196,3.45949,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.00310368,0.177828,deg,0.00295437,0.271603,5.48687,5.86123,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.00551922,0.316228,deg,0.00505723,0.484471,9.77717,10.1496,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.00981471,0.562341,deg,0.008839,0.86627,17.4504,17.8216,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.0174533,1,deg,0.0156452,1.55575,31.2372,31.6075,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.0310368,1.77828,deg,0.0279795,2.81649,56.219,56.5884,Not identifiable,Identifiable
+p0_level2C,tilt,ref,0.0551922,3.16228,deg,0.0506664,5.17595,102.215,102.583,Not identifiable,Marginal
+p0_level2C,tilt,ref,0.0981471,5.62341,deg,0.0936306,9.79336,189.593,189.958,Not identifiable,Marginal
+p0_level2C,tilt,ref,0.174533,10,deg,0.179903,19.6861,366.721,367.078,Not identifiable,Marginal
+p0_level2C,tilt,oneNonRef,0.00174533,0.1,deg,0.00343436,0.320347,8.73011,9.00197,Not identifiable,Identifiable
+p0_level2C,tilt,oneNonRef,0.00310368,0.177828,deg,0.00590883,0.57044,15.5335,15.7748,Not identifiable,Identifiable
+p0_level2C,tilt,oneNonRef,0.00551922,0.316228,deg,0.0103287,1.01685,27.6509,27.8026,Not identifiable,Identifiable
+p0_level2C,tilt,oneNonRef,0.00981471,0.562341,deg,0.0182036,1.81602,49.2597,49.1318,Not identifiable,Identifiable
+p0_level2C,tilt,oneNonRef,0.0174533,1,deg,0.0322265,3.25414,87.8765,87.5984,Not identifiable,Identifiable
+p0_level2C,tilt,oneNonRef,0.0310368,1.77828,deg,0.0572051,5.86594,157.143,156.865,Not identifiable,Marginal
+p0_level2C,tilt,oneNonRef,0.0551922,3.16228,deg,0.101734,10.6867,282.168,281.889,Not identifiable,Marginal
+p0_level2C,tilt,oneNonRef,0.0981471,5.62341,deg,0.181192,19.8406,510.14,509.86,Not identifiable,Marginal
+p0_level2C,tilt,oneNonRef,0.174533,10,deg,0.322945,38.0913,932.22,931.94,Not identifiable,Not identifiable
+p0_level2C,tilt,all,0.00174533,0.1,deg,0.00746112,0.72712,19.3243,19.7395,Not identifiable,Identifiable
+p0_level2C,tilt,all,0.00310368,0.177828,deg,0.0131054,1.29799,34.3904,34.8054,Not identifiable,Identifiable
+p0_level2C,tilt,all,0.00551922,0.316228,deg,0.0231795,2.32405,61.2394,61.6543,Not identifiable,Identifiable
+p0_level2C,tilt,all,0.00981471,0.562341,deg,0.0411886,4.18376,109.166,109.581,Not identifiable,Identifiable
+p0_level2C,tilt,all,0.0174533,1,deg,0.0735034,7.60556,194.975,195.39,Not identifiable,Marginal
+p0_level2C,tilt,all,0.0310368,1.77828,deg,0.131895,14.0759,349.438,349.854,Not identifiable,Marginal
+p0_level2C,tilt,all,0.0551922,3.16228,deg,0.238762,26.9422,630.224,630.64,Not identifiable,Not identifiable
+p0_level2C,tilt,all,0.0981471,5.62341,deg,0.439015,55.0869,1149.95,1150.37,Not identifiable,Not identifiable
+p0_level2C,tilt,all,0.174533,10,deg,0.831331,129.591,2145.26,2145.68,Not identifiable,Not identifiable
+D1_ns2,gain,ref,0.0001,0.01,%,0.000670968,0.00028709,0.532117,0.908435,Marginal,Identifiable
+D1_ns2,gain,ref,0.000177828,0.0177828,%,0.000671764,0.000510565,0.946326,1.29714,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.000316228,0.0316228,%,0.000673196,0.000908052,1.68306,2.01326,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.000562341,0.0562341,%,0.00067579,0.00161516,2.9937,3.30786,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.001,0.1,%,0.000680558,0.00287345,5.32596,5.62415,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.00177828,0.177828,%,0.000689507,0.00511372,9.47843,9.74837,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.00316228,0.316228,%,0.000706839,0.00910607,16.8787,17.0728,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.00562341,0.562341,%,0.000741731,0.0162326,30.0893,30.0516,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.01,1,%,0.000814495,0.0289919,53.7438,53.4486,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.0177828,1.77828,%,0.000967719,0.0519583,96.3288,96.033,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.0316228,3.16228,%,0.00127958,0.0936973,173.748,173.452,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.0562341,5.62341,%,0.0018719,0.170899,317.029,316.733,Not identifiable,Identifiable
+D1_ns2,gain,ref,0.1,10,%,0.00302008,0.318449,591.182,590.885,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.0001,0.01,%,0.000670968,0.000287062,0.532064,0.908484,Marginal,Identifiable
+D1_ns2,gain,oneNonRef,0.000177828,0.0177828,%,0.000671764,0.000510477,0.946158,1.2973,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.000316228,0.0316228,%,0.000673197,0.000907773,1.68253,2.01378,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.000562341,0.0562341,%,0.000675794,0.00161428,2.99201,3.30953,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.001,0.1,%,0.000680569,0.00287066,5.32064,5.62945,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.00177828,0.177828,%,0.000689545,0.00510489,9.46158,9.76516,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.00316228,0.316228,%,0.000706971,0.0090781,16.8253,17.1258,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.00562341,0.562341,%,0.000742213,0.016144,29.9201,30.2189,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.01,1,%,0.000816311,0.0287103,53.2064,53.5041,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.0177828,1.77828,%,0.000974528,0.0510606,94.6158,94.913,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.0316228,3.16228,%,0.00130391,0.0908181,168.253,168.55,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.0562341,5.62341,%,0.00195308,0.161557,299.201,299.498,Not identifiable,Identifiable
+D1_ns2,gain,oneNonRef,0.1,10,%,0.00316867,0.287474,532.064,532.36,Not identifiable,Identifiable
+D1_ns2,gain,all,0.0001,0.01,%,0.000671992,0.000574179,1.06423,1.4106,Not identifiable,Identifiable
+D1_ns2,gain,all,0.000177828,0.0177828,%,0.000673608,0.00102113,1.89265,2.21995,Not identifiable,Identifiable
+D1_ns2,gain,all,0.000316228,0.0316228,%,0.000676543,0.0018161,3.36613,3.67939,Not identifiable,Identifiable
+D1_ns2,gain,all,0.000562341,0.0562341,%,0.000681959,0.0032303,5.98739,6.28818,Not identifiable,Identifiable
+D1_ns2,gain,all,0.001,0.1,%,0.000692189,0.00574682,10.6519,10.9335,Not identifiable,Identifiable
+D1_ns2,gain,all,0.00177828,0.177828,%,0.000712177,0.0102272,18.9569,19.1896,Not identifiable,Identifiable
+D1_ns2,gain,all,0.00316228,0.316228,%,0.000752848,0.0182113,33.7574,33.8431,Not identifiable,Identifiable
+D1_ns2,gain,all,0.00562341,0.562341,%,0.000838467,0.0324626,60.1787,59.8834,Not identifiable,Identifiable
+D1_ns2,gain,all,0.01,1,%,0.00101957,0.0579755,107.488,107.192,Not identifiable,Identifiable
+D1_ns2,gain,all,0.0177828,1.77828,%,0.00138825,0.10389,192.658,192.361,Not identifiable,Identifiable
+D1_ns2,gain,all,0.0316228,3.16228,%,0.00209151,0.187307,347.495,347.199,Not identifiable,Identifiable
+D1_ns2,gain,all,0.0562341,5.62341,%,0.00335122,0.341506,634.058,633.762,Not identifiable,Identifiable
+D1_ns2,gain,all,0.1,10,%,0.00617574,0.635885,1182.36,1182.07,Not identifiable,Identifiable
+D1_ns2,timing,ref,1e-05,0.01,ms,0.000775784,0.0221174,0.353822,0.774003,Marginal,Identifiable
+D1_ns2,timing,ref,2.15443e-05,0.0215443,ms,0.000948743,0.0476568,0.762288,1.1577,Not identifiable,Identifiable
+D1_ns2,timing,ref,4.64159e-05,0.0464159,ms,0.00140915,0.102702,1.6423,2.01768,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.0001,0.1,ms,0.00252601,0.221399,3.53825,3.90096,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.000215443,0.215443,ms,0.0050393,0.477612,7.62299,7.97875,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.000464159,0.464159,ms,0.01052,1.03188,16.4236,16.7752,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.001,1,ms,0.022364,2.23664,35.3849,35.7312,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.00215443,2.15443,ms,0.0479067,4.88215,76.2408,76.5676,Not identifiable,Identifiable
+D1_ns2,timing,ref,0.00464159,4.64159,ms,0.102978,10.8204,164.283,164.518,Not identifiable,Marginal
+D1_ns2,timing,ref,0.01,10,ms,0.221709,24.7913,354.031,353.839,Not identifiable,Not identifiable
+D1_ns2,timing,ref,0.0215443,21.5443,ms,0.477153,61.1099,762.892,762.569,Not identifiable,Not identifiable
+D1_ns2,timing,ref,0.0464159,46.4159,ms,1.01853,176.847,1641.4,1641.11,Not identifiable,Not identifiable
+D1_ns2,timing,ref,0.1,100,ms,2.07239,694.194,3496.05,3495.84,Not identifiable,Not identifiable
+D1_ns2,timing,ref,0.215443,215.443,ms,3.23683,2444.69,7029.11,7029.08,Not identifiable,Not identifiable
+D1_ns2,timing,ref,0.464159,464.159,ms,0.4674,59.5464,10215.4,10215.7,Not identifiable,Not identifiable
+D1_ns2,timing,ref,1,1000,ms,1.82749,521.677,4221.44,4221.5,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,1e-05,0.01,ms,0.000775784,0.0221174,0.353822,0.774003,Marginal,Identifiable
+D1_ns2,timing,oneNonRef,2.15443e-05,0.0215443,ms,0.000948743,0.0476568,0.762288,1.1577,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,4.64159e-05,0.0464159,ms,0.00140915,0.102702,1.6423,2.01768,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.0001,0.1,ms,0.00252601,0.221399,3.53825,3.90096,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.000215443,0.215443,ms,0.0050393,0.477612,7.62299,7.97875,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.000464159,0.464159,ms,0.01052,1.03188,16.4236,16.7752,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.001,1,ms,0.022364,2.23664,35.3849,35.7312,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.00215443,2.15443,ms,0.0479067,4.88215,76.2408,76.5676,Not identifiable,Identifiable
+D1_ns2,timing,oneNonRef,0.00464159,4.64159,ms,0.102978,10.8204,164.283,164.518,Not identifiable,Marginal
+D1_ns2,timing,oneNonRef,0.01,10,ms,0.221709,24.7913,354.031,353.839,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,0.0215443,21.5443,ms,0.477153,61.1099,762.892,762.569,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,0.0464159,46.4159,ms,1.01853,176.847,1641.4,1641.11,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,0.1,100,ms,2.07239,694.194,3496.05,3495.84,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,0.215443,215.443,ms,3.23683,2444.69,7029.11,7029.08,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,0.464159,464.159,ms,0.4674,59.5464,10215.4,10215.7,Not identifiable,Not identifiable
+D1_ns2,timing,oneNonRef,1,1000,ms,1.82749,521.677,4221.44,4221.5,Not identifiable,Not identifiable
+D1_ns2,timing,all,1e-05,0.01,ms,0.000923396,0.0442398,0.707645,1.10534,Not identifiable,Identifiable
+D1_ns2,timing,all,2.15443e-05,0.0215443,ms,0.00134366,0.0953367,1.52458,1.90158,Not identifiable,Identifiable
+D1_ns2,timing,all,4.64159e-05,0.0464159,ms,0.00237277,0.205512,3.28462,3.64826,Not identifiable,Identifiable
+D1_ns2,timing,all,0.0001,0.1,ms,0.00470058,0.443299,7.07655,7.43281,Not identifiable,Identifiable
+D1_ns2,timing,all,0.000215443,0.215443,ms,0.00978545,0.957553,15.2462,15.5983,Not identifiable,Identifiable
+D1_ns2,timing,all,0.000464159,0.464159,ms,0.0207788,2.07462,32.8483,33.1954,Not identifiable,Identifiable
+D1_ns2,timing,all,0.001,1,ms,0.0444887,4.52425,70.7749,71.1051,Not identifiable,Identifiable
+D1_ns2,timing,all,0.00215443,2.15443,ms,0.0956081,10.0067,152.503,152.755,Not identifiable,Marginal
+D1_ns2,timing,all,0.00464159,4.64159,ms,0.205824,22.8246,328.644,328.527,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.01,10,ms,0.443055,55.709,708.208,707.884,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.0215443,21.5443,ms,0.947273,157.806,1524.23,1523.94,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.0464159,46.4159,ms,1.94456,598.889,3252.7,3252.48,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.1,100,ms,3.19495,2340.32,6611.48,6611.43,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.215443,215.443,ms,0.39183,47.9338,10170.7,10171,Not identifiable,Not identifiable
+D1_ns2,timing,all,0.464159,464.159,ms,0.764566,114.756,2763.49,2763.59,Not identifiable,Not identifiable
+D1_ns2,timing,all,1,1000,ms,0.824025,127.912,6893.11,6893.47,Not identifiable,Not identifiable
+D1_ns2,drift,ref,1e-07,0.1,ppm,0.00750893,0.727366,11.5944,11.9477,Not identifiable,Identifiable
+D1_ns2,drift,ref,1.77828e-07,0.177828,ppm,0.0131391,1.29722,20.6187,20.9688,Not identifiable,Identifiable
+D1_ns2,drift,ref,3.16228e-07,0.316228,ppm,0.0231666,2.31875,36.6673,37.0117,Not identifiable,Identifiable
+D1_ns2,drift,ref,5.62341e-07,0.562341,ppm,0.0410117,4.16141,65.2094,65.5374,Not identifiable,Identifiable
+D1_ns2,drift,ref,1e-06,1,ppm,0.0727642,7.52209,115.973,116.249,Not identifiable,Marginal
+D1_ns2,drift,ref,1.77828e-06,1.77828,ppm,0.129259,13.7715,206.262,206.372,Not identifiable,Marginal
+D1_ns2,drift,ref,3.16228e-06,3.16228,ppm,0.229705,25.7931,366.822,366.49,Not identifiable,Not identifiable
+D1_ns2,drift,ref,5.62341e-06,5.62341,ppm,0.407683,50.2976,652.059,651.74,Not identifiable,Not identifiable
+D1_ns2,drift,ref,1e-05,10,ppm,0.718865,105.162,1156.76,1156.47,Not identifiable,Not identifiable
+D1_ns2,drift,ref,1.77828e-05,17.7828,ppm,1.23758,244.644,2037.1,2036.85,Not identifiable,Not identifiable
+D1_ns2,drift,ref,3.16228e-05,31.6228,ppm,1.96207,611.239,3497.22,3497.07,Not identifiable,Not identifiable
+D1_ns2,drift,ref,5.62341e-05,56.2341,ppm,2.33479,932.485,5498.9,5498.91,Not identifiable,Not identifiable
+D1_ns2,drift,ref,0.0001,100,ppm,0.858783,135.973,6412.33,6412.55,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,1e-07,0.1,ppm,0.00750893,0.727366,11.5944,11.9477,Not identifiable,Identifiable
+D1_ns2,drift,oneNonRef,1.77828e-07,0.177828,ppm,0.0131391,1.29722,20.6187,20.9688,Not identifiable,Identifiable
+D1_ns2,drift,oneNonRef,3.16228e-07,0.316228,ppm,0.0231666,2.31875,36.6673,37.0117,Not identifiable,Identifiable
+D1_ns2,drift,oneNonRef,5.62341e-07,0.562341,ppm,0.0410117,4.16141,65.2094,65.5374,Not identifiable,Identifiable
+D1_ns2,drift,oneNonRef,1e-06,1,ppm,0.0727642,7.52209,115.973,116.249,Not identifiable,Marginal
+D1_ns2,drift,oneNonRef,1.77828e-06,1.77828,ppm,0.129259,13.7715,206.262,206.372,Not identifiable,Marginal
+D1_ns2,drift,oneNonRef,3.16228e-06,3.16228,ppm,0.229705,25.7931,366.822,366.49,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,5.62341e-06,5.62341,ppm,0.407683,50.2976,652.059,651.74,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,1e-05,10,ppm,0.718865,105.162,1156.76,1156.47,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,1.77828e-05,17.7828,ppm,1.23758,244.644,2037.1,2036.85,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,3.16228e-05,31.6228,ppm,1.96207,611.239,3497.22,3497.07,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,5.62341e-05,56.2341,ppm,2.33479,932.485,5498.9,5498.91,Not identifiable,Not identifiable
+D1_ns2,drift,oneNonRef,0.0001,100,ppm,0.858783,135.973,6412.33,6412.55,Not identifiable,Not identifiable
+D1_ns2,drift,all,1e-07,0.1,ppm,0.0147448,1.46016,23.1896,23.5389,Not identifiable,Identifiable
+D1_ns2,drift,all,1.77828e-07,0.177828,ppm,0.0260246,2.61169,41.2396,41.5819,Not identifiable,Identifiable
+D1_ns2,drift,all,3.16228e-07,0.316228,ppm,0.0460972,4.69253,73.3412,73.6629,Not identifiable,Identifiable
+D1_ns2,drift,all,5.62341e-07,0.562341,ppm,0.081813,8.49948,130.437,130.693,Not identifiable,Marginal
+D1_ns2,drift,all,1e-06,1,ppm,0.145355,15.6177,231.986,232.031,Not identifiable,Marginal
+D1_ns2,drift,all,1.77828e-06,1.77828,ppm,0.258292,29.4412,412.552,412.222,Not identifiable,Not identifiable
+D1_ns2,drift,all,3.16228e-06,3.16228,ppm,0.458101,58.0695,733.185,732.871,Not identifiable,Not identifiable
+D1_ns2,drift,all,5.62341e-06,5.62341,ppm,0.805526,123.735,1299.58,1299.29,Not identifiable,Not identifiable
+D1_ns2,drift,all,1e-05,10,ppm,1.37335,294.764,2281.76,2281.53,Not identifiable,Not identifiable
+D1_ns2,drift,all,1.77828e-05,17.7828,ppm,2.10614,721.455,3877.15,3877.02,Not identifiable,Not identifiable
+D1_ns2,drift,all,3.16228e-05,31.6228,ppm,2.22176,822.14,5882.2,5882.25,Not identifiable,Not identifiable
+D1_ns2,drift,all,5.62341e-05,56.2341,ppm,0.446701,56.2778,6148.8,6149.05,Not identifiable,Not identifiable
+D1_ns2,drift,all,0.0001,100,ppm,0.577719,78.155,5439.24,5439.49,Not identifiable,Not identifiable
+D1_ns2,tilt,ref,0.00174533,0.1,deg,0.00513061,0.486858,7.85947,8.27084,Not identifiable,Identifiable
+D1_ns2,tilt,ref,0.00310368,0.177828,deg,0.00888921,0.866907,13.9833,14.3717,Not identifiable,Identifiable
+D1_ns2,tilt,ref,0.00551922,0.316228,deg,0.0155818,1.5452,24.8883,25.2075,Not identifiable,Identifiable
+D1_ns2,tilt,ref,0.00981471,0.562341,deg,0.0274607,2.75919,44.3282,44.4305,Not identifiable,Identifiable
+D1_ns2,tilt,ref,0.0174533,1,deg,0.0487364,4.94279,79.0506,78.6343,Not identifiable,Identifiable
+D1_ns2,tilt,ref,0.0310368,1.77828,deg,0.0873549,8.90475,141.286,140.87,Not identifiable,Marginal
+D1_ns2,tilt,ref,0.0551922,3.16228,deg,0.157158,16.2031,253.538,253.125,Not identifiable,Marginal
+D1_ns2,tilt,ref,0.0981471,5.62341,deg,0.28495,30.001,458.35,457.94,Not identifiable,Not identifiable
+D1_ns2,tilt,ref,0.174533,10,deg,0.524285,57.2456,840.037,839.636,Not identifiable,Not identifiable
+D1_ns2,tilt,oneNonRef,0.00174533,0.1,deg,0.00440181,0.413005,7.13012,7.59077,Not identifiable,Identifiable
+D1_ns2,tilt,oneNonRef,0.00310368,0.177828,deg,0.00759062,0.735623,12.6838,13.1441,Not identifiable,Identifiable
+D1_ns2,tilt,oneNonRef,0.00551922,0.316228,deg,0.0132839,1.3119,22.5693,23.0296,Not identifiable,Identifiable
+D1_ns2,tilt,oneNonRef,0.00981471,0.562341,deg,0.0234217,2.34486,40.1789,40.6393,Not identifiable,Identifiable
+D1_ns2,tilt,oneNonRef,0.0174533,1,deg,0.0414574,4.20785,71.5897,72.0506,Not identifiable,Identifiable
+D1_ns2,tilt,oneNonRef,0.0310368,1.77828,deg,0.0735319,7.60467,127.751,128.212,Not identifiable,Marginal
+D1_ns2,tilt,oneNonRef,0.0551922,3.16228,deg,0.130548,13.9182,228.582,229.045,Not identifiable,Marginal
+D1_ns2,tilt,oneNonRef,0.0981471,5.62341,deg,0.231771,26.0534,410.926,411.392,Not identifiable,Not identifiable
+D1_ns2,tilt,oneNonRef,0.174533,10,deg,0.410733,50.7567,744.736,745.205,Not identifiable,Not identifiable
+D1_ns2,tilt,all,0.00174533,0.1,deg,0.00923036,0.901406,14.8862,15.3154,Not identifiable,Identifiable
+D1_ns2,tilt,all,0.00310368,0.177828,deg,0.0161938,1.60741,26.4809,26.8817,Not identifiable,Identifiable
+D1_ns2,tilt,all,0.00551922,0.316228,deg,0.0285632,2.87258,47.119,47.4309,Not identifiable,Identifiable
+D1_ns2,tilt,all,0.00981471,0.562341,deg,0.0505353,5.1532,83.8813,83.9124,Not identifiable,Marginal
+D1_ns2,tilt,all,0.0174533,1,deg,0.0903977,9.30708,149.452,149.014,Not identifiable,Marginal
+D1_ns2,tilt,all,0.0310368,1.77828,deg,0.162036,17.0097,266.683,266.248,Not identifiable,Marginal
+D1_ns2,tilt,all,0.0551922,3.16228,deg,0.291734,31.7314,477.165,476.734,Not identifiable,Not identifiable
+D1_ns2,tilt,all,0.0981471,5.62341,deg,0.529237,61.2649,857.96,857.539,Not identifiable,Not identifiable
+D1_ns2,tilt,all,0.174533,10,deg,0.970542,124.677,1556.18,1555.77,Not identifiable,Not identifiable

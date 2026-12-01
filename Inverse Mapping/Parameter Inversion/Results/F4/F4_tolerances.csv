@@ -1,0 +1,121 @@
+design,model,case,criterion,threshold,status,x_SI,x,unit,nEval,note
+p0_level2C,gain,ref,e_beta,0.01,not_reached,Inf,Inf,%,0,> 10 %
+p0_level2C,gain,ref,e_beta,0.05,not_reached,Inf,Inf,%,0,> 10 %
+p0_level2C,gain,ref,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+p0_level2C,gain,ref,d_sys,0.5,below_grid,0.0001,0.01,%,0,< 0.01 %
+p0_level2C,gain,ref,d_sys,1,exact,0.000185173,0.0185173,%,8,0.0185 %
+p0_level2C,gain,oneNonRef,e_beta,0.01,exact,0.0130387,1.30387,%,8,1.3 %
+p0_level2C,gain,oneNonRef,e_beta,0.05,exact,0.0664149,6.64149,%,8,6.64 %
+p0_level2C,gain,oneNonRef,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+p0_level2C,gain,oneNonRef,d_sys,0.5,exact,0.000118104,0.0118104,%,8,0.0118 %
+p0_level2C,gain,oneNonRef,d_sys,1,exact,0.000236073,0.0236073,%,8,0.0236 %
+p0_level2C,gain,all,e_beta,0.01,exact,0.00612505,0.612505,%,8,0.613 %
+p0_level2C,gain,all,e_beta,0.05,exact,0.0300965,3.00965,%,8,3.01 %
+p0_level2C,gain,all,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+p0_level2C,gain,all,d_sys,0.5,below_grid,0.0001,0.01,%,0,< 0.01 %
+p0_level2C,gain,all,d_sys,1,below_grid,0.0001,0.01,%,0,< 0.01 %
+p0_level2C,timing,ref,e_beta,0.01,exact,0.000716917,0.716917,ms,9,0.717 ms
+p0_level2C,timing,ref,e_beta,0.05,exact,0.00364081,3.64081,ms,9,3.64 ms
+p0_level2C,timing,ref,e_beta,0.2,exact,0.0146341,14.6341,ms,9,14.6 ms
+p0_level2C,timing,ref,d_sys,0.5,exact,1.32158e-05,0.0132158,ms,9,0.0132 ms
+p0_level2C,timing,ref,d_sys,1,exact,2.63374e-05,0.0263374,ms,9,0.0263 ms
+p0_level2C,timing,oneNonRef,e_beta,0.01,exact,0.00065919,0.65919,ms,9,0.659 ms
+p0_level2C,timing,oneNonRef,e_beta,0.05,exact,0.00334765,3.34765,ms,9,3.35 ms
+p0_level2C,timing,oneNonRef,e_beta,0.2,exact,0.0134557,13.4557,ms,9,13.5 ms
+p0_level2C,timing,oneNonRef,d_sys,0.5,exact,1.40325e-05,0.0140325,ms,9,0.014 ms
+p0_level2C,timing,oneNonRef,d_sys,1,exact,2.7965e-05,0.027965,ms,9,0.028 ms
+p0_level2C,timing,all,e_beta,0.01,exact,0.000249537,0.249537,ms,9,0.25 ms
+p0_level2C,timing,all,e_beta,0.05,exact,0.00126726,1.26726,ms,9,1.27 ms
+p0_level2C,timing,all,e_beta,0.2,exact,0.00506322,5.06322,ms,9,5.06 ms
+p0_level2C,timing,all,d_sys,0.5,below_grid,1e-05,0.01,ms,0,< 0.01 ms
+p0_level2C,timing,all,d_sys,1,exact,1.09084e-05,0.0109084,ms,9,0.0109 ms
+p0_level2C,drift,ref,e_beta,0.01,exact,2.17716e-07,0.217716,ppm,8,0.218 ppm
+p0_level2C,drift,ref,e_beta,0.05,exact,1.10898e-06,1.10898,ppm,8,1.11 ppm
+p0_level2C,drift,ref,e_beta,0.2,exact,4.47086e-06,4.47086,ppm,8,4.47 ppm
+p0_level2C,drift,ref,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,ref,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,oneNonRef,e_beta,0.01,exact,2.00786e-07,0.200786,ppm,8,0.201 ppm
+p0_level2C,drift,oneNonRef,e_beta,0.05,exact,1.02274e-06,1.02274,ppm,8,1.02 ppm
+p0_level2C,drift,oneNonRef,e_beta,0.2,exact,4.08628e-06,4.08628,ppm,8,4.09 ppm
+p0_level2C,drift,oneNonRef,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,oneNonRef,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,all,e_beta,0.01,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,all,e_beta,0.05,exact,3.8716e-07,0.38716,ppm,8,0.387 ppm
+p0_level2C,drift,all,e_beta,0.2,exact,1.54687e-06,1.54687,ppm,8,1.55 ppm
+p0_level2C,drift,all,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,drift,all,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+p0_level2C,tilt,ref,e_beta,0.01,exact,0.0110818,0.634942,deg,8,0.635 deg
+p0_level2C,tilt,ref,e_beta,0.05,exact,0.0544525,3.1199,deg,8,3.12 deg
+p0_level2C,tilt,ref,e_beta,0.2,not_reached,Inf,Inf,deg,0,> 10 deg
+p0_level2C,tilt,ref,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+p0_level2C,tilt,ref,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+p0_level2C,tilt,oneNonRef,e_beta,0.01,exact,0.00534817,0.306428,deg,8,0.306 deg
+p0_level2C,tilt,oneNonRef,e_beta,0.05,exact,0.0272419,1.56084,deg,8,1.56 deg
+p0_level2C,tilt,oneNonRef,e_beta,0.2,exact,0.107868,6.18039,deg,8,6.18 deg
+p0_level2C,tilt,oneNonRef,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+p0_level2C,tilt,oneNonRef,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+p0_level2C,tilt,all,e_beta,0.01,exact,0.00235905,0.135163,deg,8,0.135 deg
+p0_level2C,tilt,all,e_beta,0.05,exact,0.0119086,0.682314,deg,8,0.682 deg
+p0_level2C,tilt,all,e_beta,0.2,exact,0.0467317,2.67753,deg,8,2.68 deg
+p0_level2C,tilt,all,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+p0_level2C,tilt,all,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,gain,ref,e_beta,0.01,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,ref,e_beta,0.05,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,ref,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,ref,d_sys,0.5,below_grid,0.0001,0.01,%,0,< 0.01 %
+D1_ns2,gain,ref,d_sys,1,exact,0.000188534,0.0188534,%,8,0.0189 %
+D1_ns2,gain,oneNonRef,e_beta,0.01,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,oneNonRef,e_beta,0.05,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,oneNonRef,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,oneNonRef,d_sys,0.5,below_grid,0.0001,0.01,%,0,< 0.01 %
+D1_ns2,gain,oneNonRef,d_sys,1,exact,0.000188534,0.0188534,%,8,0.0189 %
+D1_ns2,gain,all,e_beta,0.01,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,all,e_beta,0.05,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,all,e_beta,0.2,not_reached,Inf,Inf,%,0,> 10 %
+D1_ns2,gain,all,d_sys,0.5,below_grid,0.0001,0.01,%,0,< 0.01 %
+D1_ns2,gain,all,d_sys,1,below_grid,0.0001,0.01,%,0,< 0.01 %
+D1_ns2,timing,ref,e_beta,0.01,exact,0.000441094,0.441094,ms,9,0.441 ms
+D1_ns2,timing,ref,e_beta,0.05,exact,0.00225354,2.25354,ms,9,2.25 ms
+D1_ns2,timing,ref,e_beta,0.2,exact,0.00900383,9.00383,ms,9,9 ms
+D1_ns2,timing,ref,d_sys,0.5,exact,1.41169e-05,0.0141169,ms,9,0.0141 ms
+D1_ns2,timing,ref,d_sys,1,exact,2.83024e-05,0.0283024,ms,9,0.0283 ms
+D1_ns2,timing,oneNonRef,e_beta,0.01,exact,0.000441094,0.441094,ms,9,0.441 ms
+D1_ns2,timing,oneNonRef,e_beta,0.05,exact,0.00225354,2.25354,ms,9,2.25 ms
+D1_ns2,timing,oneNonRef,e_beta,0.2,exact,0.00900383,9.00383,ms,9,9 ms
+D1_ns2,timing,oneNonRef,d_sys,0.5,exact,1.41169e-05,0.0141169,ms,9,0.0141 ms
+D1_ns2,timing,oneNonRef,d_sys,1,exact,2.83024e-05,0.0283024,ms,9,0.0283 ms
+D1_ns2,timing,all,e_beta,0.01,exact,0.000220013,0.220013,ms,9,0.22 ms
+D1_ns2,timing,all,e_beta,0.05,exact,0.00112404,1.12404,ms,9,1.12 ms
+D1_ns2,timing,all,e_beta,0.2,exact,0.00451802,4.51802,ms,9,4.52 ms
+D1_ns2,timing,all,d_sys,0.5,below_grid,1e-05,0.01,ms,0,< 0.01 ms
+D1_ns2,timing,all,d_sys,1,exact,1.41169e-05,0.0141169,ms,9,0.0141 ms
+D1_ns2,drift,ref,e_beta,0.01,exact,1.33953e-07,0.133953,ppm,8,0.134 ppm
+D1_ns2,drift,ref,e_beta,0.05,exact,6.88479e-07,0.688479,ppm,8,0.688 ppm
+D1_ns2,drift,ref,e_beta,0.2,exact,2.75076e-06,2.75076,ppm,8,2.75 ppm
+D1_ns2,drift,ref,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,ref,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,oneNonRef,e_beta,0.01,exact,1.33953e-07,0.133953,ppm,8,0.134 ppm
+D1_ns2,drift,oneNonRef,e_beta,0.05,exact,6.88479e-07,0.688479,ppm,8,0.688 ppm
+D1_ns2,drift,oneNonRef,e_beta,0.2,exact,2.75076e-06,2.75076,ppm,8,2.75 ppm
+D1_ns2,drift,oneNonRef,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,oneNonRef,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,all,e_beta,0.01,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,all,e_beta,0.05,exact,3.44437e-07,0.344437,ppm,8,0.344 ppm
+D1_ns2,drift,all,e_beta,0.2,exact,1.37617e-06,1.37617,ppm,8,1.38 ppm
+D1_ns2,drift,all,d_sys,0.5,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,drift,all,d_sys,1,below_grid,1e-07,0.1,ppm,0,< 0.1 ppm
+D1_ns2,tilt,ref,e_beta,0.01,exact,0.00350438,0.200786,deg,8,0.201 deg
+D1_ns2,tilt,ref,e_beta,0.05,exact,0.0178502,1.02274,deg,8,1.02 deg
+D1_ns2,tilt,ref,e_beta,0.2,exact,0.0700476,4.01343,deg,8,4.01 deg
+D1_ns2,tilt,ref,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,tilt,ref,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,tilt,oneNonRef,e_beta,0.01,exact,0.00412026,0.236073,deg,8,0.236 deg
+D1_ns2,tilt,oneNonRef,e_beta,0.05,exact,0.0209872,1.20248,deg,8,1.2 deg
+D1_ns2,tilt,oneNonRef,e_beta,0.2,exact,0.0846105,4.84782,deg,8,4.85 deg
+D1_ns2,tilt,oneNonRef,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,tilt,oneNonRef,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,tilt,all,e_beta,0.01,exact,0.00190102,0.10892,deg,8,0.109 deg
+D1_ns2,tilt,all,e_beta,0.05,exact,0.00968318,0.554805,deg,8,0.555 deg
+D1_ns2,tilt,all,e_beta,0.2,exact,0.0379986,2.17716,deg,8,2.18 deg
+D1_ns2,tilt,all,d_sys,0.5,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
+D1_ns2,tilt,all,d_sys,1,below_grid,0.00174533,0.1,deg,0,< 0.1 deg
