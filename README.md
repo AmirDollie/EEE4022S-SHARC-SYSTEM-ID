@@ -17,10 +17,21 @@ these connected stages:
 5. **Mission Physics**: dimensional screening of tank and Antarctic MIZ floe-wave regimes
    before any EMM run; and
 6. **IMU Characterisation**: parsing, timing audit, noise PSD/coherence and Allan deviation
-   for the real SHARC board, validated on synthetic records with known answers.
+   for the real SHARC board, validated on synthetic records with known answers;
+7. **Design and Robustness**: an analytic Fisher-information engine (E1) and the
+   pre-registered study suite built on it: noise (R1), record length (D2), sea shape (R2),
+   noise-floor and draught errors (R3, R4), sensor count and layout (D1, D3), floe
+   properties (A1), model mismatch (V1), directional seas (V2), Monte Carlo checks (M1) and
+   sensor metrology (F4); and
+8. **Paper programme (Nov-Dec 2026)**: a converged forward model (plan item F1), every study
+   rerun at it, and a second, accuracy-based identifiability class (F10). See
+   *Paper programme* near the end of this file.
 
-Stages 4-6 were added from 25 September 2026 onwards; their sections follow the original
-Inverse Mapping section, which is kept unchanged as the record of the EMM-feature route.
+Stages 4-6 were added from 25 September 2026 onwards, stage 7 in October and stage 8 from
+23 November. Their sections follow the original Inverse Mapping section, which is kept
+unchanged as the record of the EMM-feature route. **Older sections describe the code as it
+was then. Where a later change supersedes them (notably the truncation), a dated note
+says so.**
 
 The Forward Model remains the physical foundation of the repository. Given plate
 parameters and an incident wave frequency it returns the complex deflection `eta(r,theta)`,
@@ -37,8 +48,10 @@ Chapter 2 and Appendices A.1/B.1, unless stated otherwise.
 test_repo/
   Forward Model/
     (core EMM pipeline functions, described below)
+    besselIRatio.m, openWaterRoots.m, angularOrderFor.m   (F1, Nov 2026)
     Animation/
       precomputeDeflectionData.m
+      precomputeDeflectionDataSplit.m                     (F1: split open-water solver)
       evaluateDeflection.m
       plotDeflectionSurface.m
       plotDeflectionTimeSeries.m
@@ -78,9 +91,16 @@ test_repo/
         runTransmissibilityEstimatorTest.m, checkSegmentSweepCorrelation.m,
         runTransmissibilityCovariance.m, runL2048BiasVarianceCheck.m,
         runTransmissibilityTwinInversion.m, runMeasurementTolerance.m
+      Design and Robustness/        (stage 7; see "Design and Robustness studies")
+        defineStudyScenarios.m      (every study setting, with a dated change log)
+        Engine/                     (E1 analytic engine, classifier, production truncation)
+        Reporting/                  (study logging, tables, figures)
+        Unit Tests/                 (one tester per study, run before the study)
+        run*.m, plot*.m, *Tools.m, diagnose*.m, reclassifyStudies.m
       Results/
         (saved probe, twin, perturbation, information, estimator, covariance,
-         inversion and tolerance outputs; twinCache/ holds cached EMM node solves)
+         inversion and tolerance outputs; twinCache/ holds cached EMM node solves;
+         one folder per study, e.g. R1/, A1/, V1/, F1/, F4/, F10/)
     computeSensorFRF.m, featureInformation.m, transmissibilityFeatureVector.m
       (new top-level Inverse Mapping functions, tests in Inverse Mapping Unit Tests/)
 
@@ -103,6 +123,11 @@ test_repo/
     Data/
       Raw/                         (untouched PuTTY logs from the SHARC board)
     Results/
+
+  diagnostics/                     (F1 convergence diagnostics, results inventory)
+  results/                         (their logs and figures)
+  docs/                            (paper plan, game plan, memos, design notes, class_delta.md,
+                                    E_h_uncertainty.md)
 ```
 
 `SSI/` also gained `stochasticSensorSynthesis.m` (with its tester) and
@@ -148,6 +173,21 @@ See `Unit-Tests` discussion notes for worked examples spanning realistic sea-ice
 and lab-experiment parameter ranges.
 
 ## Truncation guidance
+
+> **Update (26 Nov 2026, plan item F1).** The guidance below predates the convergence study and
+> is kept as history. The studies now use **`[M P N Mo] = [800 10 25 20000]`**
+> (`Engine/studyTruncation.m`). Here `Mo` is a separate open-water tower solved by
+> `precomputeDeflectionDataSplit.m`, at a cost linear in `Mo`. Main findings:
+> - The thesis "non-convergence" was three independent errors.
+> - The open-water tower beats with a period of `1/gamma` (about 690 modes at p0), so it
+>   needs `Mo` of order 10^4.
+> - The plate tower converges as `M^-1.7`.
+> - `N = 10` left 2% in T at `R = 2R0`. `N` is set from the **largest** radius in the
+>   search range (`angularOrderFor.m`), never per floe.
+>
+> In the inverse's Fisher units, `[800 10 25 20000]` is within `d = 0.03-0.09` of a
+> Richardson-extrapolated reference. See `docs/F1_convergence_summary.tex` and
+> `Results/F1/`.
 
 - `N ≈ 10` is adequate at `α=10`; `N ≈ 20` needed by `α=20` (roughly `N` should
   scale with `κR`, the acoustic size of the disc).
@@ -432,6 +472,8 @@ plotSpectralDeflectionSurface.m. Start here for a first look at a new
 JONSWAP scenario.
 
 ### Fixed truncation, chosen deliberately
+
+*(Superseded for the studies on 26 Nov 2026: see the update under Truncation guidance.)*
 
 M, P, N are held fixed across every frequency bin in a spectrum, rather than
 adapted per bin, for simplicity. The current setting, M=50,P=10,N=10, was
@@ -1128,7 +1170,9 @@ of overall noise scaling, unlike `d_bias`). For **1% parameter bias** (stricter 
 
 `beta` sets every tolerance (at 1% `beta` bias, `R` is biased 0.08-0.29%). These are
 **basin-twin requirements**, to be recomputed for the tank or MIZ Jacobian and the measured
-noise. Consequence: relative timing must be known to about 0.3 ms, and clock offset and
+noise. *(Superseded by study F4, Dec 2026: the same four errors plus mounting tilt, applied
+exactly to the Welch expectation at the converged model, under both class rules. See
+Paper programme.)* Consequence: relative timing must be known to about 0.3 ms, and clock offset and
 drift must be **estimated and removed** (a shared clock or sync anchors), not just bounded.
 
 ---
@@ -1269,7 +1313,7 @@ ug/sqrt(Hz); ICM-42688-P gyro 2.8 mdps/sqrt(Hz)).
 
 ---
 
-## Current status and next steps (29 Sep 2026)
+## Status and next steps as of 29 Sep 2026 (historical; see the end of this file for the current status)
 
 Established: the output-only transmissibility inversion is validated in a synthetic twin
 at the basin reference, with numerical requirements on the measurement chain; MIZ regimes
@@ -1289,3 +1333,144 @@ Next:
    tolerances above;
 5. Stage 3: EMM sensitivity and Fisher information at the selected tank/MIZ cases with the
    measured sensor noise.
+
+---
+
+## Design and Robustness studies (`Inverse Mapping/Parameter Inversion/Design and Robustness/`)
+
+Stage 7 asks how well `theta = [ln beta, ln R]` can be identified, as the floe, the sea, the sensors
+and the model change. It answers analytically, without Monte Carlo, using the frozen production
+estimator (setting F: `N = 65536`, `dt = 0.1 s`, `L = 2048`, 84 bins, reference-noise correction).
+
+### The E1 engine (`Engine/`)
+
+`evaluateScenario.m` is the single entry point. For one scenario it chains:
+1. the EMM field and its derivatives at fixed sensor points (`emmField.m`, cached node solves);
+2. the Welch bins;
+3. the transmissibility and its Jacobian;
+4. the analytic per-bin covariance of the Welch estimate;
+5. only the bins the estimator accepts;
+6. the Fisher matrix `F`, `sigma`, `kappa`;
+7. the Welch bias and any systematic bias, projected as parameter vectors. The bias is reported
+   as the Fisher distance `d = sqrt(dtheta' F dtheta)` (`d_W`, `d_sys`, `d_tot`);
+8. the class.
+
+Other engine files:
+- `studyTruncation.m`: the production truncation `[800 10 25 20000]`. `emmField` injects it, so
+  it is part of every cache key.
+- `rawOf.m`: the compact record each study saves at every point it evaluates, so any class rule
+  can be reapplied later.
+- `identifiabilityClass.m`: the classifier. It has two rules (below).
+
+### Settings and provenance
+
+- **`defineStudyScenarios.m`** holds every study setting, fixed before the study runs.
+- **`cfg.meta.changes`** is a dated log of every amendment, with its reason. No value is changed
+  silently.
+- Each `run*.m` refuses to start with uncommitted `.m` files, so the commit hash in its log is
+  the code that ran.
+- Every run writes `Results/<ID>/<ID>_<stamp>.{log,mat}`, a `_summary.txt`, CSV tables and
+  `figures/`.
+
+### Studies (all rerun 26-27 Nov 2026 at the converged truncation; headline at p0, LSM6DSV16X)
+
+| ID | Script | Question | Headline (converged model) |
+|---|---|---|---|
+| R1 | `runR1SNR` | sensor noise level | thesis rule: Identifiable for 172-2555 ug/sqrt(Hz); accuracy rule: all 41 levels Identifiable |
+| D2 | `runD2RecordDuration` | record length and Welch segment length | at L = 2048, at least 15.4 min |
+| R2 | `runR2SpectralShape` | sea spectral shape | L = 2048 adequate for 15 of 16 seas |
+| R3 | `runR3NoiseMisspecification` | wrong noise-floor correction | negligible: no tolerance reached |
+| R4 | `runR4GammaTolerance` | draught (`gamma`) error | `|dbeta/beta| <= 1%` needs gamma to about 12% |
+| D1 | `runD1SensorLayout` | sensor count and layout, heading known | n_s = 2 (s6 + s18) suffices |
+| D3 | `runDirectionRobustLayoutStudy` | heading unknown (D3a); directional seas (D3b) | D3a: 2 sensors give e_beta 0.35%; D3b: no layout up to 4 sensors keeps beta within 5% |
+| A1 | `runA1FloePropertySweep` | 24 floes (parameter ring, tank, MIZ) | 16 Identifiable, 2 Marginal, 2 Not, 4 model-check (sigma not converged, class robust) |
+| V1 | `runV1ModelMismatch` | truncation, depth and sensor-position errors | truncation d_sys 0.03-0.06; radial position ±0.44 mm for 1% in beta |
+| V2 | `runDirectionalForcingStudy` | energy from a second wave direction | e_beta <= 5% for f2 of about 0.02-0.04 (phi >= 30 deg); coherence detects it earlier at every angle |
+| M1 | `runM1MonteCarloSpotChecks` | do simulated records match the analytic sigma? | Stages 2-3 pass for all four cases; the nonlinear stage is still to be rerun |
+| F4 | `runF4Metrology` | gain, timing offset, clock drift, tilt | see Paper programme |
+
+Run order for any study: its tester in `Unit Tests/` first, then `clear run; run<Study>`.
+**Use `clear run`**: every study sets a variable called `run`, which shadows MATLAB's `run()`.
+To run several studies in one loop, call them by name with `eval` rather than `run(...)`.
+
+Known stale test: `testAnalyticEngine` still compares against September G3 Monte Carlo values,
+which predate the 8 Oct amplitude amendment, so its sigma checks fail by about 7x. M1 is the
+current engine validation.
+
+---
+
+## Paper programme (Nov-Dec 2026)
+
+The thesis is being turned into a journal paper (likely *Wave Motion*). The plans are
+`docs/paper_plan.tex` and `docs/game_plan.tex`.
+
+### F1: forward-model convergence (done, 26 Nov)
+
+New Forward Model pieces:
+- `besselIRatio.m`, plus scaled-Bessel fixes for large arguments;
+- `openWaterRoots.m`, a fast open-water root solver;
+- `precomputeDeflectionDataSplit.m`, which solves the open-water tower separately at `Mo`;
+- `angularOrderFor.m`.
+
+The diagnostics are `diagnostics/diag_F1_*.m` and `diagnoseTruncationF1.m`. The production
+truncation is `[800 10 25 20000]`, and the V1 truth truncation is `[1600 10 25 40000]`. Summary:
+`docs/F1_convergence_summary.tex`.
+
+### F10: two class rules (done, 27 Nov)
+
+`Engine/identifiabilityClass.m` implements both rules; `cfg.classRule` chooses between them.
+
+| | Thesis rule (default, pre-registered) | Accuracy rule |
+|---|---|---|
+| Measure | `s_max`, and the bias in Fisher units `d_tot` | `e_beta = sqrt(sigma_lnbeta^2 + bias_lnbeta^2)` |
+| Identifiable | `s_max <= 1%`, `d_tot <= 0.5`, `kappa <= 1e8` | `e_beta <= 5%`, `kappa <= 1e8` |
+| Marginal | `s_max <= 5%`, `d_tot <= 1` | `e_beta <= 20%` |
+| Also reported | — | calibration flag `d_tot <= 0.5`; ladder 1/5/10/20% |
+
+**Why a second rule.** `sigma` is about 0.05% at p0, so physically negligible biases fail the
+thesis rule.
+
+**How the levels are justified** (`docs/E_h_uncertainty.md`):
+- 20% is the system requirement: the best case of an existing in-situ wave method for D
+  (Marchenko et al. 2013).
+- 5% is the per-source allocation in an error budget.
+
+**Reclassifying.** `reclassifyStudies.m` reapplies both rules to every saved record without
+re-solving anything. The thesis rule reproduces every saved class (0 mismatches).
+`testClassify.m` checks the classifier. Before-and-after tables: `docs/class_delta.md`.
+
+### F4: sensor metrology (in progress, Dec 2026)
+
+`f4Tools.m` applies each error exactly to the Welch expectation of the measured signals:
+- gain `(1+g)`;
+- timing offset `e^{-i w tau}`;
+- clock drift, as a per-segment phase averaged over the Welch segments;
+- mounting tilt, as gravity coupling through the EMM surface slope.
+
+The inverse stays the frozen nominal one. The design is in `docs/F4_metrology_design.tex`.
+Tester: `Unit Tests/testF4Metrology.m`; study: `runF4Metrology.m` (minutes). Tilt omits
+horizontal floe motion, which the thin-plate EMM does not have, so the tilt tolerance is an
+upper bound on the allowed tilt.
+
+---
+
+## Current status and next steps (1 Dec 2026)
+
+Done:
+- F1: converged forward model;
+- every study rerun at it;
+- F10: both class rules, reclassification, `class_delta.md`;
+- the F4 code.
+
+Open:
+1. F4: tests passing, then run `runF4Metrology`.
+2. M1: rerun the nonlinear stage overnight (about 5 h; the checkpoints are committed). Then run
+   `diagnoseM1Convergence`: the solver labels some correct "at the minimum" exits "NOT converged".
+3. Class levels: a thickness-uncertainty source, and agreement with R. Verrinder
+   (`docs/E_h_uncertainty.md` §6).
+4. F2 (Welch-bias closure) and a minimal F3; F7 literature.
+5. The paper:
+   - the manuscript draft;
+   - `paper/run_all.m`, to reproduce every figure and table;
+   - a clean repository for the ARU/MARIS GitHub;
+   - a handover note. Due 11 Dec 2026.

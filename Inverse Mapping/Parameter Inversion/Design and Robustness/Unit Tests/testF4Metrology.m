@@ -89,10 +89,10 @@ for k = 1:Kseg
     idx = starts(k) + (1:L);
     X = fft(hw .* x(idx)); Y = fft(hw .* y(idx));
     X = X(bins); Y = Y(bins);
-    P = abs(X).^2;
-    Sxx = Sxx + P; Syx = Syx + Y .* conj(X);
-    pred = pred + P .* exp(-1i * wb(bins) * dd * ctx.tk(k));
-    phErr(k, :) = angle(Y .* conj(X) .* exp(1i * wb(bins) * dd * ctx.tk(k))); wt(k, :) = P;
+    Pk = abs(X).^2;
+    Sxx = Sxx + Pk; Syx = Syx + Y .* conj(X);
+    pred = pred + Pk .* exp(-1i * wb(bins) * dd * ctx.tk(k));
+    phErr(k, :) = angle(Y .* conj(X) .* exp(1i * wb(bins) * dd * ctx.tk(k))); wt(k, :) = Pk;
 end
 eSeg = sum(abs(phErr(:)) .* wt(:)) / sum(wt(:));
 eWelch = max(abs(Syx ./ Sxx - pred ./ Sxx));
@@ -108,14 +108,19 @@ for i = 1:numel(th)
     ds(i) = V.project(out0, T.features(ctx, e) - ctx.fW0).d;
 end
 lin = max(abs(ds ./ th / (ds(1) / th(1)) - 1));
-eStep = max(rel(ctx.dHr, ctx2.dHr), rel(ctx.dHt, ctx2.dHt));
+% step convergence, both slopes measured against the RADIAL slope scale: the Level 2C sensors lie on the incidence
+% axis, where the tangential slope vanishes by mirror symmetry, so dHt is round-off and a relative test on it alone
+% compares noise with noise
+sc = max(abs(ctx2.dHr(:)));
+eStep = max(max(abs(ctx.dHr(:) - ctx2.dHr(:))), max(abs(ctx.dHt(:) - ctx2.dHt(:)))) / sc;
+tanRatio = max(abs(ctx.dHt(:))) / max(abs(ctx.dHr(:)));
 th1 = pi / 180;
 sz = max(abs((cfg.physics.g * sin(th1) ./ (ctx.Hd * ctx.wq.^2)) .* ctx.dHr(o1, :)) ./ abs(ctx.Hq(o1, :)));
 szMed = median(abs((cfg.physics.g * sin(th1) ./ (ctx.Hd * ctx.wq.^2)) .* ctx.dHr(o1, :)) ./ abs(ctx.Hq(o1, :)));
 [nPass, nFail] = check(lin < 0.01 && eStep < 0.01 && szMed > 0.003 && szMed < 0.1, sprintf(['5  tilt: d_sys / theta ' ...
-    'constant to %.2e over 0.01-0.04 deg; slope step %g vs %g differ by %.1e; size at 1 deg (radial, sensor %d): ' ...
-    'median %.2f%%, max %.2f%% of |a|'], lin, cfg.F4.slopeStep, cfg.F4.slopeStepCheck, eStep, out0.scn.layout(o1), ...
-    100 * szMed, 100 * sz), nPass, nFail);
+    'constant to %.2e over 0.01-0.04 deg; slope step %g vs %g differ by %.1e of the radial slope; tangential / radial ' ...
+    'slope %.1e (on-axis sensors); size at 1 deg (radial, sensor %d): median %.2f%%, max %.2f%% of |a|'], lin, ...
+    cfg.F4.slopeStep, cfg.F4.slopeStepCheck, eStep, tanRatio, out0.scn.layout(o1), 100 * szMed, 100 * sz), nPass, nFail);
 
 %% 6  consistency with evaluateScenario's sysBias path
 e = T.noError(nL); e.gain(o1) = 0.01;
