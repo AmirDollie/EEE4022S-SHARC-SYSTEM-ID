@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ocean}{RGB}{20,70,110}
+\definecolor{shade}{RGB}{232,240,247}
+\definecolor{goodc}{RGB}{30,120,60}
+\definecolor{badc}{RGB}{170,40,40}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\newcommand{\ok}[1]{\textcolor{goodc}{#1}}
+\newcommand{\bad}[1]{\textcolor{badc}{#1}}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+{\large\bfseries\color{ocean} Meeting summary: class thresholds, metrology tolerances and open questions}\\[1pt]
+{\small To: Robyn Verrinder \quad From: Amir Dollie \quad Date: Tue 1 Dec 2026 \quad Sources: \texttt{Results/F10/reclassify\_20261127\_105913}, \texttt{Results/F4/F4\_20261201\_100953} (commit \texttt{d13b909})}
+
+\head{1. Status since 27 Nov}
+\begin{itemize}
+\item \textbf{F10 (accuracy classes):} done through step 5. Both rules are in one function. Every saved point keeps its thesis class (0 mismatches).
+\item \textbf{Class thresholds now have a source} (\texttt{docs/E\_h\_uncertainty.md}, section 2 below).
+\item \textbf{F4 (sensor metrology):} coded, tested (7/7 checks) and run in 128\,s. The results are in section 3.
+\item \textbf{M1 (nonlinear Monte Carlo):} not yet rerun at the converged model. The desktop run failed, so it will run overnight on the laptop (about 5\,h). The ``not converged'' flags are a solver labelling issue, to be reported with a diagnostic rather than tuned away.
+\end{itemize}
+
+\head{2. Why 5\% and 20\%: an error budget anchored in the literature}
+The inversion returns $\beta=D/(\rho_w gH^4)$ with $D=Eh^3/[12(1-\nu^2)]$, so $\delta\ln\beta=\delta\ln E+3\,\delta\ln h$ (+ a negligible $\nu$ term).
+\begin{itemize}
+\item \textbf{E is the poorly known quantity.} Published effective moduli of sea ice span about 0.15--10\,GPa (compiled by Marchenko et al.\ 2013, ``M13''). The intrinsic constants of ice are known to about 0.3--0.7\% (Gammon et al.\ 1983). The spread comes from brine, texture and loading rate, which is exactly the bulk quantity an in-situ inversion measures.
+\item \textbf{Benchmark:} M13's in-situ wave-pressure method estimates $D$ to within $\le20\%$ in their best configuration, and $\le30\%$ otherwise.
+\item \textbf{Proposal:} the \emph{system} requirement is $e_\beta\le20\%$ (at least as good as M13). Each study varies \emph{one} error source, so each source gets an allowance:
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Per-source allowance & 10 sources in quadrature & 16 sources & Class \\
+\midrule
+$e_\beta\le5\%$ & $\approx16\%$ & 20\% & \ok{Identifiable}: about ten such sources still meet the system 20\% \\
+$e_\beta\le20\%$ & $\approx63\%$ & 80\% & Marginal: this one source uses the whole budget \\
+$e_\beta>20\%$ & --- & --- & \bad{Not identifiable}: no better than existing methods \\
+\bottomrule
+\end{tabular}
+\end{center}
+The levels are fixed by this argument \emph{before} results are judged against them. Relaxing them would flip D3b (best four-sensor layout $e_\beta=18.4\%$), so any change must come from the requirement, not from that outcome.
+
+\head{3. F4: how good must the sensors be? (p0, Level 2C, LSM6DSV16X, setting F)}
+Tolerance = the largest error that keeps $e_\beta$ under each level. ``One sensor'' is the worst single non-reference sensor; ``all'' is every sensor erring with the worst combination of signs.
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+ & \multicolumn{2}{c}{$e_\beta\le5\%$} & \multicolumn{2}{c}{$e_\beta\le20\%$} & Thesis rule & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Error & one sensor & all & one sensor & all & ($d_\text{sys}\le0.5$) & Realistic hardware \\
+\midrule
+Gain & 6.6\% & 3.0\% & $>10\%$ & $>10\%$ & \bad{$<0.01\%$} & 1.5--7.5\% raw: \ok{calibration suffices} \\
+Timing offset & 3.4\,ms & 1.3\,ms & 13.5\,ms & 5.1\,ms & \bad{$<0.01$\,ms} & GPS 1\,$\mu$s \ok{fine}; NTP 1\,ms \ok{OK}; 1 sample \bad{fails} \\
+Clock drift & 1.0\,ppm & 0.39\,ppm & 4.1\,ppm & 1.6\,ppm & \bad{$<0.1$\,ppm} & free $\pm20$\,ppm crystal: \bad{$e_\beta$ 90--220\%} \\
+Tilt & 1.6$^\circ$ & 0.68$^\circ$ & 6.2$^\circ$ & 2.7$^\circ$ & \bad{$<0.1^\circ$} & 1$^\circ$: 3--7\%; 2$^\circ$: 6--15\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{Drift is a timing offset in disguise.} Each drift tolerance times the mean segment time ($\bar t\approx3277$\,s) equals the timing tolerance to three figures (e.g.\ $0.387\,\text{ppm}\times3277\,\text{s}=1.27$\,ms). Loss of coherence is negligible; all the damage is the average offset the clock accumulates. \textbf{Proposed F4b:} estimate and remove one constant offset. Drift should then become a processing step rather than a hardware requirement.
+\item \textbf{Timing must be sub-millisecond}, well below one sample (100\,ms). The clock architecture is the critical hardware question.
+\item \textbf{Gain barely matters.} The planned gravity calibration is enough. In the two-sensor D1 design gain does not move $\beta$ at all; the bias goes into the floe radius $R$, which should be reported.
+\item \textbf{Tilt:} levelling to about $0.5^\circ$ is needed. This is an upper bound on the allowed tilt (horizontal floe motion is not modelled).
+\item \textbf{The thesis rule is no use for metrology.} With $\sigma_\beta=0.05\%$ it would demand 0.01\% gain and 10\,$\mu$s timing, far beyond any need. This is the strongest case yet for the accuracy rule.
+\end{itemize}
+
+\head{4. F10 headline results under the accuracy rule (from 27 Nov memo)}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Study & Thesis rule & Accuracy rule \\
+\midrule
+R1 noise (41 points), I/M/N & 24/7/10 & 41/0/0 \\
+R4 draught tolerance & 0.31\% ($\pm0.008$\,mm) & 12.3\% ($\pm0.34$\,mm) for $e_\beta\le1\%$ \\
+V1c sensor position & $\pm8.9\,\mu$m & $\pm0.44$\,mm (1\%), $\approx\pm2.2$\,mm (5\%) \\
+V2 directional spread & bias fails first & coherence warns first, at every angle \\
+V2 directional (147 points), I/M/N & 23/39/85 & 133/7/7 \\
+D3a: $n_s=2$ layouts \ok{Identifiable} at every heading & 28 & 464 (best $e_\beta=0.35\%$) \\
+D3b: directional, up to $n_s=4$ & 0 feasible & \bad{none within 5\%}; 20 Marginal (best 18.4\%) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{5. Questions for you}
+\begin{enumerate}
+\item \textbf{Class rule:} use the accuracy rule as primary in the paper, with the thesis rule kept as a calibration flag ($d_\text{tot}\le0.5$)?
+\item \textbf{Thresholds:} is the system-20\% / per-source-5\% error budget, anchored on M13, an acceptable justification? Should I also show one combined example with all sources at realistic values?
+\item \textbf{Clock architecture:} may I email Justin to ask whether the loggers share a clock or have GPS-disciplined clocks? Should F4b (offset removal) go ahead before his answer?
+\item \textbf{Floe radius:} should the bias in $R$ be reported for each study (it absorbs gain in D1), or is $\beta$ alone enough for the paper?
+\item \textbf{Thickness:} do you know a good source for the accuracy of measured thickness (drilling, EM, sonar) in the MIZ? It decides how an error in $\beta$ splits between $E$ and $h$.
+\item \textbf{Directional seas:} D3b and V2 make directional spreading the main limitation. Present it as a limitation, or attempt a two-direction model before submission?
+\item \textbf{Stale references:} regenerate \texttt{testAnalyticEngine}'s September references, or retire the test in favour of M1?
+\end{enumerate}
+
+\head{6. Plan to 11 Dec}
+\begin{itemize}
+\item \textbf{By Fri 4 Dec (analysis freeze):} F4b; M1 rerun overnight; F2 (Welch-bias closure); F3 minimum.
+\item \textbf{From Wed 2 Dec:} start the manuscript (methods and results sections) alongside F7 (literature).
+\item \textbf{By 11 Dec:} draft manuscript, \texttt{paper/run\_all.m}, clean repository and handover note.
+\end{itemize}
+
+{\footnotesize\textbf{References.} Marchenko, Morozov \& Muzylev (2013), \emph{Ann.\ Glaciol.} 54(64), 51--60, doi:10.3189/2013AoG64A075. \quad Gammon, Kiefte, Clouter \& Denner (1983), \emph{J.\ Glaciol.} 29(103), 433--460, doi:10.3189/S0022143000030355.}
+\end{document}

@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ocean}{RGB}{20,70,110}
+\definecolor{goodc}{RGB}{30,120,60}
+\definecolor{badc}{RGB}{170,40,40}
+\definecolor{todoc}{RGB}{190,110,0}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\newcommand{\done}{\textcolor{goodc}{done}}
+\newcommand{\todo}{\textcolor{todoc}{to do}}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+{\large\bfseries\color{ocean} Code handover: state of the analysis on 2 Dec 2026}\\[1pt]
+{\small Branch \f{paper}, last commit \f{ff3915d}. A reminder for returning to the code after the writing phase. Plan: \f{docs/game\_plan.tex} (rev 3.1).}
+
+\head{1. Where things are}
+All study code is in \f{Inverse Mapping/Parameter Inversion/Design and Robustness/}. Results are in \f{Inverse Mapping/Parameter Inversion/Results/<study>/}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\f{defineStudyScenarios.m} & Every setting. \f{cfg.meta.changes} logs dated changes. Classes are set by \f{cfg.classRule} / \f{cfg.classAccuracy}; F4 by \f{cfg.F4}. \\
+\f{Engine/} & \f{evaluateScenario} (E1 analytic Fisher engine), \f{identifiabilityClass} (thesis and accuracy rules), \f{rawOf}. \\
+\f{run<Study>.m}, \f{plot<Study>.m} & One run script per study. Each checks the git tree is clean and writes a \f{.mat}, \f{\_summary.txt}, CSVs and figures. \\
+\f{*Tools.m} & Helpers per study (\f{v1Tools}, \f{v2Tools}, \f{d1LayoutTools}, \f{d3Tools}, \f{f4Tools}, \f{m1Tools}, \ldots). \\
+\f{Unit Tests/test<Study>.m} & Run the matching test before each study; it must report 0 failures. \\
+\f{reclassifyStudies.m} & Recomputes thesis and accuracy classes from saved records, with no re-solving (\f{Results/F10}). \\
+\f{docs/} & \f{class\_delta.md}, \f{E\_h\_uncertainty.md}, \f{F4\_metrology\_design.tex}, memos to Robyn (26 Nov, 27 Nov, 1 Dec). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{2. What is finished}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Item & Status & Result / where \\
+\midrule
+F1 truncation convergence & \done & Production $[M\,P\,N\,M_o]=[800,10,25,2{\times}10^4]$, truth $[1600,10,25,4{\times}10^4]$. G1 met: V1a $d_\text{sys}=0.03$--$0.06$. \\
+Reruns at converged model & \done & R1--R4, D1--D3, V1, V2, A1 (commits \f{50db4e7}, \f{4fd9ba6}). No thesis class changed. \\
+M1 nonlinear Monte Carlo & \textcolor{badc}{partial} & Stages 2--3 pass (\f{68942fa}). Full run still needed (about 5\,h, laptop plugged in). \\
+F10 accuracy classes & \done & $e_\beta\le5\%$ Identifiable, $\le20\%$ Marginal, $\kappa\le10^8$. Thesis rule kept; 0 mismatches. \f{Results/F10/reclassify\_20261127\_105913}. \\
+Class justification & \done\ (draft) & Error budget: system 20\% (Marchenko et al.\ 2013), 5\% per source. \f{docs/E\_h\_uncertainty.md}. \\
+F4 metrology & \done\ (generic) & Gain, timing, drift, tilt. Run \f{20261201\_100953} (\f{ff3915d}). Tester 7/7. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Headline numbers to remember} (accuracy rule, p0):
+\begin{itemize}
+\item R1: 41/41 Identifiable (thesis 24/7/10).
+\item Draught tolerance 12.3\% for $e_\beta\le1\%$.
+\item Sensor position $\pm0.44$\,mm (1\%) and $\approx\pm2.2$\,mm (5\%).
+\item D3a: 2 sensors suffice in unidirectional seas.
+\item \textbf{D3b: no layout up to 4 sensors within 5\% in directional seas} (best 18.4\%). Directional spreading is the main limitation.
+\item F4, Level 2C, worst case, $e_\beta\le5\%$:
+  \begin{itemize}
+  \item gain 3.0\%;
+  \item timing 1.3\,ms;
+  \item drift 0.39\,ppm, which is the same as a 1.27\,ms offset at mid-record ($\bar t=3277$\,s);
+  \item tilt 0.68$^\circ$.
+  \end{itemize}
+  A free $\pm20$\,ppm crystal synchronised only at the start fails ($e_\beta$ 90--220\%).
+\end{itemize}
+
+\head{3. Making F4 realistic once the hardware is available}
+The current F4 sweeps generic grids and anchors (\f{cfg.F4.grid}, \f{cfg.F4.anchors}). With the loggers in hand, replace the anchors with measured values and add the variants below. Log every change in \f{cfg.meta.changes} \emph{before} rerunning.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Measure / ask & Why & Code change \\
+\midrule
+Clock source of each logger (shared, GPS-PPS, RTC crystal) & Decides whether timing and drift are hardware or processing problems & Anchors; choose the F4b variant \\
+Can loggers record a common sync event at deployment \emph{and} recovery? & Two sync points remove a constant drift exactly & \textbf{F4b}: start+end sync; residual = drift \emph{variation} \\
+Crystal drift vs temperature (bench test, a few hours, $\pm$ a few $^\circ$C) & After F4b, only the non-linear part of drift matters & Model the residual drift as quadratic or random walk; grid in ppm \\
+Timestamp jitter and the actual output data rate (ODR) & An ODR different from nominal 10\,Hz is itself a drift & Add an ODR error to the drift grid \\
+Anti-alias / digital filter group delay per channel & A filter delay mismatch acts as a frequency-dependent timing offset & New model: $H\cdot e^{-i\phi(\omega)}$ from the datasheet filter \\
+Gain after gravity calibration (static, 6 orientations) & Sets the realistic gain anchor (raw 1.5--7.5\%) & Anchor = calibrated residual \\
+Mounting tilt achievable on ice (inclinometer / accelerometer DC) & Tilt tolerance is 0.7--1.6$^\circ$ & Anchor; consider correcting tilt from the DC gravity vector \\
+Noise floor of the real logger & R1 used the datasheet & Rerun R1 / R3 with the measured PSD (optional) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{F4b design note.} A clock offset \emph{cannot} be estimated from the wave data: it is indistinguishable from propagation phase and would absorb part of $\beta$. Every correction must come from an independent time reference. Planned code:
+\begin{itemize}
+\item a \f{driftSync} option in \f{f4Tools.driftFactor}: offset $\delta\,(t-t_\text{sync})$ for start-only sync, and zero mean and slope for start+end sync;
+\item a tester check (closed form and simulated records, as in check 4);
+\item a rerun of \f{runF4Metrology}.
+\end{itemize}
+
+\head{4. Still open in the code (after the writing phase)}
+\begin{enumerate}
+\item \textbf{M1:} \f{clear run; runM1MonteCarloSpotChecks} overnight, then \f{diagnoseM1Convergence}. The ``not converged'' flag is the solver's exit label, not a failure; report it, don't tune it.
+\item \textbf{F4b} and the hardware anchors (section 3). Also report the floe-radius bias for D1 gain: gain moves $R$, not $\beta$. It is in the saved \f{dthetaTot}.
+\item \textbf{F2} (Welch-bias closure) and the \textbf{F3} minimum, as in the game plan.
+\item Optional: a combined-error example (all sources at realistic values against the 20\% budget); a finer V1c grid; D2/R2 reruns that keep bias vectors.
+\item \f{testAnalyticEngine}: its September references are stale (pre-amplitude amendment). Regenerate them or retire the test; M1 is the validation.
+\item Before submission: \f{paper/run\_all.m}, clean ARU/MARIS repository, handover note.
+\end{enumerate}
+
+\head{5. Gotchas}
+\begin{itemize}
+\item \textbf{Always \f{clear run} before a run script.} A workspace variable \f{run} shadows the function. In loops, use \f{eval}.
+\item Run scripts refuse to start on an uncommitted \f{.m} tree (\f{requireCleanTree}). Commit first, so every result names the code that made it.
+\item Keep the laptop plugged in for long runs: on battery, cache writes ran about 2$\times$ slower.
+\item The twin cache (\f{Results/twinCache}) holds solved fields. Deleting it forces hours of re-solving.
+\item The thesis rule fails all metrology and most mismatch errors at tiny sizes because $\sigma_\beta=0.05\%$. Read $e_\beta$, not $d$.
+\item At very large timing or drift errors $e_\beta$ is non-monotonic (phase wrap). Tolerances use the first crossing.
+\item The tilt tolerance is an upper bound on the allowed tilt: horizontal floe motion is not modelled.
+\end{itemize}
+\end{document}
