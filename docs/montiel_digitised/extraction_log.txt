@@ -1,0 +1,91 @@
+extractMontielCurves.pl  run Thu Dec  3 17:12:35 2026
+  fig2: C:/Users/amird/AppData/Local/Temp/claude/bf20968602d8e1b2/a3f01c45-ccd1-4724-87f4-293d67e106c3/scratchpad/mont/p8.svg
+  fig3: C:/Users/amird/AppData/Local/Temp/claude/bf20968602d8e1b2/a3f01c45-ccd1-4724-87f4-293d67e106c3/scratchpad/mont/p9.svg
+
+  Fig 2(a) A00: frame x [37.650 123.695] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 184.01 149.50 114.97 -> 10^0 .. 10^-2;
+    decade spacing 34.5207 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0010 decade
+    model 3mm    97 points, f 0.500-1.500 Hz, RAO 0.01014-0.9317 (2 pieces: notch)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.002
+  Fig 2(b) A00: frame x [161.328 247.373] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 184.01 130.94 -> 10^0 .. 10^-1;
+    decade spacing 53.0634 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0007 decade
+    model 5mm    82 points, f 0.500-1.500 Hz, RAO 0.05147-0.9317 (2 pieces: notch)
+    exp   5mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.001
+  Fig 2(c) A00: frame x [284.822 370.902] -> [0.5 1.5] Hz (1.0 Hz tick reads 1.0000 Hz); y decades at 184.01 130.94 -> 10^0 .. 10^-1;
+    decade spacing 53.0634 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0007 decade
+    model 10mm   91 points, f 0.500-1.420 Hz, RAO 0.05131-0.9302
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.001
+  Fig 2(d) A10: frame x [37.650 123.695] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 91.29 25.29 -> 10^0 .. 10^-1;
+    decade spacing 65.9938 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0004 decade
+    model 3mm    73 points, f 0.500-1.300 Hz, RAO 0.09471-0.9577
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.001
+  Fig 2(e) A10: frame x [161.328 247.373] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 91.29 25.29 -> 10^0 .. 10^-1;
+    decade spacing 65.9938 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0004 decade
+    model 5mm    77 points, f 0.500-1.330 Hz, RAO 0.09495-0.9588
+    exp   5mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.000
+  Fig 2(f) A10: frame x [284.822 370.902] -> [0.5 1.5] Hz (1.0 Hz tick reads 1.0000 Hz); y decades at 91.29 25.29 -> 10^0 .. 10^-1;
+    decade spacing 65.9938 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0004 decade
+    model 10mm   79 points, f 0.500-1.350 Hz, RAO 0.09413-0.9636
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    8 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.001
+
+  Fig 3(a) A20: frame x [38.149 115.864] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 185.30 125.89 -> 10^0 .. 10^-1;
+    decade spacing 59.4132 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0006 decade
+    model 3mm    94 points, f 0.500-1.500 Hz, RAO 0.1997-1.811
+    model 5mm    97 points, f 0.500-1.500 Hz, RAO 0.1913-1.656
+    model 10mm   93 points, f 0.500-1.500 Hz, RAO 0.1296-0.8376
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   5mm     8 points at f = 0.601 0.704 0.797 0.898 1.001 1.101 1.202 1.296 Hz (max |f - nearest 0.1 Hz| = 0.0041)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.004
+  Fig 3(b) A30: frame x [165.379 243.090] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 193.46 129.02 -> 10^0 .. 10^-2;
+    decade spacing 32.2164 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0005 decade
+    model 3mm    96 points, f 0.500-1.500 Hz, RAO 0.02439-1.499
+    model 5mm    93 points, f 0.500-1.500 Hz, RAO 0.02009-1.037
+    model 10mm   94 points, f 0.520-1.500 Hz, RAO 0.008404-0.1871
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   5mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.005
+  Fig 3(c) A40: frame x [292.890 370.637] -> [0.5 1.5] Hz (1.0 Hz tick reads 1.0000 Hz); y decades at 203.15 177.40 151.64 125.89 -> 10^0 .. 10^-3;
+    decade spacing 25.7551 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0011 decade
+    model 3mm    99 points, f 0.500-1.500 Hz, RAO 0.001947-0.923
+    model 5mm   101 points, f 0.500-1.500 Hz, RAO 0.001283-0.4132
+    model 10mm   86 points, f 0.610-1.500 Hz, RAO 0.001099-0.05791
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    exp   5mm     8 points at f = 0.602 0.702 0.796 0.899 0.999 1.102 1.202 1.296 Hz (max |f - nearest 0.1 Hz| = 0.0037)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.008
+  Fig 3(d) A01: frame x [38.149 115.864] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 100.91 50.20 -> 10^0 .. 10^-1;
+    decade spacing 50.7082 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0006 decade
+    model 3mm    92 points, f 0.500-1.500 Hz, RAO 0.08017-0.7349
+    model 5mm    98 points, f 0.500-1.500 Hz, RAO 0.07128-0.5954
+    model 10mm   97 points, f 0.500-1.500 Hz, RAO 0.03192-0.1592
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   5mm     8 points at f = 0.601 0.704 0.797 0.898 1.001 1.101 1.202 1.296 Hz (max |f - nearest 0.1 Hz| = 0.0041)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.002
+  Fig 3(e) A11: frame x [165.379 243.090] -> [0.5 1.5] Hz (1.0 Hz tick reads 0.9998 Hz); y decades at 100.91 70.32 39.70 -> 10^0 .. 10^-2;
+    decade spacing 30.6025 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0009 decade
+    model 3mm    93 points, f 0.500-1.500 Hz, RAO 0.01513-0.981
+    model 5mm    97 points, f 0.500-1.500 Hz, RAO 0.00967-0.4338
+    model 10mm   90 points, f 0.570-1.500 Hz, RAO 0.003089-0.05895
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    exp   5mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0034)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.006
+  Fig 3(f) A21: no minor ticks; decades between the long ticks taken from the printed labels (2)
+  Fig 3(f) A21: frame x [292.890 370.637] -> [0.5 1.5] Hz (1.0 Hz tick reads 1.0000 Hz); y decades at 100.91 54.13 -> 10^0 .. 10^-2;
+    decade spacing 23.3881 pt (uniform to 0.0e+00); minor ticks match log10(2..9) to 0.0000 decade
+    model 3mm    94 points, f 0.500-1.500 Hz, RAO 0.001167-0.3526 (2 pieces: notch)
+    model 5mm   100 points, f 0.500-1.500 Hz, RAO 0.0006599-0.1324 (2 pieces: notch)
+    model 10mm   94 points, f 0.500-1.500 Hz, RAO 0.0005262-0.01029 (2 pieces: notch)
+    exp   10mm    8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    exp   3mm     8 points at f = 0.601 0.703 0.797 0.898 1.000 1.101 1.203 1.297 Hz (max |f - nearest 0.1 Hz| = 0.0033)
+    exp   5mm     8 points at f = 0.602 0.702 0.796 0.899 0.999 1.102 1.202 1.296 Hz (max |f - nearest 0.1 Hz| = 0.0037)
+    24 error bars, 0 unmatched; worst |linear bar midpoint / marker - 1| = 0.009
+

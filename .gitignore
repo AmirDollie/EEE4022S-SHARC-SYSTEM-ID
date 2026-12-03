@@ -1,2 +1,5 @@
 *.asv
 results/*.mat
+
+# source papers (copyright): kept locally, not in git
+Montiel papers/
