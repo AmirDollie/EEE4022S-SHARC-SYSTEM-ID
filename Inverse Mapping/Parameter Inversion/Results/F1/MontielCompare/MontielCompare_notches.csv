@@ -1,0 +1,6 @@
+disc,mode,f_ours_Hz,f_montiel_Hz,montiel_halfwidth_Hz,montiel_type,diff_Hz,verdict
+3mm,heave A00,1.19026,1.19475,0.015025,gap,-0.00448193,PASS
+3mm,A21,0.767585,0.779816,0.009888,gap,-0.0122309,PASS
+5mm,heave A00,1.24866,1.25977,0.080095,gap,-0.0111013,INDETERMINATE (his notch is off the axes over a wider band than the tolerance; ours inside it)
+5mm,A21,0.789763,0.809883,0.009863,gap,-0.0201198,FAIL
+10mm,A21,1.01156,1.09465,0.034975,gap,-0.0830956,FAIL
