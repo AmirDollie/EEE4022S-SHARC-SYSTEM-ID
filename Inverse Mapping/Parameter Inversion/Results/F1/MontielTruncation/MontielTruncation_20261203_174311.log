@@ -1,0 +1,63 @@
+
+==== MontielTruncation: Does the accuracy of Montiel's solution explain the residual differences? ====
+  started 2026-12-03 17:43:11 on MATLAB 26.2.0.3386108 (R2026b), code commit 067fb13
+  results in C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation
+
+  working tree clean (.m files): the code that runs is commit 067fb13
+
+Step 1: production sweep montielTools 2026-12-03, comparison C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\Montiel\Montiel_20261203_164331.mat
+  notches followed (production refined / Montiel):
+    3mm   heave A00  1.1903 / 1.195 Hz
+    3mm   A21        0.7676 / 0.780 Hz
+    5mm   heave A00  1.2487 / 1.260 Hz
+    5mm   A21        0.7898 / 0.810 Hz
+    10mm  A21        1.0116 / 1.095 Hz
+  ladder: M = Mo in [4 8 16 32 64], P in [2 4 10], on 81 frequencies (0.0125 Hz steps)
+
+Step 2: 12 truncations x 3 discs x 81 frequencies
+  M=Mo   P     time max|d| all      large    A11,A21 | notch shifts from production (Hz): 3mm-heave 3mm-A21 5mm-heave 5mm-A21 10mm-A21
+     4   2      32s    0.19816    0.19816    0.12959 |  -0.0104  +0.0054  -0.0143  +0.0008  -0.0464
+     8   2      39s    0.08351    0.08351    0.03684 |  -0.0033  +0.0185  -0.0027  +0.0145  -0.0237
+    16   2      40s    0.03783    0.03783    0.01918 |  -0.0007  +0.0307  +0.0004  +0.0274  -0.0070
+    32   2      65s    0.02276    0.02276    0.01875 |  -0.0002  +0.0369  +0.0010  +0.0338  +0.0005
+    64   2      68s    0.02100    0.02054    0.02100 |  -0.0001  +0.0393  +0.0011  +0.0363  +0.0034
+     8   4      49s    0.08037    0.08037    0.04583 |  -0.0036  -0.0014  -0.0042  -0.0034  -0.0177
+    16   4      39s    0.02415    0.02415    0.00979 |  -0.0008  +0.0012  -0.0009  +0.0002  -0.0056
+    32   4      41s    0.00849    0.00849    0.00360 |  -0.0002  +0.0036  -0.0002  +0.0031  +0.0002
+    64   4      44s    0.00500    0.00500    0.00386 |  -0.0001  +0.0048  -0.0001  +0.0045  +0.0026
+    16  10      40s    0.05676    0.05676    0.03054 |  +0.0002  -0.0011  +0.0021  -0.0021  -0.0207
+    32  10      42s    0.00646    0.00646    0.00268 |  -0.0002  -0.0004  -0.0002  -0.0007  -0.0016
+    64  10      45s    0.00147    0.00147    0.00069 |  -0.0000  -0.0001  -0.0001  -0.0001  +0.0001   two-decimal
+
+Step 3: predictions (fixed in the header before the run)
+  P1  two-decimal truncations (max |d| <= 0.005 vs production): 1 of 12  -> SUPPORTED
+  P2  10 mm A21 notch shift among the two-decimal truncations: 7.04e-05 Hz (max |shift| 0.0001; observed 0.083)  -> REJECTED
+  P3  direction: fraction of (truncation, notch) shifts towards Montiel's notch: 43% (all), 20% (two-decimal)
+      closest to Montiel's A11/A21: M = 32, P = 10: max |ours - his| in A11, A21 0.00349 (production 0.00423); large modes 0.00474 (production 0.00484)
+  figure 1 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\figures\MontielTruncation_fig1_A21_ladder (.pdf, .png)
+  figure 2 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\figures\MontielTruncation_fig2_A11_ladder (.pdf, .png)
+  figure 3 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\figures\MontielTruncation_fig3_notch_vs_truncation (.pdf, .png)
+  figure 4 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\figures\MontielTruncation_fig4_error_vs_truncation (.pdf, .png)
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\MontielTruncation_ladder.csv
+
+MontielTruncation: Does the accuracy of Montiel's solution explain the residual differences?
+run 20261203_174311, MATLAB 26.2.0.3386108 (R2026b), code commit 067fb13, 556 s
+
+Truncation ladder M = Mo [4 8 16 32 64] x P [2 4 10]; production [800 10 20000] (sweep montielTools 2026-12-03).
+P1: 1 of 12 truncations are two-decimal (max |RAO - production| <= 0.005).
+P2: 10 mm A21 notch shift among two-decimal truncations, max 0.0001 Hz (observed 0.083) -> REJECTED.
+P3: 20% of notch shifts point towards Montiel's notches (two-decimal truncations).
+Closest to his A11/A21: M = 32, P = 10, max |ours - his| 0.00349 in A11/A21.
+
+Files written by this run:
+  MontielTruncation_ladder.csv
+  figures/MontielTruncation_fig1_A21_ladder.pdf
+  figures/MontielTruncation_fig1_A21_ladder.png
+  figures/MontielTruncation_fig2_A11_ladder.pdf
+  figures/MontielTruncation_fig2_A11_ladder.png
+  figures/MontielTruncation_fig3_notch_vs_truncation.pdf
+  figures/MontielTruncation_fig3_notch_vs_truncation.png
+  figures/MontielTruncation_fig4_error_vs_truncation.pdf
+  figures/MontielTruncation_fig4_error_vs_truncation.png
+
+  saved C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielTruncation\MontielTruncation_20261203_174311.mat and _summary.txt

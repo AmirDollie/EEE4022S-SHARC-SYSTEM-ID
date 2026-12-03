@@ -1,0 +1,19 @@
+MontielTruncation: Does the accuracy of Montiel's solution explain the residual differences?
+run 20261203_174311, MATLAB 26.2.0.3386108 (R2026b), code commit 067fb13, 556 s
+
+Truncation ladder M = Mo [4 8 16 32 64] x P [2 4 10]; production [800 10 20000] (sweep montielTools 2026-12-03).
+P1: 1 of 12 truncations are two-decimal (max |RAO - production| <= 0.005).
+P2: 10 mm A21 notch shift among two-decimal truncations, max 0.0001 Hz (observed 0.083) -> REJECTED.
+P3: 20% of notch shifts point towards Montiel's notches (two-decimal truncations).
+Closest to his A11/A21: M = 32, P = 10, max |ours - his| 0.00349 in A11/A21.
+
+Files written by this run:
+  MontielTruncation_ladder.csv
+  figures/MontielTruncation_fig1_A21_ladder.pdf
+  figures/MontielTruncation_fig1_A21_ladder.png
+  figures/MontielTruncation_fig2_A11_ladder.pdf
+  figures/MontielTruncation_fig2_A11_ladder.png
+  figures/MontielTruncation_fig3_notch_vs_truncation.pdf
+  figures/MontielTruncation_fig3_notch_vs_truncation.png
+  figures/MontielTruncation_fig4_error_vs_truncation.pdf
+  figures/MontielTruncation_fig4_error_vs_truncation.png
