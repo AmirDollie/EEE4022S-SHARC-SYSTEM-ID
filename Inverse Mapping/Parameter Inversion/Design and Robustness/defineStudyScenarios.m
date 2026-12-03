@@ -296,6 +296,13 @@ cfg.meta.changes(end + 1) = struct('date', '2026-11-30', 'field', 'F4.* (added)'
     'criteria (e_beta 1/5/20%, d_sys 0.5/1) and the bisection tolerance are set here; physical anchors are ' ...
     'reported only. Tilt omits horizontal floe acceleration (not in the thin-plate EMM): its tolerance is a ' ...
     'lower bound on the true sensitivity.']);
+cfg.meta.changes(end + 1) = struct('date', '2026-12-03', 'field', 'montiel.* (added)', 'reason', ...
+    ['NEW VALIDATION for the paper (plan F1, docs/montiel_validation_plan.tex, approved 3 Dec), fixed before any ' ...
+    'run or digitising. The EMM reproduces the modal RAOs of Montiel et al. (2013, Part 2, Figs 2-3) for the three ' ...
+    'PVC discs (Part 1 Table 1, measured E and rho; nu = 0.3; R = 0.72 m; H = Hbasin) with Montiel''s unnormalised ' ...
+    'mode shapes (thesis eqs 6.3-6.8) and RAO scalings (pitch / k0 A). Acceptance: ours vs Montiel''s model within ' ...
+    '5% away from notches, notch frequencies within 0.02 Hz; dry spectrum within 1% of thesis Table 6.1; ours vs ' ...
+    'the measurements reported only. E and rho are never tuned. The 5 mm disc is p0.']);
 
 %% ---- Physics and the basin reference p0 -------------------------------------------------------
 cfg.physics.g = 9.81;
@@ -596,6 +603,24 @@ cfg.F4.anchors = struct('timing', [1e-6 1e-3 0.1], 'timingNames', {{'GPS-PPS', '
     'drift', [20e-6 40e-6], 'driftNames', {{'one 20 ppm crystal', 'two 20 ppm crystals'}}, ...
     'tilt', [1 2] * pi / 180, 'tiltNames', {{'1 deg', '2 deg'}});
 cfg.F4.requireCleanTree = true;
+
+%% ---- Montiel validation (paper plan F1; docs/montiel_validation_plan.tex, 2026-12-03) ---------------------------
+% Reproduce Montiel et al. (2013, J. Fluid Mech. 723) Part 2 Figs 2-3: modal RAOs of a free-edge elastic disc,
+% three PVC discs, 0.5-1.5 Hz. montielTools holds the definitions; criteria are fixed here before any comparison.
+cfg.montiel.H = cfg.physics.Hbasin;            % m (Part 1: h ~ 1.9 m; 1.88 m as the EMM default; confirm in thesis ch. 4)
+cfg.montiel.g = cfg.physics.g;
+cfg.montiel.rhoW = cfg.physics.rhoWbasin;      % Montiel: rho_0 ~ 1000 kg/m^3
+cfg.montiel.nu = 0.3;
+cfg.montiel.R = 0.72;                           % m
+cfg.montiel.discs = struct('name', {'3mm', '5mm', '10mm'}, 'h', {0.003, 0.005, 0.010}, ...
+    'E', {838e6, 503e6, 496e6}, 'rho', {623, 547, 530});      % Part 1 Table 1, measured (E_exp, rho_exp)
+cfg.montiel.modes = [0 0; 1 0; 2 0; 3 0; 4 0; 0 1; 1 1; 2 1];   % heave, pitch, A20 A30 A40 A01 A11 A21 (Part 2 Figs 2-3)
+cfg.montiel.f = linspace(0.5, 1.5, 41);        % Hz; includes the experimental 0.6:0.1:1.3
+cfg.montiel.fExp = 0.6:0.1:1.3;
+cfg.montiel.nq = 400;                          % Gauss-Legendre nodes for the radial projection (tester: vs 800)
+cfg.montiel.truthTruncation = [1600 10 25 40000];   % = V1 truth; tester compares the production truncation with it
+cfg.montiel.accept = struct('modelRel', 0.05, 'notchHz', 0.02, 'dryRel', 0.01, 'truncRel', 1e-3);
+cfg.montiel.requireCleanTree = true;
 
 %% ---- M1: selection RULES (scenarios resolved after D1, A1, R2) ------------------------------------------
 cfg.M1.nRecords = 100;

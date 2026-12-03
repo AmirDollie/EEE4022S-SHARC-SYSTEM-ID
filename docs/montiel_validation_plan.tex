@@ -1,0 +1,87 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ocean}{RGB}{20,70,110}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+{\large\bfseries\color{ocean} Plan: validating the EMM forward model against Montiel et al.\ (2013)}\\[1pt]
+{\small Amir Dollie \quad 3 Dec 2026 \quad Paper plan item F1 (external validation). Sources: Montiel et al.\ (2013) Part~1, \emph{J.\ Fluid Mech.}\ 723, 604--628; Part~2, 629--652; Montiel (2012) PhD thesis, ch.~6.}
+
+\head{1. Why, and what}
+Wave Motion papers on mode matching validate against a published result, and ours does not yet. Montiel et al.\ is the natural benchmark. They used the same model (thin plate, free edge, Archimedean draught, eigenfunction matching), and their basin experiments are the physical setting of this project. \textbf{Our reference floe p0 is Montiel's 5\,mm disc} ($R=0.72$\,m, $D=5.76$\,N\,m, $\rho h=2.74$\,kg\,m$^{-2}$, $H=1.88$\,m), so the validation case is also the paper's reference case.
+
+\textbf{Target:} the modal response amplitude operators (RAOs) of Part~2:
+\begin{itemize}
+\item Fig.~2: heave $\tilde A_{0,0}$ and pitch $\tilde A_{1,0}$;
+\item Fig.~3: the six dominant flexural modes, $\tilde A_{2,0},\tilde A_{3,0},\tilde A_{4,0},\tilde A_{0,1},\tilde A_{1,1},\tilde A_{2,1}$;
+\item each for the 3, 5 and 10\,mm discs over $f=0.5$--$1.5$\,Hz.
+\end{itemize}
+These are integrals over the whole disc, so they do not depend on marker positions. That makes them the cleanest published quantity to reproduce. The single-marker comparison (Part~1, Fig.~10) needs marker coordinates that are given only in a photograph, so it is left out.
+
+\head{2. Inputs (Part 1, Table 1, measured values; $\nu=0.3$; $g=9.81$; $\rho_w=1000$)}
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Disc & $E$ (MPa) & $\rho$ (kg\,m$^{-3}$) & $D$ (N\,m) & $\beta=D/\rho_w gH^4$ & $\gamma=\rho h/\rho_w H$ & $R/H$ & Note \\
+\midrule
+3\,mm & 838 & 623 & 2.07 & $1.69\times10^{-5}$ & $9.94\times10^{-4}$ & 0.383 & \\
+5\,mm & 503 & 547 & 5.76 & $4.70\times10^{-5}$ & $1.45\times10^{-3}$ & 0.383 & $=$ p0 \\
+10\,mm & 496 & 530 & 45.4 & $3.71\times10^{-4}$ & $2.82\times10^{-3}$ & 0.383 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Frequency $f=0.5$--$1.5$\,Hz gives $\alpha=H\omega^2/g\approx1.9$--$17$. The experimental frequencies are 0.6, 0.7, \ldots, 1.3\,Hz. Truncation is the converged production setting $[M\,P\,N]=[800,10,25]$; the old reconnaissance scripts used $M=50$.
+
+\head{3. Matching Montiel's definitions (thesis eqs 6.3--6.8; Part 2 \S3.1)}
+\begin{itemize}
+\item \textbf{Mode shapes} (not unit-norm): heave $w_{0,0}=1$; pitch $w_{1,0}=r\cos\theta$ ($r$ in metres); bending modes $w_{n,j}=[\mathrm J_n(\mathcal K_{n,j}r/R)+C_{n,j}\mathrm I_n(\mathcal K_{n,j}r/R)]\cos n\theta$.
+\item \textbf{Amplitudes:} $A_{n,j}=\langle\eta,w_{n,j}\rangle/\langle w_{n,j},w_{n,j}\rangle$, with $\langle f,g\rangle=\int_0^{2\pi}\!\int_0^R fg\,r\,\mathrm dr\,\mathrm d\theta$.
+\item \textbf{Conversion from our code.} \f{circularPlateMode} returns unit-norm modes $\hat w=w/\|w\|$, so $A^\text{Montiel}=\langle\eta,\hat w\rangle/\|w\|$. Compute $\|w\|$ numerically and check it against thesis eq.~6.8 ($\pi R^2$ for heave, $\pi R^4/4$ for pitch).
+\item \textbf{RAO scaling:} $\tilde A_{n,j}=|A_{n,j}|/A$, except pitch, $\tilde A_{1,0}=|A_{1,0}|/(k_0A)$ with $k_0$ the open-water wavenumber.
+\item \textbf{Unit incident amplitude:} the EMM's $\eta$ responds to an incident wave of amplitude $1/\alpha$ (amendment of 8 Oct), so use $\alpha\,\eta$.
+\item \textbf{Elastic, free edge:} no edge barrier and no viscoelasticity, as in Montiel's ``SHM'' curves. His incident wave travels towards $\theta=\pi$; this changes signs only, not magnitudes.
+\end{itemize}
+
+\head{4. Steps}
+\begin{center}\small
+\begin{tabular}{@{}rp{8.6cm}p{6.3cm}@{}}
+\toprule
+& Step & Output / check \\
+\midrule
+1 & \textbf{Dry modes:} extend \f{circularPlateModeTester} to all three discs against thesis Table~6.1 (natural frequencies, $n=0$--4, $j=0$--3). & 3 mm is already checked against Table F.2. Target: within 1\%. \\
+2 & \textbf{Normalisation tester} (\f{testMontielValidation}): (i) $\|w_{n,j}\|^2$ against eq.~6.8; (ii) long-wave limits $\tilde A_{0,0}\to1$ and $\tilde A_{1,0}\to1$ as $f\to0$; (iii) projection of a known synthetic field; (iv) truncation $[800,10,25]$ against $[1600,10,25]$ at 3 frequencies. & All pass before any comparison. \\
+3 & \textbf{Sweep} \f{runMontielValidation}: 3 discs $\times$ (41 frequencies on 0.5--1.5\,Hz plus the 8 experimental frequencies) $\times$ 8 modes. Reuse \f{precomputeDeflectionData} / \f{projectEMMOntoPlateModes}. Git provenance as for the other runs. & \f{Results/F1/Montiel/}: \f{.mat}, CSV. About 150 EMM solves. \\
+4 & \textbf{Digitise} Part~2 Figs~2 and 3 (and Fig.~6 if time allows), both the model curves and the measured points with error bars, using WebPlotDigitizer on log axes. Store a CSV per panel with figure, panel, axis calibration and date. & \f{docs/montiel\_digitised/}. Repeat one panel twice to estimate the reading error. \\
+5 & \textbf{Compare:} our model against his model (relative difference away from the notches; notch frequencies separately) and against the measurements (reported, not tuned). & One figure, 3 discs $\times$ 8 modes, plus a summary table. \\
+6 & \emph{Optional:} reproduce the $E$-sensitivity of Fig.~6 ($E$ = 250--1600\,MPa). & Tests how our model responds to rigidity, which is what the inversion estimates. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{5. Acceptance criteria (fixed before comparing)}
+\begin{itemize}
+\item \textbf{Ours against Montiel's model:} within 5\% away from the heave notch and the $\tilde A_{2,1}$ notch, which allows for the digitising error on log axes. The 5\% is to be confirmed by the repeated-reading estimate in step 4. Notch frequencies agree within $\pm0.02$\,Hz.
+\item \textbf{Ours against the measurements:} reported, not judged. Expect Montiel's own result: rigid modes within 5--20\%; flexural modes over-predicted by 30--70\%.
+\item \textbf{If agreement fails,} check in this order: the normalisation (step 2); the depth ($H\approx1.9$ in the paper against our 1.88; confirm in thesis ch.~4); the pitch scaling; the truncation. Do not tune $E$ or $\rho$.
+\end{itemize}
+
+\head{6. What it gives the paper}
+\begin{itemize}
+\item A validation figure and a paragraph showing that the forward model reproduces a published model and, through it, basin data.
+\item \textbf{A finding about rigidity.} Montiel's model over-predicts bending with the bench-test $E$; about $2\times$ that $E$ matches the 10\,mm disc, consistent with the PVC being viscoelastic. An inversion of his basin data would therefore return an \emph{effective}, wave-frequency rigidity. This is the bulk-versus-intrinsic distinction of \f{docs/E\_h\_uncertainty.md}, and a caution for our own basin tests: compare with a dynamic $E$.
+\end{itemize}
+
+\head{7. Effort and order}
+Step 2 and the code for step 3: about 1 day. Sweep: hours (run plugged in or overnight). Digitising: half a day. Comparison and figure: half a day. Step 1 can run alongside the others. Start with step 2: if the normalisation is wrong, everything after it is wrong.
+\end{document}
