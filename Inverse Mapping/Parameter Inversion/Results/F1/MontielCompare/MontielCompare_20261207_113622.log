@@ -1,0 +1,131 @@
+
+==== MontielCompare: Comparison with Montiel et al. (2013): model curves and measurements ====
+  started 2026-12-07 11:36:22 on MATLAB 26.2.0.3386108 (R2026b), code commit 0138a22
+  results in C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare
+
+  working tree clean (.m files): the code that runs is commit 0138a22
+
+Step 1: inputs
+  our sweep: Montiel_20261203_164331.mat (code commit fd4337f), truncation [800 10 25 20000], 3 discs x 41 frequencies x 8 modes
+  digitised: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\docs\montiel_digitised (48 CSVs: model curve and measurements per mode and disc)
+
+Step 2: notches (ours: golden-section search on the EMM; Montiel: gap where his curve leaves the axes, or local minimum)
+  3mm   heave A00  ours: 1.1903 Hz (grid estimate 1.195; 15 solves, 16 s)
+  3mm   A21        ours: 0.7676 Hz (grid estimate 0.770; 15 solves, 24 s)
+  5mm   heave A00  ours: 1.2487 Hz (grid estimate 1.250; 15 solves, 21 s)
+  5mm   A21        ours: 0.7898 Hz (grid estimate 0.791; 15 solves, 18 s)
+  10mm  A21        ours: 1.0116 Hz (grid estimate 1.009; 15 solves, 96 s)
+
+  disc  mode       ours (Hz)     Montiel (Hz)      diff  verdict (|diff| <= 0.02 Hz)
+  3mm   heave A00     1.1903     1.195 +-0.015   -0.0045  PASS (gap)
+  3mm   A21           0.7676     0.780 +-0.010   -0.0122  PASS (gap)
+  5mm   heave A00     1.2487     1.260 +-0.080   -0.0111  INDETERMINATE (his notch is off the axes over a wider band than the tolerance; ours inside it) (gap)
+  5mm   A21           0.7898     0.810 +-0.010   -0.0201  FAIL (gap)
+  10mm  A21           1.0116     1.095 +-0.035   -0.0831  FAIL (gap)
+
+Step 3: ours vs Montiel's model at our 41 frequencies (his curve interpolated in log RAO)
+  criterion: |ours / his - 1| <= 5% outside +-0.05 Hz of the notches (notch zone defined 3 Dec, see cfg)
+  disc  mode         n  nC  med rel  max rel   max (C)    at f   max abs   med abs  his>=.05  verdict
+  3mm   heave A00   39  36    0.15%    9.47%     1.05%   1.250   0.00183   0.00042     0.91%  PASS
+  3mm   pitch A10   27  27    0.08%    0.21%     0.21%   1.250   0.00139   0.00031     0.21%  PASS
+  3mm   A20         36  36    0.06%    0.29%     0.29%   0.525   0.00164   0.00084     0.29%  PASS
+  3mm   A30         36  36    0.27%    0.47%     0.47%   0.525   0.00484   0.00161     0.41%  PASS
+  3mm   A40         39  39    0.32%    0.75%     0.75%   0.525   0.00326   0.00066     0.51%  PASS
+  3mm   A01         34  34    0.14%    1.24%     1.24%   0.500   0.00168   0.00069     1.24%  PASS
+  3mm   A11         37  37    0.27%    8.27%     8.27%   0.500   0.00423   0.00142     3.04%  FAIL
+  3mm   A21         34  30    4.70%   52.69%    16.69%   0.700   0.00292   0.00176     3.93%  FAIL
+  5mm   heave A00   33  33    0.09%    0.82%     0.82%   1.350   0.00101   0.00039     0.82%  PASS
+  5mm   pitch A10   30  30    0.09%    0.22%     0.22%   1.250   0.00135   0.00032     0.22%  PASS
+  5mm   A20         37  37    0.08%    0.35%     0.35%   0.600   0.00236   0.00087     0.35%  PASS
+  5mm   A30         37  37    0.26%    0.53%     0.53%   0.525   0.00378   0.00095     0.49%  PASS
+  5mm   A40         41  41    0.27%    0.64%     0.64%   0.725   0.00122   0.00029     0.50%  PASS
+  5mm   A01         39  39    0.23%    1.50%     1.50%   0.500   0.00165   0.00076     1.50%  PASS
+  5mm   A11         38  38    0.78%   13.05%    13.05%   0.500   0.00227   0.00153     3.64%  FAIL
+  5mm   A21         41  36    8.14%  169.84%    30.23%   0.875   0.00268   0.00201     5.22%  FAIL
+  10mm  heave A00   36  36    0.05%    0.20%     0.20%   1.400   0.00091   0.00011     0.20%  PASS
+  10mm  pitch A10   29  29    0.07%    0.19%     0.19%   1.325   0.00117   0.00027     0.19%  PASS
+  10mm  A20         35  35    0.15%    0.27%     0.27%   0.600   0.00217   0.00075     0.27%  PASS
+  10mm  A30         38  38    0.19%    0.51%     0.51%   0.525   0.00043   0.00017     0.36%  PASS
+  10mm  A40         33  33    0.27%    0.70%     0.70%   0.625   0.00017   0.00006     0.32%  PASS
+  10mm  A01         38  38    0.17%    3.35%     3.35%   0.500   0.00107   0.00026     1.49%  PASS
+  10mm  A11         34  34    4.11%   49.35%    49.35%   0.575   0.00249   0.00183     3.72%  FAIL
+  10mm  A21         38  34   34.04%  152.26%   152.26%   1.150   0.00141   0.00116      NaN%  FAIL
+  -> 18 of 24 curves pass; largest absolute difference anywhere 0.00484 (units of incident amplitude)
+     (columns: n = frequencies where his curve exists; nC = of those, outside the notch zones (criterion);
+      his>=.05 = max relative difference where his RAO >= 0.05, a post hoc view, not the criterion)
+
+Step 4: ours and Montiel's model vs the measurements (reported, not judged)
+  rel = predicted / measured - 1; "in bar" = ours inside the +-1 std error bar; Montiel ignores RAO < 0.01
+  disc  mode        n   med ours    med his med |ours|  in bar   n<0.01
+  3mm   heave A00   8      -5.6%      -0.1%      15.8%     12%        0
+  3mm   pitch A10   8      +4.4%      +6.6%       8.0%     12%        0
+  3mm   A20         8     +35.1%     +35.2%      35.1%      0%        0
+  3mm   A30         8     +67.4%     +66.0%      67.4%      0%        0
+  3mm   A40         8     +85.5%     +86.0%      85.5%      0%        1
+  3mm   A01         8     +30.5%     +32.2%      30.5%      0%        0
+  3mm   A11         8     +37.1%     +36.2%      37.1%      0%        0
+  3mm   A21         8     +59.4%     +55.2%      59.4%     12%        2
+  5mm   heave A00   8      +6.2%     +12.8%      21.3%     12%        0
+  5mm   pitch A10   8     +12.4%     +12.5%      12.4%     12%        0
+  5mm   A20         8     +58.6%     +58.4%      58.6%      0%        0
+  5mm   A30         8    +110.8%    +111.4%     110.8%      0%        0
+  5mm   A40         8    +170.7%    +171.1%     170.7%     12%        2
+  5mm   A01         8     +66.9%     +67.2%      66.9%     12%        0
+  5mm   A11         8    +160.1%    +164.5%     160.1%      0%        1
+  5mm   A21         8     -30.3%     -42.3%      81.2%     12%        1
+  10mm  heave A00   8      +5.7%      +6.0%       8.3%      0%        0
+  10mm  pitch A10   8     +14.1%     +14.3%      14.1%      0%        0
+  10mm  A20         8     +53.3%     +53.6%      53.3%      0%        0
+  10mm  A30         8     +70.4%     +74.5%      70.4%      0%        1
+  10mm  A40         8     +52.0%     +52.3%      69.9%     12%        2
+  10mm  A01         8     +50.1%     +50.2%      50.1%     12%        0
+  10mm  A11         8     +52.9%     +47.7%      52.9%      0%        2
+  10mm  A21         8     -46.7%     -59.8%      46.7%      0%        7
+  -> rigid modes: median |ours/measured - 1| = 13% (Montiel: 5-20%); flexural: median ours/measured - 1 = +58% (Montiel: over-predicted by 30-70%), measured RAO >= 0.01
+  figure 1 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\figures\MontielCompare_fig1_rigid_overlay (.pdf, .png)
+  figure 2 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\figures\MontielCompare_fig2_flexural_overlay (.pdf, .png)
+  figure 3 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\figures\MontielCompare_fig3_rel_difference (.pdf, .png)
+[Warning: Error in state of SceneNode.
+String scalar or character vector must have valid interpreter syntax:
+|ours - Montiel model| in units of the incident amplitude (pitch: per k_0A). Dashed: 5\\times10^{-3}, Montiel's stated accuracy
+("at least two decimal places", Part 2 \\S3.1). Dotted: 10^{-3}.
+] 
+  figure 4 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\figures\MontielCompare_fig4_abs_difference (.pdf, .png)
+  figure 5 saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\figures\MontielCompare_fig5_pred_vs_measured (.pdf, .png)
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\MontielCompare_notches.csv
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\MontielCompare_model_stats.csv
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\MontielCompare_exp_stats.csv
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\MontielCompare_exp_points.csv
+
+MontielCompare: Comparison with Montiel et al. (2013): model curves and measurements
+run 20261207_113622, MATLAB 26.2.0.3386108 (R2026b), code commit 0138a22, 206 s
+
+Our sweep Montiel_20261203_164331.mat (commit fd4337f) vs Montiel et al. (2013) Part 2 Figs 2-3 (docs/montiel_digitised).
+Ours vs his model: 18 of 24 curves within 5% outside +-0.05 Hz of the notches (zone defined 3 Dec, after the first look). Max relative difference outside the zones 152.3%; median over curves 0.72%.
+Largest absolute difference anywhere: 0.0048 of the incident amplitude (pitch: per k0 A).
+Notches: 2 of 5 within 0.02 Hz (3mm heave -0.004 Hz PASS; 3mm A21 -0.012 Hz PASS; 5mm heave -0.011 Hz INDETERMINATE (his notch is off the axes over a wider band than the tolerance; ours inside it); 5mm A21 -0.020 Hz FAIL; 10mm A21 -0.083 Hz FAIL).
+  FAIL 3mm A11: max 8.3% at 0.500 Hz (absolute 0.0042; his RAO there 0.0151)
+  FAIL 3mm A21: max 16.7% at 0.700 Hz (absolute 0.0029; his RAO there 0.0064)
+  FAIL 5mm A11: max 13.0% at 0.500 Hz (absolute 0.0023; his RAO there 0.0097)
+  FAIL 5mm A21: max 30.2% at 0.875 Hz (absolute 0.0027; his RAO there 0.0066)
+  FAIL 10mm A11: max 49.4% at 0.575 Hz (absolute 0.0025; his RAO there 0.0033)
+  FAIL 10mm A21: max 152.3% at 1.150 Hz (absolute 0.0014; his RAO there 0.0009)
+Measurements (reported only, RAO >= 0.01): rigid median |ours/measured - 1| = 13% (Montiel: 5-20%); flexural median ours/measured - 1 = +58% (Montiel: +30-70%).
+
+Files written by this run:
+  MontielCompare_exp_points.csv
+  MontielCompare_exp_stats.csv
+  MontielCompare_model_stats.csv
+  MontielCompare_notches.csv
+  figures/MontielCompare_fig1_rigid_overlay.pdf
+  figures/MontielCompare_fig1_rigid_overlay.png
+  figures/MontielCompare_fig2_flexural_overlay.pdf
+  figures/MontielCompare_fig2_flexural_overlay.png
+  figures/MontielCompare_fig3_rel_difference.pdf
+  figures/MontielCompare_fig3_rel_difference.png
+  figures/MontielCompare_fig4_abs_difference.pdf
+  figures/MontielCompare_fig4_abs_difference.png
+  figures/MontielCompare_fig5_pred_vs_measured.pdf
+  figures/MontielCompare_fig5_pred_vs_measured.png
+
+  saved C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F1\MontielCompare\MontielCompare_20261207_113622.mat and _summary.txt

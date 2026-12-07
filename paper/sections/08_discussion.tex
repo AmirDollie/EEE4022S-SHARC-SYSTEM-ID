@@ -1,0 +1,9 @@
+\section{Discussion}\label{sec:discussion}
+\begin{outline}
+\item \textbf{Precision vs accuracy.} $\sigma\sim0.05\%$, but tolerances are set by systematic errors; a Fisher-distance rule alone would demand absurd hardware ($0.01\%$ gain, $10\,\mu$s timing). Accuracy classes plus a calibration flag answer the user's question.
+\item \textbf{What a basin estimate of $\beta$ means.} Montiel's measured flexural RAOs are $\approx58\%$ below the thin-elastic-plate prediction, rigid modes $\approx13\%$; the error is mode-dependent, so it does \emph{not} cancel in $T$. Fitting less-flexing real data should return a \emph{stiffer} $\beta$ than the quasi-static material value: a falsifiable prediction for the basin test. Montiel attributes part of it to viscoelasticity of the PVC: the inverse recovers an effective, wave-frequency rigidity. \citep{Montiel2013b}
+\item \textbf{Directional seas} are the main obstacle to field use; coherence provides the warning; a two-direction model is future work (memo Q6).
+\item \textbf{Scaling to the field.} Non-dimensional domain (A1) $\to$ floes of order 50\,m and larger; hardware tolerances scale with record time and band. Not a field claim.
+\item \textbf{Path to a basin experiment.} Requirements from \S\ref{sec:errors}: sub-ms synchronisation or start+end sync, levelling to $\approx0.5^\circ$, positions to $\pm0.4$\,mm (1\%), long-crested seas. \src{docs/tank\_test\_plan.tex}
+\item \textbf{Limitations} (F8, disclose): simulation only; single-direction forcing in the inverse; linear thin-plate model; restrained horizontal motion; basin scale.
+\end{outline}

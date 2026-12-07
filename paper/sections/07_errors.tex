@@ -1,0 +1,21 @@
+\section{Systematic-error budget}\label{sec:errors}
+\begin{outline}
+\item \textbf{Framing:} each study varies one error source at p0 (Level 2C, reference s26, LSM6DSV16X); tolerance = largest error keeping $e_\beta$ within 1/5/20\%. \fig{Fig.\ 8 + Table 2: error budget (tolerances per source)}
+\item \textbf{Floe and basin knowledge.}
+  \begin{itemize}
+  \item Draught $\gamma$ (R4): 12.3\% ($\pm0.34$\,mm) for $e_\beta\le1\%$; $>30\%$ for 5\%. Thesis rule demanded $\pm0.008$\,mm.
+  \item Sensor radial position (V1c): $\pm0.44$\,mm for 1\%; $\approx\pm2.2$\,mm for 5\% (interpolated -- \todo{refine V1c grid or quote as estimate}).
+  \item Water depth (V1b): no crossing within $\pm5\%$.
+  \item Model truncation: one row, $d_{\rm trunc}\le0.09$ (0.004\% in $\beta$).
+  \end{itemize}
+  \src{class\_delta \S3}
+\item \textbf{Sensor metrology (F4)}, worst case over all sensors, $e_\beta\le5\%$: gain 3.0\% (one sensor 6.6\%), timing offset 1.3\,ms (3.4), clock drift 0.39\,ppm (1.0), tilt $0.68^\circ$ (1.6). Drift is a timing offset in disguise: drift $\times$ mean segment time ($\approx3277$\,s) = timing tolerance. A free $\pm20$\,ppm crystal synchronised only at the start fails ($e_\beta$ 90--220\%). In the two-sensor D1 design, gain moves $R$, not $\beta$. \src{memo\_robyn\_2026-12-01 \S3} \todo{F4b (start+end sync) if run before freeze; otherwise a design note}
+\item \textbf{Directional forcing -- the real limitation.}
+  \begin{itemize}
+  \item A discrete second wave system (V2): tolerable up to 2--4\% of the energy at 30--90$^\circ$ (17\% at 15$^\circ$) for $e_\beta\le5\%$, and coherence detects it 2--4 orders of magnitude earlier in energy fraction at every angle (15$^\circ$: $1.2\times10^{-3}$ vs 0.165). \fig{Fig.\ 9: bias vs secondary energy fraction with detection threshold}
+  \item Continuous directional spreading (D3b): no layout up to four sensors within 5\%; best 18.4\% (Marginal).
+  \end{itemize}
+  \src{class\_delta \S4--5}
+\item \textbf{Physical-model mismatch (F5).} Not run; state in Discussion as the specified next step (viscoelastic $\beta(1+i\eta)$ needs complex dispersion roots).
+\item \todo{optional: one combined example with all sources at realistic values against the 20\% system budget (memo Q2)}
+\end{outline}

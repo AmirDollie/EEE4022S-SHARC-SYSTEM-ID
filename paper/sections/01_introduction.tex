@@ -1,0 +1,17 @@
+\section{Introduction}\label{sec:intro}
+\begin{outline}
+\item \textbf{Motivation.} Floe-scale flexural rigidity $D=Eh^3/[12(1-\nu^2)]$ controls wave attenuation and floe breakup in the marginal ice zone (MIZ). Effective moduli of sea ice span about 0.15--10\,GPa \citep{Marchenko2013}, while the intrinsic elastic constants are known to under 1\% \citep{Gammon1983}: the spread is the bulk, in-situ quantity an inversion measures. \src{memo\_robyn\_2026-12-01 \S2}
+\item \textbf{Existing in-situ methods} need the incident wave field: e.g.\ wave-pressure methods reach $D$ within $\le20\%$ at best \citep{Marchenko2013}. \todo{F7 literature: in-ice IMU/wave-buoy dispersion and attenuation studies (Sutherland, Rabault, Voermans et al.), SHM transmissibility-based model updating; verify each citation}
+\item \textbf{Idea.} Accelerometers on the floe; complex \emph{transmissibilities} between them cancel the unknown incident spectrum (output-only), so $(\beta,R)$ can be fitted to a hydroelastic model without measuring the waves.
+\item \textbf{Gap.} No study states how well this can work, or what limits it: precision vs systematic error, sensor count and layout, floe sizes, and hardware tolerances.
+\item \textbf{Contributions} (one bullet each in the final text):
+  \begin{enumerate}
+  \item an analytic Fisher-and-bias engine for the Welch transmissibility estimator, verified by Monte Carlo;
+  \item identifiability and accuracy classes from an error budget anchored in the literature;
+  \item design results: sensor layout, floe-size domain, record length;
+  \item a systematic-error budget with explicit tolerances (draught, positions, gain, timing, drift, tilt, directional seas);
+  \item a converged eigenfunction-matching model (split vertical truncation), validated against \citet{Montiel2013b}.
+  \end{enumerate}
+\item \textbf{Framing:} basin-scale study; the link to field floes is a scaling argument (\S\ref{sec:discussion}); not a field technique yet.
+\item \textbf{Outline} of the paper (one sentence per section).
+\end{outline}

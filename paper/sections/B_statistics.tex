@@ -1,0 +1,6 @@
+\section{Covariance and bias of the corrected Welch transmissibility}\label{app:stats}
+\begin{outline}
+\item Complex-Wishart moments $\mathrm E[\delta S_{ab}\overline{\delta S_{cd}}]=S_{ac}S_{db}/n$, $\mathrm E[\delta S_{ab}\delta S_{cd}]=S_{ad}S_{cb}/n$; linearised $\delta T_j=(\delta S_{jr}-T_j\delta S_{rr})/(S_{rr}-S_{nn})$; covariance $C$ and pseudo-covariance $P$; real $2m\times2m$ block per bin. \src{Engine/analyticTransmissibilityCovariance.m header}
+\item Welch (leakage) bias from the spectral-window average. \src{Engine/welchExpectedTransmissibility.m}
+\item $O(1/n)$ ratio term: second-order expansion gives $T\,S_{rr}S_{nn}/[n(S_{rr}-S_{nn})^2]$; zero without reference noise; verified against direct complex-Gaussian simulation. \src{Engine/welchRatioBias.m, testWelchRatioBias}
+\end{outline}

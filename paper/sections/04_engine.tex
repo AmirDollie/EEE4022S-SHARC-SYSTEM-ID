@@ -1,0 +1,9 @@
+\section{Analytic Fisher-and-bias engine}\label{sec:engine}
+\begin{outline}
+\item \textbf{Precision.} $\F=\sum_k J_k^\top\Sigma_k^{-1}J_k$ over accepted bins (block-diagonal, one $2m\times2m$ block per bin); $\sigma=\sqrt{\mathrm{diag}\,\F^{-1}}$; $\kappa(\F)$ for conditioning.
+\item \textbf{Bias projection.} Any feature-level error $b$ (Welch bias, model or metrology error) maps to $\delta\vth=\F^{-1}J^\top\Sigma^{-1}b$; biases add as vectors; Fisher distance $d=\sqrt{\delta\vth^\top\F\,\delta\vth}$.
+\item \textbf{Why analytic:} each scenario costs seconds instead of a Monte Carlo campaign, so whole design spaces (layouts, floe domain, tolerances) can be mapped.
+\item \textbf{Classes} (decision pending with co-authors -- memo Q1/Q2): accuracy rule on $e_\beta=\sqrt{\sigma_{\ln\beta}^2+\text{bias}_{\ln\beta}^2}$: Identifiable $\le5\%$, Marginal $\le20\%$, with $\kappa\le10^8$; $d_{\rm tot}\le0.5$ kept as a \emph{calibration flag} (is $\sigma$ an honest error bar?). Thesis rule reported in the supplement. \src{docs/class\_delta.md \S1}
+\item \textbf{Error budget behind 5/20\%.} System requirement $e_\beta\le20\%$ (no worse than \citet{Marchenko2013}); per-source allowance 5\% so that about ten independent sources in quadrature still meet 20\%. Fixed before results were judged; relaxing it would flip D3b. \src{memo\_robyn\_2026-12-01 \S2}
+\item \todo{decide: also gate on $\max(e_\beta,e_R)$ (reviewer suggestion; $R$ is always better resolved)}
+\end{outline}

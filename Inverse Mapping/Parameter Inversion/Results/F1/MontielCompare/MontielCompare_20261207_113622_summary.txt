@@ -1,0 +1,30 @@
+MontielCompare: Comparison with Montiel et al. (2013): model curves and measurements
+run 20261207_113622, MATLAB 26.2.0.3386108 (R2026b), code commit 0138a22, 206 s
+
+Our sweep Montiel_20261203_164331.mat (commit fd4337f) vs Montiel et al. (2013) Part 2 Figs 2-3 (docs/montiel_digitised).
+Ours vs his model: 18 of 24 curves within 5% outside +-0.05 Hz of the notches (zone defined 3 Dec, after the first look). Max relative difference outside the zones 152.3%; median over curves 0.72%.
+Largest absolute difference anywhere: 0.0048 of the incident amplitude (pitch: per k0 A).
+Notches: 2 of 5 within 0.02 Hz (3mm heave -0.004 Hz PASS; 3mm A21 -0.012 Hz PASS; 5mm heave -0.011 Hz INDETERMINATE (his notch is off the axes over a wider band than the tolerance; ours inside it); 5mm A21 -0.020 Hz FAIL; 10mm A21 -0.083 Hz FAIL).
+  FAIL 3mm A11: max 8.3% at 0.500 Hz (absolute 0.0042; his RAO there 0.0151)
+  FAIL 3mm A21: max 16.7% at 0.700 Hz (absolute 0.0029; his RAO there 0.0064)
+  FAIL 5mm A11: max 13.0% at 0.500 Hz (absolute 0.0023; his RAO there 0.0097)
+  FAIL 5mm A21: max 30.2% at 0.875 Hz (absolute 0.0027; his RAO there 0.0066)
+  FAIL 10mm A11: max 49.4% at 0.575 Hz (absolute 0.0025; his RAO there 0.0033)
+  FAIL 10mm A21: max 152.3% at 1.150 Hz (absolute 0.0014; his RAO there 0.0009)
+Measurements (reported only, RAO >= 0.01): rigid median |ours/measured - 1| = 13% (Montiel: 5-20%); flexural median ours/measured - 1 = +58% (Montiel: +30-70%).
+
+Files written by this run:
+  MontielCompare_exp_points.csv
+  MontielCompare_exp_stats.csv
+  MontielCompare_model_stats.csv
+  MontielCompare_notches.csv
+  figures/MontielCompare_fig1_rigid_overlay.pdf
+  figures/MontielCompare_fig1_rigid_overlay.png
+  figures/MontielCompare_fig2_flexural_overlay.pdf
+  figures/MontielCompare_fig2_flexural_overlay.png
+  figures/MontielCompare_fig3_rel_difference.pdf
+  figures/MontielCompare_fig3_rel_difference.png
+  figures/MontielCompare_fig4_abs_difference.pdf
+  figures/MontielCompare_fig4_abs_difference.png
+  figures/MontielCompare_fig5_pred_vs_measured.pdf
+  figures/MontielCompare_fig5_pred_vs_measured.png

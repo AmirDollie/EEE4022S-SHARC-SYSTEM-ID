@@ -1,0 +1,8 @@
+\section{Problem formulation and forward model}\label{sec:formulation}
+\begin{outline}
+\item \textbf{Geometry.} Thin elastic disc, radius $R$, thickness $h$, free edge, Archimedean draught $d$, on water of constant depth $H$; horizontal (surge, sway, yaw) motion restrained as in \citet{Montiel2013a}. Linear, time-harmonic, inviscid potential flow. \fig{Fig.\ 1: geometry and the 33-point sensor grid, Level 2C sensors s2, s6, s14, s26}
+\item \textbf{Non-dimensional parameters} (lengths by $H$): $\alpha=H\omega^2/g$, $\beta=D/(\rho_w gH^4)$, $\gamma=\rho_i h/(\rho_w H)$ (draught), $R/H$. Estimated: $\vth=[\ln\beta,\ln R]$; $\gamma$ known from measured draught.
+\item \textbf{Reference floe p0} = Montiel's 5\,mm PVC disc: $R=0.72$\,m ($R/H=0.383$), $\beta_0=4.70\times10^{-5}$, $\gamma_0=1.45\times10^{-3}$, $H=1.88$\,m, $D=5.76$\,N\,m. \src{cfg.p0} \fig{Table 1: reference configuration (floe, basin, sea, sensors, acquisition)}
+\item \textbf{Forward model.} Eigenfunction matching \citep{Montiel2013b,Bennetts2007} with Gegenbauer corner functions; cite, do not re-derive (details in App.~\ref{app:emm}). Output: acceleration FRF $H_j(\omega;\vth)$ at each sensor.
+\item \textbf{Converged truncation (new).} Open-water and plate vertical towers truncated \emph{separately}; production $[M,P,N,M_o]=[800,10,25,20\,000]$; angular order from the largest floe in the search range. Evidence in \S\ref{sec:verif-forward} and App.~\ref{app:emm}.
+\end{outline}

@@ -1,0 +1,113 @@
+%% main.tex -- manuscript for Wave Motion, Elsevier CAS template (cas-sc.cls, bundle v2.4, from
+%% els-cas-templates.zip as requested by the journal). Single column for drafting; for the double-column
+%% layout change cas-sc to cas-dc below (cas-dc.cls is in this folder too).
+%%
+%% Skeleton of 7 Dec 2026: every section holds its OUTLINE (claims, numbers with their source, figures and
+%% tables), shown in blue in the PDF. Replace the outline with prose section by section. Numbers come from
+%% docs/*.tex and Results/ -- never retype a number without its source in a comment.
+%% Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main  (needs cas-sc.cls, cas-common.sty,
+%% cas-model2-names.bst and thumbnails/ in this folder; all included).
+\documentclass[a4paper,fleqn]{cas-sc}
+%\documentclass[a4paper,fleqn,longmktitle]{cas-sc}   % if the front matter runs over one page
+
+\usepackage[authoryear,longnamesfirst]{natbib}
+% cas-sc already loads graphicx, amsmath/amssymb, booktabs, xcolor and hyperref; it also redefines
+% enumerate, so do NOT load enumitem.
+\graphicspath{{figs/}}
+
+%% ---- drafting aids (remove before submission) ----
+\newif\ifoutline \outlinetrue          % \outlinefalse hides every outline block
+\newenvironment{outline}{\par\ifoutline\else\setbox0\vbox\bgroup\fi
+  \color{blue!55!black}\small\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+  {\end{itemize}\ifoutline\else\egroup\fi\par}
+\newcommand{\src}[1]{\textcolor{gray}{\scriptsize[#1]}}           % source of a number
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO: #1]}}}
+\newcommand{\fig}[1]{\textcolor{green!40!black}{\textbf{[#1]}}}   % figure/table placeholder
+
+%% ---- notation ----
+\newcommand{\vth}{\boldsymbol\theta}
+\newcommand{\F}{\mathbf F}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Output-only identification of floating-disc rigidity}
+\shortauthors{A. Dollie et al.}
+
+\title [mode = title]{Output-only identification of the flexural rigidity and size of a floating elastic disc from on-board accelerometers: identifiability and error budget}
+%% Title options (decide with co-authors): basin scale / floating disc; no "Antarctic" in the title (paper plan).
+
+\author[1]{Amir Dollie}
+\cormark[1]
+%\ead{}            % TODO corresponding-author email
+\credit{Conceptualization, Methodology, Software, Validation, Formal analysis, Writing -- original draft}
+
+\author[1]{Robyn Verrinder}
+\credit{Supervision, Conceptualization, Writing -- review \& editing}   % TODO confirm
+
+\author[2]{Malcolm Hillebrand}
+\credit{Methodology, Writing -- review \& editing}                     % TODO confirm
+
+\affiliation[1]{organization={TODO department, University of Cape Town},
+            city={Cape Town},
+            country={South Africa}}
+\affiliation[2]{organization={TODO affiliation},
+            country={TODO}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+\begin{outline}
+\item Problem: in-situ flexural rigidity of sea-ice floes is poorly known (effective $E$ spans 0.15--10\,GPa); existing in-situ methods need the incident wave field.
+\item Method: complex transmissibilities between floe-mounted accelerometers cancel the unknown forcing; $(\beta,R)$ recovered by fitting a converged eigenfunction-matching model.
+\item Engine: analytic Fisher-and-bias predictions of precision and systematic error, verified by Monte Carlo (scatter within 8\%, bias within 10\%).
+\item Results: precision is never the limit ($\sigma_{\ln\beta}\approx0.05\%$); accuracy is limited by directional forcing and sensor timing; tolerances for a basin experiment.
+\item Model: converged EMM (split vertical truncation), validated against Montiel et al.\ (2013).
+\item 150--200 words; write last.
+\end{outline}
+\end{abstract}
+
+%% Highlights: 3-5 bullets, at most 85 characters each (including spaces). Drafts:
+\begin{highlights}
+\item Accelerometer transmissibilities recover floe rigidity without measuring waves
+\item Analytic Fisher-and-bias engine verified against 4000 Monte Carlo records
+\item Two sensors suffice; accuracy is limited by directional seas and sensor timing
+\item Converged eigenfunction-matching model reproduces Montiel et al. (2013)
+\item Explicit hardware and floe tolerances for a first basin experiment
+\end{highlights}
+
+\begin{keywords}
+hydroelasticity \sep sea ice \sep inverse problem \sep transmissibility \sep identifiability \sep eigenfunction matching
+\end{keywords}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_formulation}
+\input{sections/03_observable}
+\input{sections/04_engine}
+\input{sections/05_verification}
+\input{sections/06_design}
+\input{sections/07_errors}
+\input{sections/08_discussion}
+\input{sections/09_conclusions}
+
+\appendix
+\input{sections/A_emm}
+\input{sections/B_statistics}
+\input{sections/C_preregistration}
+
+\section*{Acknowledgements}
+\todo{funding (ARU appointment), SHARC project, Justin (hardware), compute}
+
+\section*{Data and code availability}
+\todo{repository URL after migration to the ARU/MARIS organisation (O4); paper/run\_all.m reproduces every figure and table}
+
+\printcredits
+
+\bibliographystyle{cas-model2-names}
+\bibliography{refs}
+
+\end{document}

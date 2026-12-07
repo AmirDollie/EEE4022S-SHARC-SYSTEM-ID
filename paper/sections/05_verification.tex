@@ -1,0 +1,18 @@
+\section{Verification}\label{sec:verification}
+
+\subsection{Forward model}\label{sec:verif-forward}
+\begin{outline}
+\item \textbf{Identities.} Energy $|1+2b/a|=1$ to $10^{-15}$; $n\leftrightarrow-n$ symmetry to $10^{-12}$ at every truncation; $P=10\to30$ changes $T$ by $3\times10^{-5}$. \src{docs/F1\_convergence\_results.tex} \todo{reciprocity check (cheap; reviewers expect it)}
+\item \textbf{Convergence.} The thesis ``non-convergence'' was three truncation errors measured together: open-water modes (staircase, beat period $1/\gamma\approx690$), plate modes (power law $M^{-p}$, $p\approx1.5$--1.8, edge-corner singularity), angular orders ($N=10$: 2.2\% error in $T$ at $2R_0$). Split solver; production $d_{\rm trunc}\le0.09$ in Fisher units at four floes (0.004\% in $\beta$ at p0). \fig{Fig.\ A1 (appendix): convergence of the two towers} \src{F1 results, Table ``production choice''}
+\item \textbf{External validation} against \citet{Montiel2013b}, Figs 2--3, extracted from the vector graphics (no hand digitising); criteria fixed before comparison. Ours vs his model: rigid and dominant flexural modes within 1.5\% (median 0.2\%); every difference $\le4.8\times10^{-3}$, inside his stated accuracy ``at least two decimal places'' ($\pm5\times10^{-3}$); 18/24 curves pass the 5\% criterion; failures confined to the small modes $A_{11}$, $A_{21}$ (residual origin unresolved; not truncation of the shared method -- pre-stated prediction P2 rejected). \src{docs/montiel\_validation\_results.tex} \fig{validation figure: rigid + $A_{20}$/$A_{30}$ overlay, plus predicted-vs-measured panel; main text or supplement?}
+\item \textbf{Against his measurements} (reported, not judged): we reproduce his model's discrepancy exactly -- rigid modes 13\% (median), flexural modes over-predicted by a median $+58\%$. Carry to \S\ref{sec:discussion}.
+\end{outline}
+
+\subsection{Engine against Monte Carlo}\label{sec:verif-engine}
+\begin{outline}
+\item \textbf{Cases:} four, spanning the studies -- D1 two-sensor optimum, the A1 case nearest the Identifiable/Marginal boundary, an R2 Marginal sea, p0 at LSM6DSV16X noise (R1). \src{docs/M1\_montecarlo\_results.tex}
+\item \textbf{Scatter:} empirical/predicted $\sigma$ = 0.92--1.02 over 1000 independent records per case; where they differ the prediction is conservative (D1: $\sigma$ over-predicted by $\approx8\%$, $\approx3.5$\,SE -- say so plainly). Use the $n=1000$ fresh-seed runs for scatter and bias numbers. \src{Results/F2/F2\_fresh.csv}
+\item \textbf{Coverage:} 95\% Fisher region 0.92--0.96. 68\% coverage 0.62--0.70 (M1), consistent with the Welch bias shifting the cloud (expected 0.63--0.65 for $d_W=0.44$--0.56) -- supports $d_{\rm tot}$ as calibration flag. \todo{68\% coverage at $n=1000$ from the F2 .mat}
+\item \textbf{Bias:} measured mean offset equals the predicted Welch bias within $\pm10\%$ (pooled M1 + fresh, 1100--1200 records per case). An apparent 2.3$\sigma$ excess in M1 was chance (pre-stated fresh-seed test). \src{docs/F2\_welch\_bias\_results.tex}
+\item \textbf{Nonlinear:} Gauss--Newton from $\beta\times0.8$ and $\times1.2$ coincides with the linearised estimate within $4\times10^{-4}\sigma$ (8/8); two runs carry the solver's ``not converged'' exit label while at the minimum (cause in supplement). \fig{Fig.\ 3: engine vs Monte Carlo -- ellipses and $q$-CDF (M1 figs 1/3 restyled)}
+\end{outline}

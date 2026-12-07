@@ -1,0 +1,9 @@
+\section{The output-only observable}\label{sec:observable}
+\begin{outline}
+\item \textbf{Transmissibility.} $T_j(\omega)=H_j(\omega)/H_r(\omega)$ relative to a reference sensor $r$: for a single incident direction the incident spectrum cancels, so $T$ depends on $(\beta,R,\gamma)$ and the sensor positions only. \fig{Fig.\ 2: forcing cancellation; $|T|$ and $\arg T$ for two values of $\beta$}
+\item \textbf{Estimator} (frozen pipeline): Welch spectra, Hann window $L=2048$, 50\% overlap, $\Delta t=0.1$\,s, record $N=65\,536$ (109\,min), every second bin in 3.18--8.30\,rad/s (84 bins); noise-corrected
+  $\hat T_j=\hat S_{jr}/(\hat S_{rr}-S_{nn,r})$; bins rejected if $\hat S_{rr}-S_{nn,r}\le0.1\,\hat S_{rr}$. \src{cfg.acq, cfg.welch, cfg.band}
+\item \textbf{Statistics.} Welch spectral matrix as complex Wishart with $n=n_{\rm eff}-1$ degrees of freedom ($n_{\rm eff}\approx59.7$); first-order covariance and pseudo-covariance of $\hat T$, shared-reference correlation kept (App.~\ref{app:stats}).
+\item \textbf{Two biases:} (i) window leakage, $\mathrm E[\hat S_{jr}]/(\mathrm E[\hat S_{rr}]-S_{nn})\neq T$, which does not average out (``Welch bias'', $d_W$); (ii) an $O(1/n)$ ratio term, $T\,S_{rr}S_{nn}/[n(S_{rr}-S_{nn})^2]$, from the noise correction only (the uncorrected H1 ratio is unbiased) -- negligible at basin SNR ($\sim10^{-7}$ in $\ln\beta$). \src{docs/F2\_welch\_bias\_results.tex}
+\item \textbf{Inverse.} Gauss--Newton on the whitened feature misfit (G3 solver); the engine (\S\ref{sec:engine}) predicts its linearised behaviour.
+\end{outline}

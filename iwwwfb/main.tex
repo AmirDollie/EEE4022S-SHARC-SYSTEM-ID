@@ -1,0 +1,76 @@
+%% IWWWFB extended abstract -- SKELETON (format only, no content).
+%% Format follows the 2026 abstracts (Alshahrani & Meylan; Amini-Afshar; Kashiwagi):
+%% max 4 pages, A4, 11pt, header line, centred title/authors/affiliation/email,
+%% numbered sections, 2-3 figures, short numbered reference list. Compile with pdfLaTeX in Overleaf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm,top=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}          % put figure files in figs/
+\setlength{\parskip}{0.3ex}
+
+\begin{document}
+\thispagestyle{empty}\pagestyle{empty}
+
+%% ---- header line ----
+\noindent{\small XXnd IWWWFB, Place, Country, DD--DD Month 2027}
+
+%% ---- title block ----
+\begin{center}
+{\Large\bfseries Title of the abstract}\\[10pt]
+{\large Author One$^{1}$, Author Two$^{1}$ and Author Three$^{2}$}\\[4pt]
+{\small $^1$Department, University, Country\quad $^2$Affiliation, Country}\\[2pt]
+{\small presenting.author@example.com}
+\end{center}
+
+\section{Introduction}
+% Motivation, gap, what this abstract shows.
+
+\section{Formulation}
+% Problem set-up, forward model, observable.
+\begin{equation}
+  % key equation
+\end{equation}
+
+\section{Method}
+% Inverse / analysis method.
+
+\section{Results}
+% Main results; refer to Figure~\ref{fig:one} and Table~\ref{tab:one}.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering figure placeholder}}
+%\includegraphics[width=0.85\linewidth]{figname.pdf}
+\caption{Caption.}
+\label{fig:one}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Caption.}
+\label{tab:one}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Column & Column & Column\\
+\midrule
+ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+% Interpretation, validation, limitations.
+
+\section{Conclusions}
+% Summary and outlook.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0pt}
+\bibitem{ref1} A.~Author. Title. \emph{Journal} \textbf{vol}:pages, year.
+\end{thebibliography}
+
+\end{document}

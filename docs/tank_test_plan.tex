@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ocean}{RGB}{20,70,110}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2.5pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\open}[1]{\textcolor{red!70!black}{\textbf{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+{\large\bfseries\color{ocean} Wave tank test of the transmissibility inverse: proposal and requirements}\\[1pt]
+{\small Amir Dollie \quad 7 Dec 2026 \quad Draft for discussion with R.\ Verrinder (and Justin for hardware). Status: \open{nothing fixed} -- facility, dates, floe and hardware are all open. Numbers below come from the simulation studies (sources in brackets) and assume the reference floe p0 unless stated.}
+
+\head{1. Purpose: what the test must show}
+\begin{enumerate}[label=T\arabic*]
+\item \textbf{The inverse works on real data:} $(\beta,R)$ recovered from accelerometers alone, repeatably, for a floe whose properties are measured independently.
+\item \textbf{The engine's error predictions hold on hardware:} run-to-run scatter consistent with the predicted $\sigma$; residual bias within the error budget.
+\item \textbf{The hardware meets the tolerances:} gain, timing/drift, tilt and positions within the F4/V1/R4 limits, demonstrated, not assumed.
+\item \textbf{The effective-rigidity question:} Montiel et al.\ (2013) measured flexural responses $\approx58\%$ below the elastic-plate model for the same kind of disc. Prediction to test: the inverse returns a \emph{stiffer} $\beta$ than the quasi-static bending-test value.
+\end{enumerate}
+Out of scope for a first test: directional seas (the paper's main limitation; the tank should avoid them), field-scale floes.
+
+\head{2. What the simulations already require}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL L@{}}
+\toprule
+Quantity & Requirement (for $e_\beta\le5\%$ unless stated) & Source \\
+\midrule
+Waves & Long-crested, single direction; energy across 0.51--1.32\,Hz (3.18--8.30\,rad/s); reference sea JONSWAP $H_s=5$\,cm, $\omega_p=5$\,rad/s (0.8\,Hz), $\gamma_J=3.3$ & \f{cfg.sea}, \f{cfg.band} \\
+Second wave systems & Energy fraction $\le$2--4\% at 30--90$^\circ$, $\le$17\% at 15$^\circ$; coherence detects much less. \open{Reflections at 180$^\circ$ (beach) and side-wall cross waves are not yet studied} & V2 \\
+Record length & 109\,min reference ($N=65\,536$ at 10\,Hz); \open{shortest acceptable from D2} & \f{cfg.acq}, D2 \\
+Sensors & 2 suffice with a known heading (D1 optimum s6 + s18, reference s6); 4 for the Level 2C reference layout (s2, s6, s14, s26) & D1, D3a \\
+Sensor position & $\pm0.44$\,mm radial for $e_\beta\le1\%$; $\approx\pm2.2$\,mm for 5\% & V1c \\
+Draught & 12\% ($\pm0.34$\,mm) for $e_\beta\le1\%$ & R4 \\
+Water depth & no limit found within $\pm5\%$ & V1b \\
+Gain (after calibration) & 3.0\% all sensors, 6.6\% one sensor & F4 \\
+Timing offset & 1.3\,ms all sensors (3.4\,ms one); one sample (100\,ms) fails & F4 \\
+Clock drift & 0.39\,ppm all (1.0 one); a free $\pm20$\,ppm crystal synced only at start fails. Start+end sync should remove it (F4b, not yet run) & F4 \\
+Tilt & $0.68^\circ$ all sensors ($1.6^\circ$ one) & F4 \\
+Noise & LSM6DSV16X datasheet floor: $\sigma_{\ln\beta}\approx0.05\%$; noise never limits & R1, R3 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\head{3. Decisions to make}
+\textbf{3.1 Facility} \open{(open)}. Checklist for any candidate tank:
+\begin{itemize}
+\item \textbf{Wavemaker:} irregular (JONSWAP) generation at $H_s\approx5$\,cm across 0.5--1.3\,Hz; regular waves for quick checks; repeatable signals.
+\item \textbf{Depth:} anything is usable, but the model and all predictions must be rerun at the \emph{actual} depth (p0 assumes 1.88\,m). In 1.88\,m the wavelength is $\approx0.9$\,m at 1.3\,Hz, $\approx2.5$\,m at 0.8\,Hz, $\approx6$\,m at 0.5\,Hz; the floe is 1.44\,m across.
+\item \textbf{Reflections:} an absorbing beach with a known reflection coefficient, and width enough that waves scattered by the floe and reflected by the side walls arrive weak. Both act as second wave systems (V2). Ask for the beach reflection coefficient across 0.5--1.3\,Hz.
+\item \textbf{Time:} each irregular run is $\approx2$\,h including settling, so a test day holds 3--4 runs. Plan the facility booking around that.
+\item Wave probes available (2--3 upstream to separate incident and reflected waves; diagnostics only, the inverse does not use them).
+\end{itemize}
+
+\textbf{3.2 Floe} \open{(open)}. Recommendation: \textbf{an expanded-PVC disc like Montiel's 5\,mm, $R=0.72$\,m (p0).}
+\begin{itemize}
+\item Every study in the paper is centred on p0, and the forward model is validated against Montiel's model for exactly this disc.
+\item Montiel's measured RAOs for it exist, so the tank data can be cross-checked against a published experiment.
+\item Alternatives must sit inside the identifiable domain (A1): avoid stiff, small floes ($R/\ell_f\lesssim0.6$). Any candidate can be screened with the engine in minutes once its $E$, $h$, $\rho$, $R$ and the tank depth are known.
+\item Montiel's set-up to copy where possible: anti-drift rods through the centre and near the edge (restrain surge, sway, yaw; our model assumes this too); a neoprene edge barrier against overwash (he found it changes the RAOs little).
+\end{itemize}
+
+\textbf{3.3 Sensor package} \open{(open; ask Justin)}.
+\begin{itemize}
+\item \textbf{Mass is a model error.} The p0 disc weighs $\approx4.5$\,kg ($2.74$\,kg\,m$^{-2}$). Montiel's 3\,g markers were 2.6\% of the disc's weight in total. Point masses are not in our model, so each logger's mass (board, battery, enclosure) must be small or modelled. \open{Need: mass and footprint per logger; then a V1-style point-mass study.}
+\item \textbf{Synchronisation} is the critical hardware question: shared clock, GPS-PPS (weak indoors), or a common sync event (e.g.\ a tap on all loggers) at the start \emph{and} end of each run (F4b). \open{Ask: clock source, timestamp jitter, actual output data rate, filter group delay per channel.}
+\item Waterproofing; battery life $\ge3$\,h; storage for 10\,Hz (or faster) logging; low profile (wind and wave loading).
+\item Mounting: flat, levelled to $\approx0.5^\circ$; positions marked to better than 0.5\,mm (template or jig).
+\end{itemize}
+
+\textbf{3.4 Independent ``truth'' for the floe.} Weigh the disc ($\rho$, $\gamma$); thickness map (micrometer grid); still-water draught; $E$ from a bending test \emph{and} ideally a dynamic test at 0.5--1.3\,Hz, because PVC is viscoelastic and the static $E$ may not be the wave-frequency value (Montiel: $\approx2\times E$ fits his 10\,mm disc).
+
+\head{4. Analyses to run once the facility and floe are fixed (each minutes to hours)}
+\begin{enumerate}
+\item Rerun the engine (E1) at the actual depth, floe and band: predicted $\sigma$, $d_W$, class.
+\item \textbf{Reflection study:} V2 at 180$^\circ$ (beach reflection) and at the side-wall angles. This sets the beach requirement.
+\item \textbf{Point-mass study} with the real logger mass and positions.
+\item D2 at the tank's record length; F4b (start+end sync) with the real clock specification.
+\item Choose the layouts: D1 optimum (2 sensors) and Level 2C (4) for comparison.
+\end{enumerate}
+
+\head{5. Draft test programme}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL l@{}}
+\toprule
+When & What & Time \\
+\midrule
+Bench, before & \textbf{H1a} static calibration ($\ge12$ orientations, 2--5\,min each) per logger; \textbf{H1b} co-located transmissibility (loggers on one rigid plate, vertical translation; $|T|-1$ = in-band gain, $\arg T$ = timing); clock drift over a few hours, ideally at two temperatures & 1--2 days \\
+Tank day 1 & Set-up, rods, levelling, positions; still-water draught and tilt; probe calibration; one regular-wave sweep (quick check against the model) & 1 day \\
+Tank day 2 & Irregular reference sea, Level 2C (4 sensors), $\times2$ repeats; D1 two-sensor layout $\times1$ & 3--4 runs \\
+Tank day 3 & Second sea state (R2-type); floe rotated (heading check, D3a); spare run for repeats & 3--4 runs \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Sync event at the start and end of every run; log wave probes, video and water temperature.
+
+\head{6. Success criteria (to fix in code before the test)}
+Draft, to be pre-registered in \f{defineStudyScenarios} once the facility and floe are fixed:
+\begin{itemize}
+\item Repeat runs agree within the predicted $\sigma$ plus the predicted systematic budget.
+\item $\hat R$ within the measured radius $\pm$ the predicted $e_R$.
+\item $\hat\beta$ reported against the static value; the sign of the difference tests T4.
+\item The coherence check flags no second wave system; the H1 gain and timing are inside the F4 tolerances.
+\end{itemize}
+
+\head{7. Open questions}
+\begin{enumerate}
+\item Facility: which tank, dimensions, depth, beach, wavemaker, cost, earliest dates? \open{(Robyn)}
+\item Hardware: number of loggers available, mass, clock architecture, waterproofing, readiness date? \open{(Justin)}
+\item Floe: build a PVC disc like p0, or reuse an existing floe? Material testing access (bending rig, dynamic test)?
+\item Scope: is the test part of this paper (a short validation section) or a follow-up paper? The current draft treats it as the ``path to a basin experiment'' in the Discussion.
+\end{enumerate}
+\end{document}
