@@ -39,9 +39,11 @@ function out = evaluateScenario(scn, cfg)
 %     sysBias    OPTIONAL: deliberate systematic feature error, a feature vector on the bins, or a
 %                handle @(T, omega, ctx) -> feature vector (ctx carries H, Ssmoothed, Snn, cv ...)
 %     computeWelchBias  true
+%     welchRatioBias    [cfg.welch.ratioBias] add the O(1/n) ratio term (welchRatioBias.m, plan F2) to the
+%                       Welch bias. Either way it is projected alone as out.dthetaWratio / out.dWratio.
 %
 %   OUT: sigma (ln beta, ln R), corr, condF, singular, F, covTheta, dthetaW, dW, dthetaSys, dSys,
-%        dthetaTot, dTot, sMax, class, minCoherence (accepted bins), invalidFraction, nUsedBins,
+%        dthetaTot, dTot, dthetaWratio, dWratio, sMax, class, minCoherence (accepted bins), invalidFraction, nUsedBins,
 %        degenerateBins, omega, nEff, K, nDof, validMask, blocksAll, Jall, Jnuisance, f0, bW,
 %        bSys, perBinInfo, field (emmField struct), scn (resolved), seconds
 %
@@ -72,11 +74,13 @@ cv = analyticTransmissibilityCovariance(Ssm, [], Snn, scn.ref, nEff);
 
 % ---- biases ----
 others = setdiff(1:numel(scn.layout), scn.ref);
-bias = zeros(numel(f0), 0); bW = zeros(numel(f0), 1);
+bias = zeros(numel(f0), 0); bW = zeros(numel(f0), 1); bR = bW;
 if scn.computeWelchBias
     infoL = info; infoL.H = info.H(scn.layout, :);
     TW = welchExpectedTransmissibility(omega, infoL, scn.L, scn.ref, others, 0);
     bW = stackTransmissibility(TW) - f0;
+    bR = stackTransmissibility(welchRatioBias(cv, Snn(scn.ref)));   % F2 (2026-12-07): O(1/n) ratio term
+    if scn.welchRatioBias, bW = bW + bR; end
 end
 bSys = zeros(numel(f0), 1); hasSys = false;
 if ~isempty(scn.sysBias)
@@ -88,7 +92,7 @@ if ~isempty(scn.sysBias)
         bSys = scn.sysBias(:);
     end
 end
-bias = [bW, bSys, bW + bSys];
+bias = [bW, bSys, bW + bSys, bR];           % column 4: the F2 ratio term alone (diagnostic)
 
 % ---- keep only the bins the estimator accepts ----
 pBlk = size(cv.blocks, 1);
@@ -103,6 +107,7 @@ out.dthetaW = q.dtheta(:, 1); out.dW = q.d(1);
 out.dthetaSys = q.dtheta(:, 2); out.dSys = q.d(2);
 if ~hasSys, out.dSys = 0; end
 out.dthetaTot = q.dtheta(:, 3); out.dTot = q.d(3);
+out.dthetaWratio = q.dtheta(:, 4); out.dWratio = q.d(4);   % F2 term alone; inside dthetaW only if scn.welchRatioBias
 out.sMax = max(q.sigma(1:min(2, end)));
 out.class = identifiabilityClass(out, cfg);   % cfg.classRule ('thesis' by default); 2026-11-27, F10
 out.minCoherence = min(min(cv.coherence(:, cv.valid)));
@@ -111,7 +116,7 @@ out.invalidFraction = mean(~cv.valid);
 out.nUsedBins = q.nUsed; out.degenerateBins = q.degenerateBins;
 out.omega = omega; out.kBins = kBins; out.nEff = nEff; out.K = K; out.nDof = cv.nDof;
 out.validMask = cv.valid; out.blocksAll = cv.blocks; out.Jall = J; out.Jnuisance = Jnuis;
-out.f0 = f0; out.T0 = T0; out.bW = bW; out.bSys = bSys;
+out.f0 = f0; out.T0 = T0; out.bW = bW; out.bSys = bSys; out.bWratio = bR;
 out.perBinInfo = q.perBin; out.coherence = cv.coherence;
 out.field = fld; out.scn = scn; out.seconds = toc(t0);
 end
@@ -127,7 +132,7 @@ d = struct('p', cfg.p0.vec, 'sensors', [], 'layout', [], 'ref', cfg.layout.level
     'Snn', cfg.noise.(cfg.noise.default), 'sea', cfg.sea, 'N', cfg.acq.Nref, 'dt', cfg.acq.dt, ...
     'L', cfg.welch.L, 'overlap', cfg.welch.overlap, 'binStep', cfg.welch.binStep, 'bandEst', cfg.band.estimate, ...
     'bandUse', cfg.band.basin, 'nodeSpacing', cfg.emm.nodeSpacing, 'frfOptions', {{}}, 'cacheDir', '', ...
-    'step', cfg.emm.jacobianStep, 'sysBias', [], 'computeWelchBias', true);
+    'step', cfg.emm.jacobianStep, 'sysBias', [], 'computeWelchBias', true, 'welchRatioBias', cfg.welch.ratioBias);
 fn = fieldnames(d);
 for i = 1:numel(fn)
     if ~isfield(scn, fn{i}) || (isempty(scn.(fn{i})) && ~any(strcmp(fn{i}, {'sysBias', 'frfOptions', 'cacheDir', ...
