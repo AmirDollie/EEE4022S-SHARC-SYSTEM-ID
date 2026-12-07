@@ -1,0 +1,30 @@
+
+==== F2: Welch ratio-bias term against the M1 offsets ====
+  started 2026-12-07 10:21:19 on MATLAB 26.2.0.3386108 (R2026b), code commit a2a34da
+  results in C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F2
+
+  M1 run: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\M1\M1_20261205_160302.mat (4 cases)
+
+  D1_ns2 (n = 100)
+      measured offset [+0.0263% +0.0079%] +- [0.0063% 0.0014%]
+      Welch (frozen) [+0.0235% +0.0068%]  -> gap [+0.44 +0.78] SE   (engine = M1 target: yes)
+      ratio term     [-0.0000% -0.0001%]  -> gap [+0.45 +0.84] SE   explains [-2% -8%] of the excess
+      d_W 0.476 -> 0.471; accuracy class Identifiable -> Identifiable; records with rejected bins 0
+
+  A1_ring_beta_x2 (n = 200)
+      measured offset [+0.0244% +0.0043%] +- [0.0040% 0.0007%]
+      Welch (frozen) [+0.0206% +0.0040%]  -> gap [+0.95 +0.39] SE   (engine = M1 target: yes)
+      ratio term     [+0.0000% +0.0000%]  -> gap [+0.94 +0.37] SE   explains [1% 4%] of the excess
+      d_W 0.445 -> 0.446; accuracy class Identifiable -> Identifiable; records with rejected bins 0
+
+  R2_wp6_gJ7 (n = 200)
+      measured offset [+0.0223% +0.0042%] +- [0.0029% 0.0004%]
+      Welch (frozen) [+0.0187% +0.0038%]  -> gap [+1.24 +0.75] SE   (engine = M1 target: yes)
+      ratio term     [-0.0000% +0.0000%]  -> gap [+1.25 +0.74] SE   explains [-0% 2%] of the excess
+      d_W 0.558 -> 0.559; accuracy class Identifiable -> Identifiable; records with rejected bins 30
+
+  R1_p0_lsm6dsv16x (n = 100)
+      measured offset [+0.0294% +0.0044%] +- [0.0047% 0.0008%]
+      Welch (frozen) [+0.0199% +0.0035%]  -> gap [+2.01 +1.11] SE   (engine = M1 target: yes)
+      ratio term     [-0.0000% +0.0000%]  -> gap [+2.01 +1.10] SE   explains [-0% 1%] of the excess
+      d_W 0.436 -> 0.436; accuracy class Identifiable -> Identifiable; records with rejected bins 0

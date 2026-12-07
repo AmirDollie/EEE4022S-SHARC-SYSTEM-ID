@@ -1,0 +1,5 @@
+case,n_records,offset_lnbeta_pct,se_lnbeta_pct,welch_lnbeta_pct,ratio_lnbeta_pct,gap_frozen_lnbeta_se,gap_with_term_lnbeta_se,offset_lnR_pct,se_lnR_pct,welch_lnR_pct,ratio_lnR_pct,gap_frozen_lnR_se,gap_with_term_lnR_se,dW_frozen,dW_with_term,class_frozen,class_with_term,records_with_rejected_bins
+D1_ns2,100,0.0263494,0.00634263,0.023535,-4.41344e-05,0.44373,0.450688,0.00793941,0.00142722,0.00683055,-8.661e-05,0.776935,0.837619,0.476209,0.47111,Identifiable,Identifiable,0
+A1_ring_beta_x2,200,0.0243773,0.00401502,0.0205742,2.06994e-05,0.94723,0.942075,0.00425184,0.000705398,0.00397669,1.17586e-05,0.390067,0.373398,0.444762,0.445971,Identifiable,Identifiable,0
+R2_wp6_gJ7,200,0.0222563,0.00289308,0.0186624,-1.11952e-05,1.24224,1.24611,0.00416069,0.00044994,0.00382162,6.59312e-06,0.753587,0.738934,0.557809,0.558815,Identifiable,Identifiable,30
+R1_p0_lsm6dsv16x,100,0.0293554,0.00469142,0.019948,-4.1637e-06,2.00522,2.00611,0.00439903,0.000848156,0.00345744,1.17168e-05,1.11017,1.09635,0.435585,0.436391,Identifiable,Identifiable,0
