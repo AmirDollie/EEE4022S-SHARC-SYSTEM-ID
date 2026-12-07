@@ -1,0 +1,17 @@
+F2: Fresh-seed records: is the M1 bias excess real?
+run 20261207_103150, MATLAB 26.2.0.3386108 (R2026b), code commit 719522b, 1156 s
+
+M1 run pooled: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\M1\M1_20261205_160302.mat
+Pre-stated (cfg.F2.fresh): mean over the 4 cases of the ln-beta gap (offset - Welch) / SE; REAL if >= +1.5, CHANCE if <= +0.5.
+
+case                    n gap ln beta (SE)    gap ln R (SE)       emp/pred  pooled excess / W
+D1_ns2               1000            -0.10            -0.02   0.928  0.918                 0%
+A1_ring_beta_x2      1000            -1.52            -1.74   0.994  0.992                -8%
+R2_wp6_gJ7           1000            -0.33            -0.12   0.985  1.022                 2%
+R1_p0_lsm6dsv16x     1000            +0.29            -0.02   0.960  1.017                 6%
+mean                                 -0.41            -0.47
+
+Mean ln-beta gap -0.41 +- 0.50 SE  =>  CHANCE
+
+Files written by this run:
+  F2_fresh.csv

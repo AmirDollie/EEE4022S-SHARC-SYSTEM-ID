@@ -1,0 +1,133 @@
+
+==== F2: Fresh-seed records: is the M1 bias excess real? ====
+  started 2026-12-07 10:31:50 on MATLAB 26.2.0.3386108 (R2026b), code commit 719522b
+  results in C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F2
+
+  M1 run for pooling: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\M1\M1_20261205_160302.mat
+
+4 case(s), 1000 fresh records each (seeds 900000 + 10000 x case + record)
+
+  1 D1_ns2: target sigma [0.0627% 0.0145%], Welch [+0.0235% +0.0068%]; no checkpoint
+      record 1: 0.3 s; 999 records to go, about 5 min
+      50 / 1000 records (18 s), checkpoint saved
+      100 / 1000 records (38 s), checkpoint saved
+      150 / 1000 records (57 s), checkpoint saved
+      200 / 1000 records (76 s), checkpoint saved
+      250 / 1000 records (96 s), checkpoint saved
+      300 / 1000 records (116 s), checkpoint saved
+      350 / 1000 records (135 s), checkpoint saved
+      400 / 1000 records (156 s), checkpoint saved
+      450 / 1000 records (174 s), checkpoint saved
+      500 / 1000 records (189 s), checkpoint saved
+      550 / 1000 records (205 s), checkpoint saved
+      600 / 1000 records (225 s), checkpoint saved
+      650 / 1000 records (245 s), checkpoint saved
+      700 / 1000 records (266 s), checkpoint saved
+      750 / 1000 records (286 s), checkpoint saved
+      800 / 1000 records (308 s), checkpoint saved
+      850 / 1000 records (329 s), checkpoint saved
+      900 / 1000 records (350 s), checkpoint saved
+      950 / 1000 records (370 s), checkpoint saved
+      1000 / 1000 records (390 s), checkpoint saved
+      1000 records: mean offset [+0.0234% +0.0068%] +- [0.0018% 0.0004%] -> gap [-0.10 -0.02] SE
+      emp/pred [0.928 0.918], coverage 95% 0.956; records with rejected bins 0
+      excess fresh [-0.0002% -0.0000%] vs M1 [+0.0028% +0.0011%] (differ by [-0.45 -0.75] SE); pooled [+0.0001% +0.0001%] +- [0.0018% 0.0004%] = [0% 1%] of the Welch bias
+
+  2 A1_ring_beta_x2: target sigma [0.0535% 0.0090%], Welch [+0.0206% +0.0040%]; no checkpoint
+      record 1: 0.3 s; 999 records to go, about 5 min
+      50 / 1000 records (13 s), checkpoint saved
+      100 / 1000 records (26 s), checkpoint saved
+      150 / 1000 records (39 s), checkpoint saved
+      200 / 1000 records (52 s), checkpoint saved
+      250 / 1000 records (67 s), checkpoint saved
+      300 / 1000 records (79 s), checkpoint saved
+      350 / 1000 records (91 s), checkpoint saved
+      400 / 1000 records (102 s), checkpoint saved
+      450 / 1000 records (115 s), checkpoint saved
+      500 / 1000 records (127 s), checkpoint saved
+      550 / 1000 records (139 s), checkpoint saved
+      600 / 1000 records (151 s), checkpoint saved
+      650 / 1000 records (163 s), checkpoint saved
+      700 / 1000 records (175 s), checkpoint saved
+      750 / 1000 records (187 s), checkpoint saved
+      800 / 1000 records (199 s), checkpoint saved
+      850 / 1000 records (211 s), checkpoint saved
+      900 / 1000 records (225 s), checkpoint saved
+      950 / 1000 records (238 s), checkpoint saved
+      1000 / 1000 records (251 s), checkpoint saved
+      1000 records: mean offset [+0.0180% +0.0035%] +- [0.0017% 0.0003%] -> gap [-1.52 -1.74] SE
+      emp/pred [0.994 0.992], coverage 95% 0.935; records with rejected bins 0
+      excess fresh [-0.0026% -0.0005%] vs M1 [+0.0038% +0.0003%] (differ by [-1.46 -1.01] SE); pooled [-0.0016% -0.0004%] +- [0.0015% 0.0003%] = [-8% -10%] of the Welch bias
+
+  3 R2_wp6_gJ7: target sigma [0.0448% 0.0069%], Welch [+0.0187% +0.0038%]; no checkpoint
+      record 1: 0.3 s; 999 records to go, about 4 min
+      50 / 1000 records (12 s), checkpoint saved
+      100 / 1000 records (24 s), checkpoint saved
+      150 / 1000 records (37 s), checkpoint saved
+      200 / 1000 records (51 s), checkpoint saved
+      250 / 1000 records (64 s), checkpoint saved
+      300 / 1000 records (75 s), checkpoint saved
+      350 / 1000 records (87 s), checkpoint saved
+      400 / 1000 records (100 s), checkpoint saved
+      450 / 1000 records (112 s), checkpoint saved
+      500 / 1000 records (125 s), checkpoint saved
+      550 / 1000 records (136 s), checkpoint saved
+      600 / 1000 records (149 s), checkpoint saved
+      650 / 1000 records (162 s), checkpoint saved
+      700 / 1000 records (174 s), checkpoint saved
+      750 / 1000 records (186 s), checkpoint saved
+      800 / 1000 records (198 s), checkpoint saved
+      850 / 1000 records (206 s), checkpoint saved
+      900 / 1000 records (217 s), checkpoint saved
+      950 / 1000 records (229 s), checkpoint saved
+      1000 / 1000 records (242 s), checkpoint saved
+      1000 records: mean offset [+0.0182% +0.0038%] +- [0.0014% 0.0002%] -> gap [-0.33 -0.12] SE
+      emp/pred [0.985 1.022], coverage 95% 0.922; records with rejected bins 153
+      excess fresh [-0.0005% -0.0000%] vs M1 [+0.0036% +0.0003%] (differ by [-1.26 -0.73] SE); pooled [+0.0003% +0.0000%] +- [0.0013% 0.0002%] = [2% 1%] of the Welch bias
+
+  4 R1_p0_lsm6dsv16x: target sigma [0.0500% 0.0084%], Welch [+0.0199% +0.0035%]; no checkpoint
+      record 1: 0.3 s; 999 records to go, about 4 min
+      50 / 1000 records (12 s), checkpoint saved
+      100 / 1000 records (25 s), checkpoint saved
+      150 / 1000 records (39 s), checkpoint saved
+      200 / 1000 records (51 s), checkpoint saved
+      250 / 1000 records (63 s), checkpoint saved
+      300 / 1000 records (74 s), checkpoint saved
+      350 / 1000 records (86 s), checkpoint saved
+      400 / 1000 records (98 s), checkpoint saved
+      450 / 1000 records (110 s), checkpoint saved
+      500 / 1000 records (122 s), checkpoint saved
+      550 / 1000 records (135 s), checkpoint saved
+      600 / 1000 records (149 s), checkpoint saved
+      650 / 1000 records (163 s), checkpoint saved
+      700 / 1000 records (176 s), checkpoint saved
+      750 / 1000 records (188 s), checkpoint saved
+      800 / 1000 records (200 s), checkpoint saved
+      850 / 1000 records (212 s), checkpoint saved
+      900 / 1000 records (226 s), checkpoint saved
+      950 / 1000 records (238 s), checkpoint saved
+      1000 / 1000 records (251 s), checkpoint saved
+      1000 records: mean offset [+0.0204% +0.0035%] +- [0.0015% 0.0003%] -> gap [+0.29 -0.02] SE
+      emp/pred [0.960 1.017], coverage 95% 0.934; records with rejected bins 0
+      excess fresh [+0.0004% -0.0000%] vs M1 [+0.0094% +0.0009%] (differ by [-1.82 -1.07] SE); pooled [+0.0013% +0.0001%] +- [0.0014% 0.0003%] = [6% 2%] of the Welch bias
+  table saved: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F2\F2_fresh.csv
+
+F2: Fresh-seed records: is the M1 bias excess real?
+run 20261207_103150, MATLAB 26.2.0.3386108 (R2026b), code commit 719522b, 1156 s
+
+M1 run pooled: C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\M1\M1_20261205_160302.mat
+Pre-stated (cfg.F2.fresh): mean over the 4 cases of the ln-beta gap (offset - Welch) / SE; REAL if >= +1.5, CHANCE if <= +0.5.
+
+case                    n gap ln beta (SE)    gap ln R (SE)       emp/pred  pooled excess / W
+D1_ns2               1000            -0.10            -0.02   0.928  0.918                 0%
+A1_ring_beta_x2      1000            -1.52            -1.74   0.994  0.992                -8%
+R2_wp6_gJ7           1000            -0.33            -0.12   0.985  1.022                 2%
+R1_p0_lsm6dsv16x     1000            +0.29            -0.02   0.960  1.017                 6%
+mean                                 -0.41            -0.47
+
+Mean ln-beta gap -0.41 +- 0.50 SE  =>  CHANCE
+
+Files written by this run:
+  F2_fresh.csv
+
+  saved C:\Users\amird\OneDrive\Documents\EEE4022S\Analysis\test_repo\Inverse Mapping\Parameter Inversion\Results\F2\F2_20261207_103150.mat and _summary.txt

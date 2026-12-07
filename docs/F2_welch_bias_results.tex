@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.45cm,top=1.3cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ocean}{RGB}{20,70,110}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2.5pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\bfseries\color{ocean}#1}\par\vspace{1pt}}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\fail}[1]{\textcolor{red!70!black}{#1}}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{document}
+{\large\bfseries\color{ocean} F2: is the engine's Welch-bias prediction complete?}\\[1pt]
+{\small Amir Dollie \quad 7 Dec 2026 \quad Paper plan F2. Code: \f{Engine/welchRatioBias.m}, \f{testWelchRatioBias.m}, \f{runF2WelchRatioCheck.m}, \f{runF2FreshSeedRecords.m}. Runs \f{F2\_20261207\_103119}, \f{F2\_20261207\_103150} (commit \f{719522b}). Criteria: \f{cfg.F2}, logged before each run.}
+
+\head{1. Why}
+The analytic engine predicts two things per scenario: the scatter $\sigma$ of $(\ln\beta,\ln R)$ and the Welch bias $\delta\boldsymbol\theta_W$ (the expected offset of the estimate caused by the spectral estimator). M1 confirmed the scatter. Its mean offsets, however, sat \emph{above} $\delta\boldsymbol\theta_W$ in all four cases: ln-$\beta$ gaps $+0.44$, $+0.95$, $+1.24$, $+2.01$\,SE, mean $+1.16$\,SE ($\approx2.3\sigma$). Two possibilities: the bias model misses a term, or the excess is chance.
+
+\head{2. Hypothesis 1: a missing $O(1/n)$ term}
+The engine computes $\delta\boldsymbol\theta_W$ from the \emph{ratio of expectations}, $\mathrm E[\hat S_{jr}]/(\mathrm E[\hat S_{rr}]-S_{nn})$, i.e.\ window leakage only. The estimator $\hat T_j=\hat S_{jr}/(\hat S_{rr}-S_{nn})$ is a ratio of random spectra, so with $n$ Welch averages it carries an extra bias. A second-order expansion with the complex-Wishart moments already used for the covariance gives, per bin,
+\[
+\mathrm E[\hat T_j]-T_j=T_j\,\frac{S_{rr}\,S_{nn}}{n\,(S_{rr}-S_{nn})^2}\qquad(S_{rr}\text{ total reference spectrum}).
+\]
+It vanishes without reference noise, is a real multiple of $T$ (no phase bias) and grows as the reference SNR falls.
+\begin{itemize}
+\item \textbf{The term is correct} (\f{testWelchRatioBias}, 6/6): against direct complex-Gaussian simulation (200\,000 draws) at noise fractions $c=S_{nn}/S_{rr}=0.1$--0.5 and $n=30$, 60 it agrees within 3\,SE plus the analytic next-order term (e.g.\ $c=0.3$, $n=60$: formula 0.0102, simulated 0.0105); no phase bias; $1/n$ scaling; the engine with the term off reproduces M1's targets exactly.
+\item \textbf{But it does not explain the excess} (\f{runF2WelchRatioCheck}): at basin SNR $c$ is tiny and the term is $\sim10^{-7}$ in $\ln\beta$, explaining $-2$ to $+1\%$ of the excess. Pre-stated sign (S) and closure (C, mean gap $\le1.0$\,SE) criteria: \fail{both fail}; mean gap $+1.16\to+1.16$\,SE. No class changes.
+\end{itemize}
+
+\head{3. Hypothesis 2: chance}
+M1's seeds are fixed (\f{cfg.M1.seedBase}), so its October run drew the same records and was never independent evidence. Test: 1000 new records per M1 case, seeds disjoint from M1, identical target, synthesis and estimator (\f{m1Tools}), linearised only (19\,min). Pre-stated decision on the mean ln-$\beta$ gap over the four cases (its SE is 0.5): REAL if $\ge+1.5$ (a real excess of M1's size predicts $\approx+3$), CHANCE if $\le+0.5$.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Gap (offset $-$ Welch)/SE, $n=1000$} & M1 gap & Excess, M1 + fresh pooled & emp/pred $\sigma$ \\
+Case & $\ln\beta$ & $\ln R$ & $\ln\beta$ & (\% of Welch bias, $\ln\beta$) & $n=1000$ \\
+\midrule
+D1 \f{ns2} & $-0.10$ & $-0.02$ & $+0.44$ & \phantom{$-$}$0\pm8$ & 0.928, 0.918 \\
+A1 \f{ring\_beta\_x2} & $-1.52$ & $-1.74$ & $+0.95$ & $-8\pm7$ & 0.994, 0.992 \\
+R2 \f{wp6\_gJ7} & $-0.33$ & $-0.12$ & $+1.24$ & $+2\pm7$ & 0.985, 1.022 \\
+R1 \f{p0\_lsm6dsv16x} & $+0.29$ & $-0.02$ & $+2.01$ & $+6\pm7$ & 0.960, 1.017 \\
+\midrule
+Mean & $\mathbf{-0.41\pm0.50}$ & $-0.47$ & $+1.16$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Verdict: CHANCE.} The excess does not reproduce; in three cases the sign reverses, and every fresh excess lies 0.5--1.8\,SE below M1's, as a fluctuation should. Pooled over 1100--1200 records per case, the measured bias equals the Welch prediction within $\pm10\%$, each case within about 1\,SE.
+
+\textbf{Side result.} With $n=1000$ the scatter ratio is resolved to $\pm0.022$. All eight lie in the pre-registered band [0.85, 1.20], but D1's (0.92--0.93) is $\approx3.5$\,SE below 1: the engine over-predicts D1's $\sigma$ by $\approx8\%$, the conservative direction (95\% coverage 0.956). The other cases are within $\approx2$\,SE of 1.
+
+\head{4. Outcome}
+\begin{itemize}
+\item \textbf{F2 closed, engine unchanged.} The Welch-bias prediction is complete at basin SNR and verified by 4000 independent records to $\pm10\%$. The ratio term stays in the code, off (\f{cfg.welch.ratioBias = false}); it would matter only where reference noise is a sizeable fraction of the reference spectrum ($c\gtrsim0.1$).
+\item \textbf{For the paper:} ``Monte Carlo confirms the predicted scatter (within 8\%, conservative where it differs) and the predicted bias (within 10\%).'' One sentence on the $O(1/n)$ term and why it is negligible here.
+\item \textbf{Lesson for M1-type checks:} a ``same sign as last time'' argument needs independent seeds.
+\end{itemize}
+\end{document}

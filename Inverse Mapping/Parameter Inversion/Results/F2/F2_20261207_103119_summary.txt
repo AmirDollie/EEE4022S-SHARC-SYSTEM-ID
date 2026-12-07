@@ -1,0 +1,20 @@
+F2: Welch ratio-bias term against the M1 offsets
+run 20261207_103119, MATLAB 26.2.0.3386108 (R2026b), code commit 719522b, 19 s
+
+M1 run M1_20261205_160302; engine reproduces every M1 Welch target: yes
+Pre-stated (cfg.F2): S sign +, C |mean ln-beta gap| <= 1.0 SE and every case <= 3 SE.
+
+case                     ln beta gap (SE)          ln R gap (SE)   ratio / excess
+                       frozen   with term     frozen   with term          ln beta
+D1_ns2                  +0.44       +0.45      +0.78       +0.84              -2%
+A1_ring_beta_x2         +0.95       +0.94      +0.39       +0.37               1%
+R2_wp6_gJ7              +1.24       +1.25      +0.75       +0.74              -0%
+R1_p0_lsm6dsv16x        +2.01       +2.01      +1.11       +1.10              -0%
+mean                    +1.16       +1.16      +0.76       +0.76              -0%
+
+S  ratio term positive in ln beta in all 4 cases: FAIL
+C  mean ln-beta gap +1.16 -> +1.16 SE (limit 1.0), worst case 2.01 SE (limit 3): FAIL (excess not explained)
+   classes (accuracy rule) changed by the term: 0 of 4
+
+Files written by this run:
+  F2_cases.csv

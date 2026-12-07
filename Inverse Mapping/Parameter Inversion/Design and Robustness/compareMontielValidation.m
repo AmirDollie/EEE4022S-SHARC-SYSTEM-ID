@@ -406,8 +406,8 @@ if strcmp(kind, 'rel')
     title(tl, sprintf(['|ours / Montiel model - 1| (log scale). Red line: %.0f%% criterion. Shaded: within %.2f Hz ' ...
         'of a notch (excluded). Line breaks: his curve off the axes.'], 100 * acc.modelRel, acc.notchExclHz));
 else
-    title(tl, ['|ours - Montiel model| in units of the incident amplitude (pitch: per k_0A). Dotted: 10^{-3}, ' ...
-        'the "three significant digits" Montiel quotes for his EMM.']);
+    title(tl, ['|ours - Montiel model| in units of the incident amplitude (pitch: per k_0A). Dashed: 5\times10^{-3}, ' ...
+        'Montiel''s stated accuracy ("at least two decimal places", Part 2 \S3.1). Dotted: 10^{-3}.']);   % 2026-12-07: was 1e-3 only
 end
 for k = 1:numel(names)
     ax = nexttile(tl); hold(ax, 'on'); box(ax, 'on'); grid(ax, 'on'); set(ax, 'YScale', 'log');
@@ -421,7 +421,8 @@ for k = 1:numel(names)
     if strcmp(kind, 'rel')
         yline(ax, acc.modelRel, 'r-', 'LineWidth', 1.2, 'HandleVisibility', 'off'); ylim(ax, [1e-4 3]);
     else
-        yline(ax, 1e-3, 'k:', 'LineWidth', 1.2, 'HandleVisibility', 'off'); ylim(ax, [1e-6 2e-2]);
+        yline(ax, 5e-3, 'k--', 'LineWidth', 1.2, 'HandleVisibility', 'off');   % his stated accuracy, +-0.005
+        yline(ax, 1e-3, 'k:', 'LineWidth', 0.8, 'HandleVisibility', 'off'); ylim(ax, [1e-6 2e-2]);
     end
     xlim(ax, [0.5 1.5]); xlabel(ax, 'f (Hz)'); title(ax, names{k});
     if k == 1, legend(ax, 'Location', 'northeast'); end
